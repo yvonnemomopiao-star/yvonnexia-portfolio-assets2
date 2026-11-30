@@ -702,7 +702,6 @@
         .ab-tooltip .ab-tooltip__c { color: #8f77e9; }
         .ab-tooltip__row { display: flex; justify-content: space-between; gap: 16px; }
         .ab-tooltip__note { margin-top: 2px; font-size: 11px; color: #d1d5db; }
-        .ab-hit { fill: transparent; cursor: pointer; outline: none; }
         .lumina-frame {
             overflow: hidden;
             border-radius: 12px;
@@ -2393,7 +2392,7 @@
                                 </svg>
                                 <div class="ab-tooltip" data-ab-tooltip role="status" aria-live="polite" hidden></div>
                             </div>
-                            <p class="text-[10px] md:text-xs text-gray-500 leading-relaxed mt-4">曲线按 Google Play 后台曲线逐日取点后平滑连接；8/13 之后只有 8/20 一次读数，中间一段为两点之间的平滑过渡。纵轴为相对刻度，已隐去真实安装数。鼠标移到图上可切换 8/13 和 8/20 两次读数。</p>
+                            <p class="text-[10px] md:text-xs text-gray-500 leading-relaxed mt-4">曲线按 Google Play 后台曲线逐日取点后平滑连接；8/13 之后只有 8/20 一次读数，中间一段为两点之间的平滑过渡。纵轴为相对刻度，已隐去真实安装数。</p>
                             <script type="application/json" data-ab-data>{"step":0.25,"end":17.61,"O":[5,5,5,5,5,7,12,19,32,43,54,54,60,66,74,82,92,101,103,103,113,115,115,159,185,185,185,201,232,274,303,385,457,501,572,601,657,728,836,937,1023,1183,1344,1528,1695,1883,2009,2084,2175,2243,2278,2317,2354,2393,2402,2416,2437,2474,2497,2597,2762,2927,3028,3106,3232,3296,3408,3507,3551,3652,3712,3748],"A":[5,5,5,5,5,7,12,20,33,44,55,55,62,68,76,84,95,104,106,106,116,118,118,162,189,189,189,205,234,280,310,376,447,513,594,662,758,846,906,1040,1162,1297,1403,1554,1711,1865,1957,2071,2205,2277,2331,2362,2409,2448,2457,2472,2498,2537,2565,2680,2840,2952,3088,3200,3312,3458,3544,3629,3709,3808,3840,3840],"B":[5,5,5,5,5,7,12,19,32,53,76,92,93,103,116,120,126,132,137,137,139,139,159,186,186,186,197,223,233,264,305,354,413,504,583,650,745,792,890,1021,1141,1305,1447,1619,1764,1928,2019,2140,2252,2334,2382,2417,2441,2453,2468,2482,2505,2542,2585,2697,2815,2912,3046,3136,3253,3353,3446,3527,3646,3744,3817,3868],"C":[5,5,5,5,5,7,12,19,32,43,54,54,60,66,75,83,93,102,104,109,114,126,159,185,185,185,196,201,230,264,285,390,489,595,691,789,909,976,1069,1167,1242,1401,1556,1761,1904,2050,2162,2276,2384,2454,2503,2545,2564,2570,2585,2602,2620,2647,2673,2757,2910,3017,3146,3276,3433,3571,3654,3733,3828,3929,4010,4056]}</script>
                         </div>
                         <div class="text-center mb-10"><p class="text-[10px] md:text-xs text-gray-500 tracking-widest">* 数据来自前公司项目，已隐去应用名称与绝对安装数，仅展示相对比例</p></div>
@@ -3455,7 +3454,7 @@
                     make('line', { x1: LEFT, x2: RIGHT, y1: sy(value), y2: sy(value), class: value === 0 ? 'ab-zero' : '' }, grid);
                     make('text', { x: LEFT - 10 * k, y: sy(value) + 4 * k, 'text-anchor': 'end' }, grid).textContent = tick ? `${tick * 2000}x` : '0';
                 }
-                [[0, '7/23'], [7, '7/30'], [END, '8/13'], [END + 7, '8/20']].forEach(([day, label]) => {
+                [[0, '7/23'], [7, '7/30'], [END + 7, '8/20']].forEach(([day, label]) => {
                     make('line', { x1: sx(day), x2: sx(day), y1: TOP, y2: BOTTOM, class: 'ab-vgrid' }, grid);
                     make('text', { x: sx(day), y: BOTTOM + 18 + 12 * k, 'text-anchor': 'middle' }, grid).textContent = label;
                 });
@@ -3530,14 +3529,6 @@
                     tooltip.style.top = `${TOP * scale}px`;
                     cross.classList.add('is-on');
                 };
-                // Hover or focus anywhere in a reading's half of the chart snaps the crosshair to that date.
-                const split = (sx(readings[0].day) + sx(readings[1].day)) / 2;
-                readings.forEach((reading, i) => {
-                    const hit = make('rect', { x: i ? split : LEFT, y: TOP, width: i ? RIGHT - split + 20 * k : split - LEFT, height: BOTTOM - TOP,
-                        class: 'ab-hit', tabindex: 0, role: 'button', 'aria-label': `${reading.date}：Icon C 领先原图标 ${reading.values.C}%` }, svg);
-                    ['pointerenter', 'focus', 'click'].forEach(type => hit.addEventListener(type, () => show(i)));
-                });
-
                 const startSignal = () => {
                     const length = track.getTotalLength();
                     const span = SPARKS * GAP;
