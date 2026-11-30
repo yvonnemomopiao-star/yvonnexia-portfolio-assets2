@@ -697,7 +697,11 @@
             pointer-events: none;
             transform: translate(calc(-100% - 14px), 0);
         }
-        .ab-tooltip--static { position: static; transform: none; margin-top: 12px; }
+        .ab-cross__halo { transform-box: fill-box; transform-origin: center; }
+        .ab-cross.is-pulse .ab-cross__halo { animation: abPulse 1.6s ease-in-out infinite; }
+        @keyframes abPulse { 0%, 100% { transform: scale(.7); opacity: .35; } 50% { transform: scale(1.35); opacity: 1; } }
+        @media (prefers-reduced-motion: reduce) { .ab-cross.is-pulse .ab-cross__halo { animation: none; } }
+        .ab-tap { fill: transparent; cursor: pointer; outline: none; -webkit-tap-highlight-color: transparent; }
         .ab-tooltip strong { color: #fff; }
         .ab-tooltip .ab-tooltip__c { color: #8f77e9; }
         .ab-tooltip__row { display: flex; justify-content: space-between; gap: 16px; }
@@ -3509,6 +3513,7 @@
                 const dotsAt = ['O', 'A', 'B'].map(() => make('circle', { r: (k > 1 ? 2.2 : 3.5) * k, class: 'ab-cross__dot' }, cross));
                 const halo = make('circle', { r: 13 * k, class: 'ab-cross__halo' }, cross);
                 const dotC = make('circle', { r: 5.5 * k, class: 'ab-cross__dot--c' }, cross);
+                let open = k === 1;
                 const show = index => {
                     const reading = readings[index];
                     const xr = sx(reading.day);
@@ -3520,15 +3525,23 @@
                         ? `<div class="ab-tooltip__row"><strong class="ab-tooltip__c">Icon C</strong><strong class="ab-tooltip__c">+${reading.values.C}%</strong></div>`
                         : `<div class="ab-tooltip__row"><span>Icon ${key}</span><span>+${reading.values[key]}%</span></div>`).join('');
                     tooltip.innerHTML = `<div><strong>${reading.date}</strong> 读取 · 相对原图标</div>${rows}<div class="ab-tooltip__note">Google 估算区间上限：Icon C 最高 +${reading.upper.C}%</div>`;
+                    // Phones: the box stays closed until the pulsing 8/20 dot is tapped.
+                    if (k > 1 && !open) { tooltip.hidden = true; cross.classList.add('is-on', 'is-pulse'); return; }
+                    cross.classList.remove('is-pulse');
                     tooltip.hidden = false;
-                    // Phones: the chart is too small to float the box over it, so it sits under the chart.
-                    tooltip.classList.toggle('ab-tooltip--static', k > 1);
-                    if (k > 1) { cross.classList.add('is-on'); return; }
                     const box = svg.getBoundingClientRect(), scale = box.width / 1000;
                     tooltip.style.left = `${Math.max(xr * scale, tooltip.offsetWidth + 14)}px`;
                     tooltip.style.top = `${TOP * scale}px`;
                     cross.classList.add('is-on');
                 };
+                if (k > 1) {
+                    const point = [sx(readings[1].day), sy(readings[1].installs.C)];
+                    const tap = make('circle', { cx: point[0], cy: point[1], r: 30 * k, class: 'ab-tap', tabindex: 0, role: 'button', 'aria-label': '查看 8/20 读数' }, svg);
+                    const toggle = event => { event.stopPropagation(); if (!cross.classList.contains('is-on')) return; open = !open; show(1); };
+                    tap.addEventListener('click', toggle);
+                    tap.addEventListener('keydown', event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); toggle(event); } });
+                    document.addEventListener('click', () => { if (open) { open = false; show(1); } });
+                }
                 const startSignal = () => {
                     const length = track.getTotalLength();
                     const span = SPARKS * GAP;
