@@ -3459,7 +3459,6 @@
                     make('text', { x: LEFT - 10 * k, y: sy(value) + 4 * k, 'text-anchor': 'end' }, grid).textContent = tick ? `${tick * 2000}x` : '0';
                 }
                 [[0, '7/23'], [7, '7/30'], [END + 7, '8/20']].forEach(([day, label]) => {
-                    make('line', { x1: sx(day), x2: sx(day), y1: TOP, y2: BOTTOM, class: 'ab-vgrid' }, grid);
                     make('text', { x: sx(day), y: BOTTOM + 18 + 12 * k, 'text-anchor': 'middle' }, grid).textContent = label;
                 });
 
