@@ -678,7 +678,6 @@
         .ab-signal { filter: url(#abGlow); opacity: 0; }
         .ab-cross { opacity: 0; transition: opacity .4s ease; pointer-events: none; }
         .ab-cross.is-on { opacity: 1; }
-        .ab-cross__rule { stroke: rgba(255, 255, 255, .35); stroke-width: 1; stroke-dasharray: 3 4; }
         .ab-cross__halo { fill: rgba(143, 119, 233, .28); }
         .ab-cross__dot--c { fill: #8f77e9; stroke: #fff; stroke-width: 1.5; vector-effect: non-scaling-stroke; }
         .ab-cross__dot { fill: #111; stroke: rgba(255, 255, 255, .6); stroke-width: 1.2; vector-effect: non-scaling-stroke; }
@@ -2375,7 +2374,7 @@
                                     </figure>
                             </div>
                         </div>
-                        <div class="rounded-lg border border-white/10 bg-white/[0.02] p-6 md:p-8 mb-6">
+                        <div class="mb-6">
                             <div class="flex flex-wrap items-baseline justify-between gap-2 mb-1">
                                 <p class="text-[10px] md:text-xs text-gray-500 tracking-widest uppercase">首次安装用户数 · 累计</p>
                             </div>
@@ -3508,7 +3507,6 @@
                 svg.appendChild(nodes);
                 svg.appendChild(head);
                 const cross = make('g', { class: 'ab-cross' }, nodes);
-                const rule = make('line', { y1: TOP, y2: BOTTOM, class: 'ab-cross__rule' }, cross);
                 const dotsAt = ['O', 'A', 'B'].map(() => make('circle', { r: (k > 1 ? 2.2 : 3.5) * k, class: 'ab-cross__dot' }, cross));
                 const halo = make('circle', { r: 13 * k, class: 'ab-cross__halo' }, cross);
                 const dotC = make('circle', { r: 5.5 * k, class: 'ab-cross__dot--c' }, cross);
@@ -3516,7 +3514,6 @@
                 const show = index => {
                     const reading = readings[index];
                     const xr = sx(reading.day);
-                    rule.setAttribute('x1', xr); rule.setAttribute('x2', xr);
                     ['O', 'A', 'B'].forEach((key, i) => { dotsAt[i].setAttribute('cx', xr); dotsAt[i].setAttribute('cy', sy(reading.installs[key])); });
                     [halo, dotC].forEach(c => { c.setAttribute('cx', xr); c.setAttribute('cy', sy(reading.installs.C)); });
                     // The reading box sits just left of the rule, at the top of the plot.
