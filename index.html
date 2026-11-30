@@ -682,11 +682,26 @@
         .ab-cross__halo { fill: rgba(143, 119, 233, .28); }
         .ab-cross__dot--c { fill: #8f77e9; stroke: #fff; stroke-width: 1.5; vector-effect: non-scaling-stroke; }
         .ab-cross__dot { fill: #111; stroke: rgba(255, 255, 255, .6); stroke-width: 1.2; vector-effect: non-scaling-stroke; }
-        .ab-pill rect { fill: #8f77e9; }
-        .ab-pill text { fill: #0b0b10; font-weight: 700; }
-        .ab-pill--ghost rect { fill: rgba(0, 0, 0, .6); stroke: rgba(255, 255, 255, .45); stroke-dasharray: 3 3; vector-effect: non-scaling-stroke; }
-        .ab-pill--ghost text { fill: #e5e7eb; font-weight: 600; }
-        .ab-cross__note { fill: #9ca3af; }
+        .ab-tooltip {
+            position: absolute;
+            z-index: 5;
+            min-width: 210px;
+            padding: 12px 14px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, .14);
+            background: rgba(12, 12, 16, .92);
+            backdrop-filter: blur(8px);
+            font-size: 12px;
+            line-height: 1.6;
+            color: #9ca3af;
+            pointer-events: none;
+            transform: translate(calc(-100% - 14px), 0);
+        }
+        .ab-tooltip--static { position: static; transform: none; margin-top: 12px; }
+        .ab-tooltip strong { color: #fff; }
+        .ab-tooltip .ab-tooltip__c { color: #8f77e9; }
+        .ab-tooltip__row { display: flex; justify-content: space-between; gap: 16px; }
+        .ab-tooltip__note { margin-top: 2px; font-size: 11px; color: #d1d5db; }
         .ab-hit { fill: transparent; cursor: pointer; outline: none; }
         .lumina-frame {
             overflow: hidden;
@@ -3491,38 +3506,28 @@
                 svg.appendChild(nodes);
                 svg.appendChild(head);
                 const cross = make('g', { class: 'ab-cross' }, nodes);
-                // Labels get an extra boost on phones, where the whole chart is drawn small.
-                const u = k > 1 ? k * 1.4 : 1;
-                const rule = make('line', { y1: TOP + 52 * (k > 1 ? k * 1.4 : 1), y2: BOTTOM, class: 'ab-cross__rule' }, cross);
+                const rule = make('line', { y1: TOP, y2: BOTTOM, class: 'ab-cross__rule' }, cross);
                 const dotsAt = ['O', 'A', 'B'].map(() => make('circle', { r: (k > 1 ? 2.2 : 3.5) * k, class: 'ab-cross__dot' }, cross));
                 const halo = make('circle', { r: 13 * k, class: 'ab-cross__halo' }, cross);
                 const dotC = make('circle', { r: 5.5 * k, class: 'ab-cross__dot--c' }, cross);
-                const pill = cls => {
-                    const g = make('g', { class: `ab-pill ${cls}` }, cross);
-                    return { g, rect: make('rect', { height: 24 * u, rx: 12 * u }, g), text: make('text', { 'font-size': 12 * u, 'dominant-baseline': 'central' }, g) };
-                };
-                const ghost = pill('ab-pill--ghost'), main = pill('');
-                const note = make('text', { 'font-size': 10.5 * u, 'text-anchor': 'middle', class: 'ab-cross__note' }, cross);
-                const setPill = (p, label, x, anchorRight) => {
-                    p.text.textContent = label;
-                    const w = p.text.getComputedTextLength() + 22 * u;
-                    const left = anchorRight ? x - w - 5 * u : x + 5 * u;
-                    p.rect.setAttribute('x', left); p.rect.setAttribute('y', TOP); p.rect.setAttribute('width', w);
-                    p.text.setAttribute('x', left + 11 * u); p.text.setAttribute('y', TOP + 12 * u);
-                    return w;
-                };
                 const show = index => {
                     const reading = readings[index];
-                    // Keep the pills inside the plot when the rule sits near the right edge.
-                    const x = Math.min(sx(reading.day), RIGHT - 150 * u);
                     const xr = sx(reading.day);
                     rule.setAttribute('x1', xr); rule.setAttribute('x2', xr);
                     ['O', 'A', 'B'].forEach((key, i) => { dotsAt[i].setAttribute('cx', xr); dotsAt[i].setAttribute('cy', sy(reading.installs[key])); });
                     [halo, dotC].forEach(c => { c.setAttribute('cx', xr); c.setAttribute('cy', sy(reading.installs.C)); });
-                    setPill(ghost, `${reading.date} 原图标基准`, x, true);
-                    setPill(main, `Icon C +${reading.values.C}%`, x, false);
-                    note.setAttribute('x', x); note.setAttribute('y', TOP + 44 * u);
-                    note.textContent = `A +${reading.values.A}% · B +${reading.values.B}% · C 估算上限 +${reading.upper.C}%`;
+                    // The reading box sits just left of the rule, at the top of the plot.
+                    const rows = ['C', 'B', 'A'].map(key => key === 'C'
+                        ? `<div class="ab-tooltip__row"><strong>Icon C</strong><strong class="ab-tooltip__c">+${reading.values.C}%</strong></div>`
+                        : `<div class="ab-tooltip__row"><span>Icon ${key}</span><span>+${reading.values[key]}%</span></div>`).join('');
+                    tooltip.innerHTML = `<div><strong>${reading.date}</strong> 读取 · 相对原图标</div>${rows}<div class="ab-tooltip__note">Google 估算区间上限：Icon C 最高 +${reading.upper.C}%</div>`;
+                    tooltip.hidden = false;
+                    // Phones: the chart is too small to float the box over it, so it sits under the chart.
+                    tooltip.classList.toggle('ab-tooltip--static', k > 1);
+                    if (k > 1) { cross.classList.add('is-on'); return; }
+                    const box = svg.getBoundingClientRect(), scale = box.width / 1000;
+                    tooltip.style.left = `${Math.max(xr * scale, tooltip.offsetWidth + 14)}px`;
+                    tooltip.style.top = `${TOP * scale}px`;
                     cross.classList.add('is-on');
                 };
                 // Hover or focus anywhere in a reading's half of the chart snaps the crosshair to that date.
