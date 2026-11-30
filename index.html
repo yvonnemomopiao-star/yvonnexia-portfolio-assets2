@@ -669,33 +669,25 @@
         .ab-icons__count span { transition: opacity .4s ease; }
         .ab-legend span { display: inline-flex; align-items: center; gap: 6px; }
         .ab-legend i { display: inline-block; width: 16px; height: 2px; border-radius: 2px; }
-        .ab-legend__c { background: linear-gradient(90deg, #9aa1ad, #fff); }
-        .ab-legend__ab { background: rgba(255, 255, 255, .3); }
+.ab-legend__c { background: #8f77e9; height: 3px !important; }
+        .ab-legend__o { background: rgba(255, 255, 255, .55); }
+        .ab-legend__ab { background: repeating-linear-gradient(90deg, rgba(255, 255, 255, .45) 0 4px, transparent 4px 7px); }
         .ab-chart { position: relative; }
         .ab-chart__svg { display: block; width: 100%; height: auto; overflow: visible; }
-        .ab-chart__grid line { stroke: rgba(255, 255, 255, .07); }
-        .ab-chart__grid .ab-zero { stroke: rgba(255, 255, 255, .45); }
-        .ab-chart__grid line, .ab-line { vector-effect: non-scaling-stroke; }
+        .ab-chart__grid line { stroke: rgba(255, 255, 255, .06); }
+        .ab-chart__grid .ab-zero { stroke: rgba(255, 255, 255, .3); }
+        .ab-chart__grid line, .ab-line, .ab-cross line { vector-effect: non-scaling-stroke; }
         .ab-chart__grid text { fill: #6b7280; font-size: var(--ab-font, 12px); }
         .ab-line { fill: none; stroke-linecap: round; stroke-linejoin: round; }
-        .ab-line--c { stroke: url(#abSilver); stroke-width: 3; }
-        .ab-line--ab { stroke: rgba(255, 255, 255, .26); stroke-width: 1.6; }
-        .ab-line--dash { stroke-dasharray: 5 7; }
-        .ab-signal { fill: none; stroke: #fff; stroke-linecap: round; filter: url(#abGlow); opacity: 0; }
-        .ab-node { cursor: pointer; outline: none; }
-        .ab-dot, .ab-node__orb { fill: #000; stroke: #e5e7eb; vector-effect: non-scaling-stroke; transition: fill .25s ease; }
-        .ab-dot { stroke-width: 1.6; }
-        .ab-node__orb { stroke-width: 3; }
-        .ab-dot.is-filled { fill: #e5e7eb; }
-        .ab-dot--c { stroke-width: 2.6; opacity: 0; transition: fill .25s ease, opacity .3s ease; }
-        .ab-dot--c.is-shown { opacity: 1; }
-        .ab-node--pending:not(.is-filled) .ab-node__orb { opacity: 0; }
-        .ab-node.is-filled .ab-node__orb { fill: url(#abOrb); }
-        .ab-dot--faint { stroke: rgba(255, 255, 255, .35); }
-        .ab-chart__grid .ab-vgrid { stroke: rgba(255, 255, 255, .05); stroke-dasharray: 2 4; }
-        .ab-node:focus-visible .ab-node__ring { stroke: #fff; }
-        .ab-node__ring { fill: none; stroke: transparent; stroke-width: 1.5; }
-        .ab-node--quiet .ab-node__orb, .ab-node--quiet .ab-dot--faint { display: none; }
+        .ab-line--c { stroke: #8f77e9; stroke-width: 3; }
+        .ab-line--o { stroke: rgba(255, 255, 255, .55); stroke-width: 1.6; }
+        .ab-line--ab { stroke: rgba(255, 255, 255, .4); stroke-width: 1.4; stroke-dasharray: 4 6; }
+        .ab-signal { filter: url(#abGlow); opacity: 0; }
+        .ab-cross { opacity: 0; transition: opacity .4s ease; pointer-events: none; }
+        .ab-cross.is-on { opacity: 1; }
+        .ab-cross__halo { fill: rgba(143, 119, 233, .28); }
+        .ab-cross__dot--c { fill: #8f77e9; stroke: #fff; stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+        .ab-cross__dot { fill: #111; stroke: rgba(255, 255, 255, .6); stroke-width: 1.2; vector-effect: non-scaling-stroke; }
         .ab-tooltip {
             position: absolute;
             z-index: 5;
@@ -709,10 +701,15 @@
             line-height: 1.6;
             color: #9ca3af;
             pointer-events: none;
-            transform: translate(-50%, calc(-100% - 16px));
+            transform: translate(calc(-100% - 14px), 0);
         }
-        .ab-tooltip--below { transform: translate(-50%, 16px); }
+        .ab-cross__halo { transform-box: fill-box; transform-origin: center; }
+        .ab-cross.is-pulse .ab-cross__halo { animation: abPulse 1.6s ease-in-out infinite; }
+        @keyframes abPulse { 0%, 100% { transform: scale(.7); opacity: .35; } 50% { transform: scale(1.35); opacity: 1; } }
+        @media (prefers-reduced-motion: reduce) { .ab-cross.is-pulse .ab-cross__halo { animation: none; } }
+        .ab-tap { fill: transparent; cursor: pointer; outline: none; -webkit-tap-highlight-color: transparent; }
         .ab-tooltip strong { color: #fff; }
+        .ab-tooltip .ab-tooltip__c { color: #8f77e9; }
         .ab-tooltip__row { display: flex; justify-content: space-between; gap: 16px; }
         .ab-tooltip__note { margin-top: 2px; font-size: 11px; color: #d1d5db; }
         .lumina-frame {
@@ -2427,7 +2424,6 @@
                         <div class="rounded-lg border border-white/10 bg-white/[0.02] p-6 md:p-8 mb-6">
                             <div class="flex flex-wrap items-baseline justify-between gap-2 mb-1">
                                 <p class="text-[10px] md:text-xs text-gray-500 tracking-widest uppercase">首次安装用户数 · 累计</p>
-                                <div class="ab-legend text-[10px] md:text-xs text-gray-500 flex gap-4" aria-hidden="true"><span><i class="ab-legend__c"></i>Icon C</span><span><i class="ab-legend__ab"></i>Icon A / B / 原图标</span></div>
                             </div>
                             <p class="text-xs text-gray-500 mb-4">Google Play 商品详情实验，四组各分配 25% 流量</p>
                             <div class="ab-chart" data-ab-chart>
@@ -2445,7 +2441,8 @@
                                 </svg>
                                 <div class="ab-tooltip" data-ab-tooltip role="status" aria-live="polite" hidden></div>
                             </div>
-                            <p class="text-[10px] md:text-xs text-gray-500 leading-relaxed mt-4">折线按 Google Play 后台曲线取点，8/13 之后只有 8/20 一次读数，两点直接相连；纵轴为相对刻度，已隐去真实安装数。将鼠标移到大圆点上可查看各方案相对原图标的领先幅度。</p>
+                            <div class="ab-legend text-[10px] md:text-xs text-gray-500 flex flex-wrap gap-4 mt-4" aria-hidden="true"><span><i class="ab-legend__c"></i>Icon C</span><span><i class="ab-legend__ab"></i>Icon A / B</span><span><i class="ab-legend__o"></i>原图标</span></div>
+                            <p class="text-[10px] md:text-xs text-gray-500 leading-relaxed mt-4">曲线按 Google Play 后台曲线逐日取点后平滑连接；8/13 之后只有 8/20 一次读数，中间一段为两点之间的平滑过渡。纵轴为相对刻度，已隐去真实安装数。</p>
                             <script type="application/json" data-ab-data>{"step":0.25,"end":17.61,"O":[5,5,5,5,5,7,12,19,32,43,54,54,60,66,74,82,92,101,103,103,113,115,115,159,185,185,185,201,232,274,303,385,457,501,572,601,657,728,836,937,1023,1183,1344,1528,1695,1883,2009,2084,2175,2243,2278,2317,2354,2393,2402,2416,2437,2474,2497,2597,2762,2927,3028,3106,3232,3296,3408,3507,3551,3652,3712,3748],"A":[5,5,5,5,5,7,12,20,33,44,55,55,62,68,76,84,95,104,106,106,116,118,118,162,189,189,189,205,234,280,310,376,447,513,594,662,758,846,906,1040,1162,1297,1403,1554,1711,1865,1957,2071,2205,2277,2331,2362,2409,2448,2457,2472,2498,2537,2565,2680,2840,2952,3088,3200,3312,3458,3544,3629,3709,3808,3840,3840],"B":[5,5,5,5,5,7,12,19,32,53,76,92,93,103,116,120,126,132,137,137,139,139,159,186,186,186,197,223,233,264,305,354,413,504,583,650,745,792,890,1021,1141,1305,1447,1619,1764,1928,2019,2140,2252,2334,2382,2417,2441,2453,2468,2482,2505,2542,2585,2697,2815,2912,3046,3136,3253,3353,3446,3527,3646,3744,3817,3868],"C":[5,5,5,5,5,7,12,19,32,43,54,54,60,66,75,83,93,102,104,109,114,126,159,185,185,185,196,201,230,264,285,390,489,595,691,789,909,976,1069,1167,1242,1401,1556,1761,1904,2050,2162,2276,2384,2454,2503,2545,2564,2570,2585,2602,2620,2647,2673,2757,2910,3017,3146,3276,3433,3571,3654,3733,3828,3929,4010,4056]}</script>
                         </div>
                         <div class="text-center mb-10"><p class="text-[10px] md:text-xs text-gray-500 tracking-widest">* 数据来自前公司项目，已隐去应用名称与绝对安装数，仅展示相对比例</p></div>
@@ -3502,7 +3499,7 @@
                 const END = data.end, DAY0 = 0, DAY1 = END + 7, MIN = 0, MAX = 6600;
                 // On narrow screens the 1000-unit viewBox shrinks a lot, so text and marks scale up by k.
                 const k = Math.max(1, 640 / (svg.getBoundingClientRect().width || 1000));
-                const HEIGHT = k > 1 ? 540 : 400;
+                const HEIGHT = k > 1 ? 680 : 480;
                 svg.setAttribute('viewBox', `0 0 1000 ${HEIGHT}`);
                 svg.style.setProperty('--ab-font', `${12 * k}px`);
                 const LEFT = 52 * k, RIGHT = 1000 - 32 * k, TOP = 16, BOTTOM = HEIGHT - 26 - 18 * k;
@@ -3526,97 +3523,109 @@
                     make('line', { x1: LEFT, x2: RIGHT, y1: sy(value), y2: sy(value), class: value === 0 ? 'ab-zero' : '' }, grid);
                     make('text', { x: LEFT - 10 * k, y: sy(value) + 4 * k, 'text-anchor': 'end' }, grid).textContent = tick ? `${tick * 2000}x` : '0';
                 }
-                [[0, '7/23'], [7, '7/30'], [END, '8/13'], [END + 7, '8/20']].forEach(([day, label]) => {
-                    make('line', { x1: sx(day), x2: sx(day), y1: TOP, y2: BOTTOM, class: 'ab-vgrid' }, grid);
+                [[0, '7/23'], [7, '7/30'], [END + 7, '8/20']].forEach(([day, label]) => {
                     make('text', { x: sx(day), y: BOTTOM + 18 + 12 * k, 'text-anchor': 'middle' }, grid).textContent = label;
                 });
 
-                const linePath = points => points.map((point, i) => `${i ? 'L' : 'M'}${point[0]},${point[1]}`).join(' ');
-                // Every other day from the traced curve (about 10 points), plus the 8/13 reading at the end.
-                const sampleDays = [...Array(Math.floor(END / 2) + 1).keys()].map(i => i * 2).filter(day => day < END - 1);
-                const sample = key => [...sampleDays.map(day => [sx(day), sy(data[key][Math.round(day / data.step)])]),
-                    [sx(END), sy(data[key][data[key].length - 1])]];
+                // Monotone cubic through the points, so cumulative curves bend smoothly but never dip backwards.
+                const smoothPath = pts => {
+                    const n = pts.length, d = [], m = [];
+                    for (let i = 0; i < n - 1; i++) d.push((pts[i + 1][1] - pts[i][1]) / (pts[i + 1][0] - pts[i][0]));
+                    m[0] = d[0]; m[n - 1] = d[n - 2];
+                    for (let i = 1; i < n - 1; i++) m[i] = d[i - 1] * d[i] <= 0 ? 0 : (d[i - 1] + d[i]) / 2;
+                    for (let i = 0; i < n - 1; i++) {
+                        if (d[i] === 0) { m[i] = m[i + 1] = 0; continue; }
+                        const a = m[i] / d[i], b = m[i + 1] / d[i], h = a * a + b * b;
+                        if (h > 9) { const t = 3 / Math.sqrt(h); m[i] = t * a * d[i]; m[i + 1] = t * b * d[i]; }
+                    }
+                    return pts.reduce((path, p, i) => {
+                        if (!i) return `M${p[0]},${p[1]}`;
+                        const q = pts[i - 1], dx = (p[0] - q[0]) / 3;
+                        return `${path} C${q[0] + dx},${q[1] + m[i - 1] * dx} ${p[0] - dx},${p[1] - m[i] * dx} ${p[0]},${p[1]}`;
+                    }, '');
+                };
+                // One point a day from the traced curve, then the 8/13 and 8/20 readings.
+                const days = [...Array(Math.floor(END)).keys()];
+                const series = key => [...days.map(day => [sx(day), sy(data[key][Math.round(day / data.step)])]),
+                    ...readings.map(reading => [sx(reading.day), sy(reading.installs[key])])];
 
                 const lines = svg.querySelector('[data-ab-lines]');
                 const clip = make('clipPath', { id: 'abReveal' }, svg.querySelector('defs'));
                 const reveal = make('rect', { x: 0, y: -40, width: reduceMotion ? 1000 : LEFT, height: HEIGHT + 80 }, clip);
                 // The grey lines stay on screen; only line C is revealed by the orb.
                 const linesC = make('g', { 'clip-path': 'url(#abReveal)' }, lines);
-                let fullC = '', dailyC = [];
+                const kinds = { O: 'ab-line--o', A: 'ab-line--ab', B: 'ab-line--ab', C: 'ab-line--c' };
+                let fullC = '';
                 ['O', 'A', 'B', 'C'].forEach(key => {
-                    const traced = sample(key);
-                    // Only the origin (7/23) gets a hollow point; the line itself carries the turns.
-                    if (key === 'C') dailyC = traced.slice(0, 1);
-                    const last = traced[traced.length - 1];
-                    const read = [sx(readings[1].day), sy(readings[1].installs[key])];
-                    const solid = linePath(traced);
-                    const dashed = `M${last[0]},${last[1]} L${read[0]},${read[1]}`;
-                    const kind = key === 'C' ? 'ab-line--c' : 'ab-line--ab';
-                    const target = key === 'C' ? linesC : lines;
-                    make('path', { d: dashed, class: `ab-line ${kind}` }, target);
-                    make('path', { d: solid, class: `ab-line ${kind}` }, target);
-                    if (key === 'C') fullC = `${solid} L${read[0]},${read[1]}`;
+                    const d = smoothPath(series(key));
+                    make('path', { d, class: `ab-line ${kinds[key]}` }, key === 'C' ? linesC : lines);
+                    if (key === 'C') fullC = d;
                 });
                 const track = make('path', { d: fullC, fill: 'none', stroke: 'none' }, svg);
-                const signal = make('path', { d: fullC, class: 'ab-signal', 'stroke-width': 3.5 * k }, svg);
-                const head = make('circle', { r: 6 * k, fill: 'url(#abOrb)', filter: 'url(#abGlow)', opacity: 0 }, svg);
+                // The travelling light: a short chain of dots whose opacity peaks in the middle, so both ends fade out.
+                const signal = make('g', { class: 'ab-signal' }, svg);
+                const SPARKS = 18, GAP = 1.8 * k;
+                const sparks = [...Array(SPARKS)].map((_, i) => make('circle', { r: 2 * k, fill: '#ddd6fe', opacity: Math.sin(Math.PI * (i + .5) / SPARKS) }, signal));
+                const head = make('circle', { r: 6 * k, fill: '#8f77e9', filter: 'url(#abGlow)', opacity: 0 }, svg);
 
+                // Crosshair: a dashed rule at a reading date, a dot on each line, and value pills on top.
                 const nodes = svg.querySelector('[data-ab-nodes]');
-                svg.appendChild(nodes); // orbs sit above the travelling light
+                svg.appendChild(nodes);
                 svg.appendChild(head);
-                const showTip = (reading, anchor) => {
-                    const box = svg.getBoundingClientRect();
-                    const scale = box.width / 1000;
-                    const rows = ['C', 'B', 'A'].map(key => `<div class="ab-tooltip__row"><span>${key === 'C' ? '<strong>Icon C</strong>' : `Icon ${key}`}</span><span>${key === 'C' ? '<strong>' : ''}+${reading.values[key]}%${key === 'C' ? '</strong>' : ''}</span></div>`).join('');
+                const cross = make('g', { class: 'ab-cross' }, nodes);
+                const dotsAt = ['O', 'A', 'B'].map(() => make('circle', { r: (k > 1 ? 2.2 : 3.5) * k, class: 'ab-cross__dot' }, cross));
+                const halo = make('circle', { r: 13 * k, class: 'ab-cross__halo' }, cross);
+                const dotC = make('circle', { r: 5.5 * k, class: 'ab-cross__dot--c' }, cross);
+                let open = k === 1;
+                const show = index => {
+                    const reading = readings[index];
+                    const xr = sx(reading.day);
+                    ['O', 'A', 'B'].forEach((key, i) => { dotsAt[i].setAttribute('cx', xr); dotsAt[i].setAttribute('cy', sy(reading.installs[key])); });
+                    [halo, dotC].forEach(c => { c.setAttribute('cx', xr); c.setAttribute('cy', sy(reading.installs.C)); });
+                    // The reading box sits just left of the rule, at the top of the plot.
+                    const rows = ['C', 'B', 'A'].map(key => key === 'C'
+                        ? `<div class="ab-tooltip__row"><strong class="ab-tooltip__c">Icon C</strong><strong class="ab-tooltip__c">+${reading.values.C}%</strong></div>`
+                        : `<div class="ab-tooltip__row"><span>Icon ${key}</span><span>+${reading.values[key]}%</span></div>`).join('');
                     tooltip.innerHTML = `<div><strong>${reading.date}</strong> 读取 · 相对原图标</div>${rows}<div class="ab-tooltip__note">Google 估算区间上限：Icon C 最高 +${reading.upper.C}%</div>`;
+                    // Phones: the box stays closed until the pulsing 8/20 dot is tapped.
+                    if (k > 1 && !open) { tooltip.hidden = true; cross.classList.add('is-on', 'is-pulse'); return; }
+                    cross.classList.remove('is-pulse');
                     tooltip.hidden = false;
-                    const left = Math.min(Math.max(anchor[0] * scale, 110), box.width - 110);
-                    tooltip.style.left = `${left}px`;
-                    tooltip.style.top = `${anchor[1] * scale}px`;
-                    tooltip.classList.toggle('ab-tooltip--below', anchor[1] * scale < 160);
+                    const box = svg.getBoundingClientRect(), scale = box.width / 1000;
+                    tooltip.style.left = `${Math.max(xr * scale, tooltip.offsetWidth + 14)}px`;
+                    tooltip.style.top = `${TOP * scale}px`;
+                    cross.classList.add('is-on');
                 };
-                const hideTip = () => { tooltip.hidden = true; };
-                // Hollow points on line C; a point is solid only while the orb or the light is passing it.
-                const dots = dailyC.map(([x, y]) => ({ x, el: make('circle', { cx: x, cy: y, r: 4.5 * k, class: 'ab-dot ab-dot--c' }, nodes) }));
-                // 8/13 keeps its hover tooltip but shows no orb, so only the start and the end are marked.
-                const nodeGroups = readings.map((reading, i) => {
-                    const group = make('g', { class: i ? 'ab-node' : 'ab-node ab-node--quiet', tabindex: 0, role: 'button', 'aria-label': `${reading.date}：Icon C 领先原图标 ${reading.values.C}%` }, nodes);
-                    ['O', 'A', 'B'].forEach(key => make('circle', { cx: sx(reading.day), cy: sy(reading.installs[key]), r: 3.5 * k, class: 'ab-dot ab-dot--faint' }, group));
-                    const point = [sx(reading.day), sy(reading.installs.C)];
-                    make('circle', { cx: point[0], cy: point[1], r: 6.5 * k, class: 'ab-node__orb' }, group);
-                    group.classList.add('ab-node--pending');
-                    make('circle', { cx: point[0], cy: point[1], r: 12 * k, class: 'ab-node__ring' }, group);
-                    make('rect', { x: point[0] - 22 * k, y: TOP, width: 44 * k, height: BOTTOM - TOP, fill: 'transparent' }, group);
-                    ['pointerenter', 'focus', 'click'].forEach(type => group.addEventListener(type, () => showTip(reading, point)));
-                    ['pointerleave', 'blur'].forEach(type => group.addEventListener(type, hideTip));
-                    return { group, x: point[0] };
-                });
-
-                const near = 14 * k;
-                const lightDots = x => dots.forEach(dot => dot.el.classList.toggle('is-filled', Math.abs(x - dot.x) < near));
+                if (k > 1) {
+                    const point = [sx(readings[1].day), sy(readings[1].installs.C)];
+                    const tap = make('circle', { cx: point[0], cy: point[1], r: 30 * k, class: 'ab-tap', tabindex: 0, role: 'button', 'aria-label': '查看 8/20 读数' }, svg);
+                    const toggle = event => { event.stopPropagation(); if (!cross.classList.contains('is-on')) return; open = !open; show(1); };
+                    tap.addEventListener('click', toggle);
+                    tap.addEventListener('keydown', event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); toggle(event); } });
+                    document.addEventListener('click', () => { if (open) { open = false; show(1); } });
+                }
                 const startSignal = () => {
                     const length = track.getTotalLength();
-                    signal.style.strokeDasharray = `70 ${length + 70}`;
+                    const span = SPARKS * GAP;
                     signal.style.opacity = '1';
-                    const cycle = 3400;
                     const loop = now => {
-                        const t = (now % cycle) / cycle;
+                        const t = (now % 3400) / 3400;
                         const eased = t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
-                        const offset = 70 - eased * (length + 70);
-                        signal.style.strokeDashoffset = offset;
-                        // The bright end of the dash is at distance -offset + 70 along the path.
-                        const tip = Math.min(Math.max(70 - offset, 0), length);
-                        lightDots(tip > 0 && tip < length ? track.getPointAtLength(tip).x : -1e4);
+                        const tip = eased * (length + span);
+                        sparks.forEach((spark, i) => {
+                            const at = tip - i * GAP;
+                            const inside = at >= 0 && at <= length;
+                            spark.style.display = inside ? '' : 'none';
+                            if (!inside) return;
+                            const point = track.getPointAtLength(at);
+                            spark.setAttribute('cx', point.x); spark.setAttribute('cy', point.y);
+                        });
                         requestAnimationFrame(loop);
                     };
                     requestAnimationFrame(loop);
                 };
-                const reach = x => {
-                    dots.forEach(dot => { if (x >= dot.x - 1) dot.el.classList.add('is-shown'); });
-                    nodeGroups.forEach(node => { if (x >= node.x - 1) node.group.classList.add('is-filled'); });
-                };
                 if (reduceMotion) {
-                    reach(1e4);
+                    show(1);
                     return;
                 }
                 // Line C starts drawing once about half of the chart is on screen.
@@ -3633,11 +3642,10 @@
                     head.setAttribute('cx', point.x);
                     head.setAttribute('cy', point.y);
                     reveal.setAttribute('width', point.x);
-                    reach(point.x);
-                    lightDots(point.x);
                     if (t < 1) return requestAnimationFrame(frame);
                     head.setAttribute('opacity', 0);
                     reveal.setAttribute('width', 1000);
+                    show(1);
                     startSignal();
                 };
                 requestAnimationFrame(frame);
