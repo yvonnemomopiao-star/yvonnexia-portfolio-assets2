@@ -3416,7 +3416,7 @@
                 const END = data.end, DAY0 = 0, DAY1 = END + 7, MIN = 0, MAX = 6600;
                 // On narrow screens the 1000-unit viewBox shrinks a lot, so text and marks scale up by k.
                 const k = Math.max(1, 640 / (svg.getBoundingClientRect().width || 1000));
-                const HEIGHT = k > 1 ? 540 : 400;
+                const HEIGHT = k > 1 ? 680 : 480;
                 svg.setAttribute('viewBox', `0 0 1000 ${HEIGHT}`);
                 svg.style.setProperty('--ab-font', `${12 * k}px`);
                 const LEFT = 52 * k, RIGHT = 1000 - 32 * k, TOP = 16, BOTTOM = HEIGHT - 26 - 18 * k;
