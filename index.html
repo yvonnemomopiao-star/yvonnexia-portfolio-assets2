@@ -675,7 +675,7 @@
         .ab-line--c { stroke: #8f77e9; stroke-width: 3; }
         .ab-line--o { stroke: rgba(255, 255, 255, .55); stroke-width: 1.6; }
         .ab-line--ab { stroke: rgba(255, 255, 255, .4); stroke-width: 1.4; stroke-dasharray: 4 6; }
-        .ab-signal { fill: none; stroke: #c4b5fd; stroke-linecap: round; filter: url(#abGlow); opacity: 0; }
+        .ab-signal { filter: url(#abGlow); opacity: 0; }
         .ab-cross { opacity: 0; transition: opacity .4s ease; pointer-events: none; }
         .ab-cross.is-on { opacity: 1; }
         .ab-cross__rule { stroke: rgba(255, 255, 255, .35); stroke-width: 1; stroke-dasharray: 3 4; }
@@ -3480,7 +3480,10 @@
                     if (key === 'C') fullC = d;
                 });
                 const track = make('path', { d: fullC, fill: 'none', stroke: 'none' }, svg);
-                const signal = make('path', { d: fullC, class: 'ab-signal', 'stroke-width': 3.5 * k }, svg);
+                // The travelling light: a short chain of dots whose opacity peaks in the middle, so both ends fade out.
+                const signal = make('g', { class: 'ab-signal' }, svg);
+                const SPARKS = 18, GAP = 1.8 * k;
+                const sparks = [...Array(SPARKS)].map((_, i) => make('circle', { r: 2 * k, fill: '#ddd6fe', opacity: Math.sin(Math.PI * (i + .5) / SPARKS) }, signal));
                 const head = make('circle', { r: 6 * k, fill: '#8f77e9', filter: 'url(#abGlow)', opacity: 0 }, svg);
 
                 // Crosshair: a dashed rule at a reading date, a dot on each line, and value pills on top.
@@ -3530,9 +3533,23 @@
 
                 const startSignal = () => {
                     const length = track.getTotalLength();
-                    signal.style.strokeDasharray = `70 ${length + 70}`;
+                    const span = SPARKS * GAP;
                     signal.style.opacity = '1';
-                    signal.animate([{ strokeDashoffset: 70 }, { strokeDashoffset: -length }], { duration: 3400, iterations: Infinity, easing: 'ease-in-out' });
+                    const loop = now => {
+                        const t = (now % 3400) / 3400;
+                        const eased = t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+                        const tip = eased * (length + span);
+                        sparks.forEach((spark, i) => {
+                            const at = tip - i * GAP;
+                            const inside = at >= 0 && at <= length;
+                            spark.style.display = inside ? '' : 'none';
+                            if (!inside) return;
+                            const point = track.getPointAtLength(at);
+                            spark.setAttribute('cx', point.x); spark.setAttribute('cy', point.y);
+                        });
+                        requestAnimationFrame(loop);
+                    };
+                    requestAnimationFrame(loop);
                 };
                 if (reduceMotion) {
                     show(1);
