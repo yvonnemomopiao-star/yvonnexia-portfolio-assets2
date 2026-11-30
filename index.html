@@ -3491,35 +3491,37 @@
                 svg.appendChild(nodes);
                 svg.appendChild(head);
                 const cross = make('g', { class: 'ab-cross' }, nodes);
-                const rule = make('line', { y1: TOP + 30 * k, y2: BOTTOM, class: 'ab-cross__rule' }, cross);
-                const dotsAt = ['O', 'A', 'B'].map(() => make('circle', { r: 3.5 * k, class: 'ab-cross__dot' }, cross));
+                // Labels get an extra boost on phones, where the whole chart is drawn small.
+                const u = k > 1 ? k * 1.4 : 1;
+                const rule = make('line', { y1: TOP + 52 * (k > 1 ? k * 1.4 : 1), y2: BOTTOM, class: 'ab-cross__rule' }, cross);
+                const dotsAt = ['O', 'A', 'B'].map(() => make('circle', { r: (k > 1 ? 2.2 : 3.5) * k, class: 'ab-cross__dot' }, cross));
                 const halo = make('circle', { r: 13 * k, class: 'ab-cross__halo' }, cross);
                 const dotC = make('circle', { r: 5.5 * k, class: 'ab-cross__dot--c' }, cross);
                 const pill = cls => {
                     const g = make('g', { class: `ab-pill ${cls}` }, cross);
-                    return { g, rect: make('rect', { height: 24 * k, rx: 12 * k }, g), text: make('text', { 'font-size': 12 * k, 'dominant-baseline': 'central' }, g) };
+                    return { g, rect: make('rect', { height: 24 * u, rx: 12 * u }, g), text: make('text', { 'font-size': 12 * u, 'dominant-baseline': 'central' }, g) };
                 };
                 const ghost = pill('ab-pill--ghost'), main = pill('');
-                const note = make('text', { 'font-size': 10.5 * k, 'text-anchor': 'middle', class: 'ab-cross__note' }, cross);
+                const note = make('text', { 'font-size': 10.5 * u, 'text-anchor': 'middle', class: 'ab-cross__note' }, cross);
                 const setPill = (p, label, x, anchorRight) => {
                     p.text.textContent = label;
-                    const w = p.text.getComputedTextLength() + 22 * k;
-                    const left = anchorRight ? x - w - 5 * k : x + 5 * k;
+                    const w = p.text.getComputedTextLength() + 22 * u;
+                    const left = anchorRight ? x - w - 5 * u : x + 5 * u;
                     p.rect.setAttribute('x', left); p.rect.setAttribute('y', TOP); p.rect.setAttribute('width', w);
-                    p.text.setAttribute('x', left + 11 * k); p.text.setAttribute('y', TOP + 12 * k);
+                    p.text.setAttribute('x', left + 11 * u); p.text.setAttribute('y', TOP + 12 * u);
                     return w;
                 };
                 const show = index => {
                     const reading = readings[index];
                     // Keep the pills inside the plot when the rule sits near the right edge.
-                    const x = Math.min(sx(reading.day), RIGHT - 150 * k);
+                    const x = Math.min(sx(reading.day), RIGHT - 150 * u);
                     const xr = sx(reading.day);
                     rule.setAttribute('x1', xr); rule.setAttribute('x2', xr);
                     ['O', 'A', 'B'].forEach((key, i) => { dotsAt[i].setAttribute('cx', xr); dotsAt[i].setAttribute('cy', sy(reading.installs[key])); });
                     [halo, dotC].forEach(c => { c.setAttribute('cx', xr); c.setAttribute('cy', sy(reading.installs.C)); });
                     setPill(ghost, `${reading.date} 原图标基准`, x, true);
                     setPill(main, `Icon C +${reading.values.C}%`, x, false);
-                    note.setAttribute('x', x); note.setAttribute('y', TOP + 44 * k);
+                    note.setAttribute('x', x); note.setAttribute('y', TOP + 44 * u);
                     note.textContent = `A +${reading.values.A}% · B +${reading.values.B}% · C 估算上限 +${reading.upper.C}%`;
                     cross.classList.add('is-on');
                 };
