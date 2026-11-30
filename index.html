@@ -3518,7 +3518,7 @@
                     [halo, dotC].forEach(c => { c.setAttribute('cx', xr); c.setAttribute('cy', sy(reading.installs.C)); });
                     // The reading box sits just left of the rule, at the top of the plot.
                     const rows = ['C', 'B', 'A'].map(key => key === 'C'
-                        ? `<div class="ab-tooltip__row"><strong>Icon C</strong><strong class="ab-tooltip__c">+${reading.values.C}%</strong></div>`
+                        ? `<div class="ab-tooltip__row"><strong class="ab-tooltip__c">Icon C</strong><strong class="ab-tooltip__c">+${reading.values.C}%</strong></div>`
                         : `<div class="ab-tooltip__row"><span>Icon ${key}</span><span>+${reading.values[key]}%</span></div>`).join('');
                     tooltip.innerHTML = `<div><strong>${reading.date}</strong> 读取 · 相对原图标</div>${rows}<div class="ab-tooltip__note">Google 估算区间上限：Icon C 最高 +${reading.upper.C}%</div>`;
                     tooltip.hidden = false;
