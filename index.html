@@ -1054,10 +1054,20 @@
         .veyra-process__steps b { display: block; color: #a78bfa; font-size: 12px; letter-spacing: .1em; margin-bottom: 4px; }
         .veyra-process__pair { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
         .veyra-process__pair figure { margin: 0; }
-        .veyra-process__pair img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top left; border-radius: 8px; border: 1px solid rgba(255,255,255,.1); }
+        .veyra-process__pair img { display: block; width: 100%; aspect-ratio: 1440 / 921; object-fit: cover; object-position: top left; border-radius: 8px; border: 1px solid rgba(255,255,255,.1); }
         .veyra-process__pair figcaption { margin-top: 10px; color: #9ca3af; font-size: 13px; line-height: 1.6; }
         .veyra-process__pair figcaption b { color: #fff; margin-right: 8px; }
+        .veyra-process__sub { color: #d1d5db; font-size: 14px; margin: 0 0 12px; }
+        .veyra-process__colors { margin: 0 0 28px; }
+        .veyra-process__swatches { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 12px; }
+        .veyra-process__swatches figure { margin: 0; }
+        .veyra-process__swatches img { display: block; width: 100%; aspect-ratio: 1496 / 642; object-fit: cover; object-position: top left; border-radius: 6px; border: 1px solid rgba(255,255,255,.1); }
+        .veyra-process__swatches .is-chosen img { border-color: #fb6a3c; }
+        .veyra-process__swatches figcaption { margin-top: 8px; color: #9ca3af; font-size: 12px; line-height: 1.5; }
+        .veyra-process__swatches figcaption b { color: #fff; margin-right: 6px; }
+        .veyra-process__swatches .is-chosen figcaption { color: #fb6a3c; }
         @media (max-width: 767px) {
+            .veyra-process__swatches { grid-template-columns: 1fr 1fr; }
             .veyra-process__steps { grid-template-columns: 1fr; gap: 0; border: 1px solid rgba(255,255,255,.1); border-radius: 8px; }
             .veyra-process__steps li { border: 0; border-radius: 0; padding: 10px 14px; display: flex; gap: 12px; }
             .veyra-process__steps li + li { border-top: 1px solid rgba(255,255,255,.06); }
@@ -2506,7 +2516,7 @@
                             </div>
                         </div>
                         <div class="text-center mb-10"><p class="text-[10px] md:text-xs text-gray-500 tracking-widest">* 截图为应用内置样本数据，不代表真实行情或投资建议</p></div>
-                        <!-- Veyra 设计流程：灰稿 → 成品（线框图来自「Veyra 版面线框图」画布） -->
+                        <!-- Veyra 设计流程：灰稿（「Veyra 版面线框图」画布）→ 定稿第一版（Veyra 合并稿） -->
                         <div class="veyra-process">
                             <h5 class="veyra-process__title">设计流程 <span>Process</span></h5>
                             <p class="veyra-process__lead">不先画静态线框图，而是用可运行的代码做设计稿，再回到 Figma 精修。</p>
@@ -2514,17 +2524,26 @@
                                 <li><b>01</b>Vibe coding 搭出可运行原型</li>
                                 <li><b>02</b>锁定整体框架和页面结构</li>
                                 <li><b>03</b>剥成灰稿，只定位置和内容</li>
-                                <li><b>04</b>导出到 Figma 精修</li>
+                                <li><b>04</b>试几个配色方向，在 Figma 精修定稿</li>
                                 <li><b>05</b>用自己的风格提取 skill 还原视觉</li>
                             </ol>
+                            <div class="veyra-process__colors">
+                                <p class="veyra-process__sub">第 04 步 · 配色方向：在同一页灰稿上试了 6 个方向，这里是其中 4 个</p>
+                                <div class="veyra-process__swatches">
+                                    <figure><img src="projectui/veyra-color-a.jpg" loading="lazy" decoding="async" alt="配色方向 A：纯灰中性色" data-lightbox-current><figcaption><b>A</b>纯灰中性色</figcaption></figure>
+                                    <figure><img src="projectui/veyra-color-b2.jpg" loading="lazy" decoding="async" alt="配色方向 B2：黑白红加点阵数字" data-lightbox-current><figcaption><b>B2</b>黑白红 + 点阵数字</figcaption></figure>
+                                    <figure><img src="projectui/veyra-color-a2.jpg" loading="lazy" decoding="async" alt="配色方向 A2：黑白加低饱和彩色" data-lightbox-current><figcaption><b>A2</b>黑白 + 低饱和彩色</figcaption></figure>
+                                    <figure class="is-chosen"><img src="projectui/veyra-color-g.jpg" loading="lazy" decoding="async" alt="配色方向 G：黑白加单一橙红，最终选定" data-lightbox-current><figcaption><b>G</b>黑白 + 单一橙红 · 选定</figcaption></figure>
+                                </div>
+                            </div>
                             <div class="veyra-process__pair">
                                 <figure>
-                                    <img src="projectui/veyra-wireframe.jpg" loading="lazy" decoding="async" alt="Veyra 个股研究 K 线页的灰度结构稿" data-lightbox-current>
-                                    <figcaption><b>灰稿</b>结构稿只定位置和内容，不定颜色。共 13 张，包含窄窗 390 宽度和各种空状态、出错状态。</figcaption>
+                                    <img src="projectui/veyra-wireframe.jpg" loading="lazy" decoding="async" alt="Veyra 个股研究总览页的灰度结构稿" data-lightbox-current>
+                                    <figcaption><b>灰稿</b>只定位置和内容，不定颜色。共 13 张，包括窄窗 390 宽度和各种空状态、出错状态；在这套灰稿上再试配色方向。</figcaption>
                                 </figure>
                                 <figure>
-                                    <img src="projectui/veyra-research.jpg" loading="lazy" decoding="async" alt="Veyra 个股研究 K 线页的成品界面" data-lightbox-current>
-                                    <figcaption><b>成品</b>还原风格后的实际界面。</figcaption>
+                                    <img src="projectui/veyra-final-v1.jpg" loading="lazy" decoding="async" alt="Veyra 个股研究总览页的定稿第一版" data-lightbox-current>
+                                    <figcaption><b>定稿第一版</b>沿 G 方向定稿：卡片、描边、圆角按 Figma 稿的数值定，橙红色只留给提示和关键结论。</figcaption>
                                 </figure>
                             </div>
                         </div>
