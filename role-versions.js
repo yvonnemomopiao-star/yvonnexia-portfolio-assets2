@@ -12,7 +12,7 @@
  * 作品 id 对照（index.html 里每个作品外层 div 的 id）：
  *   proj-01 MV 场景概念    proj-02 K-POP AIMV 宣发   proj-03 MV 投流广告
  *   proj-04 舞台视效       proj-05 音乐节海报         proj-06 Q 版手办
- *   proj-07 LoRA 炼制
+ *   proj-07 LoRA 炼制      proj-08 互动粒子实验
  *   proj-ui-01 图标 A/B 测试   proj-ui-02 Veyra   proj-ui-03 Lumina
  *   proj-09 欧美卡通 RPG   proj-10 女性向换装         proj-11 日本动画场景
  * 版本里的编号（01、02……）会按显示顺序自动重排，不用手改。
