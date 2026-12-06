@@ -1044,6 +1044,26 @@
             .chapter-directory__detail { transition: none; }
             .chapter-directory__detail { transform: none; }
         }
+        /* Veyra 设计流程 */
+        .veyra-process { margin: 0 0 56px; padding-top: 32px; border-top: 1px solid rgba(255,255,255,.1); }
+        .veyra-process__title { color: #fff; font-weight: 700; font-size: 18px; margin: 0 0 8px; }
+        .veyra-process__title span { font-size: 12px; color: #6b7280; font-weight: 400; text-transform: uppercase; letter-spacing: .1em; margin-left: 8px; }
+        .veyra-process__lead { color: #9ca3af; font-size: 14px; line-height: 1.7; margin: 0 0 20px; }
+        .veyra-process__steps { list-style: none; padding: 0; margin: 0 0 28px; display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 12px; }
+        .veyra-process__steps li { border: 1px solid rgba(255,255,255,.1); border-radius: 8px; padding: 12px 14px; color: #d1d5db; font-size: 13px; line-height: 1.5; }
+        .veyra-process__steps b { display: block; color: #a78bfa; font-size: 12px; letter-spacing: .1em; margin-bottom: 4px; }
+        .veyra-process__pair { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+        .veyra-process__pair figure { margin: 0; }
+        .veyra-process__pair img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top left; border-radius: 8px; border: 1px solid rgba(255,255,255,.1); }
+        .veyra-process__pair figcaption { margin-top: 10px; color: #9ca3af; font-size: 13px; line-height: 1.6; }
+        .veyra-process__pair figcaption b { color: #fff; margin-right: 8px; }
+        @media (max-width: 767px) {
+            .veyra-process__steps { grid-template-columns: 1fr; gap: 0; border: 1px solid rgba(255,255,255,.1); border-radius: 8px; }
+            .veyra-process__steps li { border: 0; border-radius: 0; padding: 10px 14px; display: flex; gap: 12px; }
+            .veyra-process__steps li + li { border-top: 1px solid rgba(255,255,255,.06); }
+            .veyra-process__steps b { display: inline; margin: 0; }
+            .veyra-process__pair { grid-template-columns: 1fr; gap: 20px; }
+        }
         /* 按岗位版本（role-versions.js）隐藏的作品、分类和菜单项 */
         [data-role-hidden] { display: none !important; }
     </style>
@@ -2486,6 +2506,28 @@
                             </div>
                         </div>
                         <div class="text-center mb-10"><p class="text-[10px] md:text-xs text-gray-500 tracking-widest">* 截图为应用内置样本数据，不代表真实行情或投资建议</p></div>
+                        <!-- Veyra 设计流程：灰稿 → 成品（线框图来自「Veyra 版面线框图」画布） -->
+                        <div class="veyra-process">
+                            <h5 class="veyra-process__title">设计流程 <span>Process</span></h5>
+                            <p class="veyra-process__lead">不先画静态线框图，而是用可运行的代码做设计稿，再回到 Figma 精修。</p>
+                            <ol class="veyra-process__steps">
+                                <li><b>01</b>Vibe coding 搭出可运行原型</li>
+                                <li><b>02</b>锁定整体框架和页面结构</li>
+                                <li><b>03</b>剥成灰稿，只定位置和内容</li>
+                                <li><b>04</b>导出到 Figma 精修</li>
+                                <li><b>05</b>用自己的风格提取 skill 还原视觉</li>
+                            </ol>
+                            <div class="veyra-process__pair">
+                                <figure>
+                                    <img src="projectui/veyra-wireframe.jpg" loading="lazy" decoding="async" alt="Veyra 个股研究 K 线页的灰度结构稿" data-lightbox-current>
+                                    <figcaption><b>灰稿</b>结构稿只定位置和内容，不定颜色。共 13 张，包含窄窗 390 宽度和各种空状态、出错状态。</figcaption>
+                                </figure>
+                                <figure>
+                                    <img src="projectui/veyra-research.jpg" loading="lazy" decoding="async" alt="Veyra 个股研究 K 线页的成品界面" data-lightbox-current>
+                                    <figcaption><b>成品</b>还原风格后的实际界面。</figcaption>
+                                </figure>
+                            </div>
+                        </div>
                         <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-10">
                             <div>
                                 <h5 class="text-white font-bold text-base lg:text-lg mb-2 flex items-center gap-2"><span class="w-1.5 h-1.5 bg-purple-500 rounded-full"></span>产品定义 <span class="text-[10px] lg:text-xs text-gray-500 font-normal uppercase ml-2">Product</span></h5>
