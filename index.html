@@ -1044,6 +1044,8 @@
             .chapter-directory__detail { transition: none; }
             .chapter-directory__detail { transform: none; }
         }
+        /* 按岗位版本（role-versions.js）隐藏的作品、分类和菜单项 */
+        [data-role-hidden] { display: none !important; }
     </style>
     <!-- Tailwind 预编译样式（改了 class 之后运行 scripts/build-css.sh 重新生成）。放在 head 最后，保持和原先 CDN 注入时相同的层叠顺序 -->
     <link rel="stylesheet" href="tailwind.css">
@@ -3135,6 +3137,8 @@
             lazyImages.forEach(img => imagePreloadObserver.observe(img));
         }
     </script>
+    <!-- 按岗位版本：?role=aigc / ?role=ui。要在署名动画之前运行 -->
+    <script src="role-versions.js"></script>
     <script>
         (() => {
             const signature = document.getElementById('heroSignature');
