@@ -8,6 +8,8 @@
  *
  * 作品内容只在 index.html 里维护一份。这里只决定「每个版本放哪些作品、按什么顺序」，
  * 以及首屏署名、个人简介、网页标题这几处文字。
+ * 作品卡片里某段文字只想在某个版本出现：在 index.html 里给它加 data-role-only="aigc"，
+ * 原来那段加 data-role-except="aigc"（目前用在 Lumina 卡片）。
  * 想调整某个版本：改下面 projects 数组里的作品 id 和顺序即可。
  * 作品 id 对照（index.html 里每个作品外层 div 的 id）：
  *   proj-01 MV 场景概念    proj-02 K-POP AIMV 宣发   proj-03 MV 投流广告
@@ -32,7 +34,7 @@
             projects: [
                 'proj-01', 'proj-02', 'proj-03', 'proj-04', 'proj-05', 'proj-06',
                 'proj-07',
-                'proj-ui-01', 'proj-ui-02', 'proj-ui-03',
+                'proj-ui-03', 'proj-ui-01', 'proj-ui-02',
                 'proj-09', 'proj-10', 'proj-11'
             ],
             // 章节目录的描述文字（按原来指向的作品 id 改写）
@@ -58,6 +60,17 @@
     var roleKey = (params.get('role') || '').toLowerCase();
     var role = ROLE_VERSIONS[roleKey];
     window.ROLE_VERSIONS = ROLE_VERSIONS;
+
+    // 某个版本专用的文字：data-role-only="aigc" 只在该版本显示，data-role-except="aigc" 在该版本隐藏
+    var activeKey = role ? roleKey : '';
+    var hasRole = function (el, attr) { return (el.getAttribute(attr) || '').split(/\s+/).indexOf(activeKey) >= 0; };
+    document.querySelectorAll('[data-role-only]').forEach(function (el) {
+        if (!hasRole(el, 'data-role-only')) el.setAttribute('data-role-hidden', '');
+    });
+    document.querySelectorAll('[data-role-except]').forEach(function (el) {
+        if (hasRole(el, 'data-role-except')) el.setAttribute('data-role-hidden', '');
+    });
+
     if (!role) return;
 
     document.documentElement.dataset.role = roleKey;

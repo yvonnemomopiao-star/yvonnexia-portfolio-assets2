@@ -2574,8 +2574,11 @@
                         <div class="mb-12">
                             <h3 class="text-xl md:text-2xl font-bold tracking-wide">Lumina：AIGC 创作者工作台</h3>
                             <p class="text-sm text-gray-400 mt-3 tracking-wide">Project Name: Lumina, an All-in-One Workspace for AIGC Creators</p>
-                            <div class="flex flex-wrap gap-4 mt-6 text-xs tracking-widest text-purple-400 uppercase font-medium">
+                            <div data-role-except="aigc" class="flex flex-wrap gap-4 mt-6 text-xs tracking-widest text-purple-400 uppercase font-medium">
                                 <span>Web App</span> <span>/</span> <span>Dashboard UI</span> <span>/</span> <span>Google AI Studio</span>
+                            </div>
+                            <div data-role-only="aigc" class="flex flex-wrap gap-4 mt-6 text-xs tracking-widest text-purple-400 uppercase font-medium">
+                                <span>AI Workflow</span> <span>/</span> <span>LoRA Dataset</span> <span>/</span> <span>Google AI Studio</span>
                             </div>
                         </div>
                         <div class="lumina-hero relative isolate mb-6 md:mb-8">
@@ -2611,7 +2614,7 @@
                                 <figcaption class="mt-3 text-xs text-gray-500 leading-relaxed"><strong class="text-gray-300 font-medium">视频实验室</strong> · 把推、拉、摇、移等镜头语言做成可点选的按钮，区分移动镜头与固定机位。</figcaption>
                             </figure>
                         </div>
-                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-10">
+                        <div data-role-except="aigc" class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-10">
                             <div>
                                 <h5 class="text-white font-bold text-base lg:text-lg mb-2 flex items-center gap-2"><span class="w-1.5 h-1.5 bg-purple-500 rounded-full"></span>为什么做 <span class="text-[10px] lg:text-xs text-gray-500 font-normal uppercase ml-2">Problem</span></h5>
                                 <p class="text-xs text-gray-500 leading-relaxed border-l border-white/10 pl-4">日常 AIGC 工作要在训练集打标、提示词整理、生图和视频生成之间反复切换工具。我把自己的工作流拆成模块，整合进一个工作台，减少来回切换和重复劳动。</p>
@@ -2623,6 +2626,20 @@
                             <div>
                                 <h5 class="text-white font-bold text-base lg:text-lg mb-2 flex items-center gap-2"><span class="w-1.5 h-1.5 bg-purple-500 rounded-full"></span>独立完成 <span class="text-[10px] lg:text-xs text-gray-500 font-normal uppercase ml-2">Solo Build</span></h5>
                                 <p class="text-xs text-gray-500 leading-relaxed border-l border-white/10 pl-4">从信息架构、视觉风格到交互细节均由我独立设计，并在 Google AI Studio 中用自然语言描述需求、调用 Gemini 模型完成开发，验证了设计师独立把想法做成可用工具的路径。</p>
+                            </div>
+                        </div>
+                        <div data-role-only="aigc" class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-10">
+                            <div>
+                                <h5 class="text-white font-bold text-base lg:text-lg mb-2 flex items-center gap-2"><span class="w-1.5 h-1.5 bg-purple-500 rounded-full"></span>解决什么问题 <span class="text-[10px] lg:text-xs text-gray-500 font-normal uppercase ml-2">Problem</span></h5>
+                                <p class="text-xs text-gray-500 leading-relaxed border-l border-white/10 pl-4">AIGC 生产里最耗时的往往不是生成本身，而是前后的杂活：给 LoRA 训练集逐张打标、整理和改写提示词、反推参考图、写镜头描述。这些步骤分散在不同工具里，每次都要来回复制粘贴。</p>
+                            </div>
+                            <div>
+                                <h5 class="text-white font-bold text-base lg:text-lg mb-2 flex items-center gap-2"><span class="w-1.5 h-1.5 bg-purple-500 rounded-full"></span>怎么解决 <span class="text-[10px] lg:text-xs text-gray-500 font-normal uppercase ml-2">Workflow</span></h5>
+                                <p class="text-xs text-gray-500 leading-relaxed border-l border-white/10 pl-4">把我自己的生产流程拆成 8 个模块，放进同一个工作台：打标引擎按 Flux、SDXL 等底模切换规则批量导出标注；提示词实验室用节点把改写步骤串起来；视频实验室把推、拉、摇、移做成可点选的按钮，不用每次手写镜头描述。</p>
+                            </div>
+                            <div>
+                                <h5 class="text-white font-bold text-base lg:text-lg mb-2 flex items-center gap-2"><span class="w-1.5 h-1.5 bg-purple-500 rounded-full"></span>独立完成 <span class="text-[10px] lg:text-xs text-gray-500 font-normal uppercase ml-2">Solo Build</span></h5>
+                                <p class="text-xs text-gray-500 leading-relaxed border-l border-white/10 pl-4">从流程拆解、界面到交互都由我独立设计，并在 Google AI Studio 中用自然语言描述需求、调用 Gemini 模型完成开发：设计师可以自己把生产流程做成工具，而不只是使用现成工具。</p>
                             </div>
                         </div>
                     </div>

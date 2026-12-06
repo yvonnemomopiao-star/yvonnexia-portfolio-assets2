@@ -7,7 +7,7 @@ import assert from 'node:assert/strict';
 const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
 const source = readFileSync(new URL('../role-versions.js', import.meta.url), 'utf8');
 
-const context = { window: { location: { search: '' } }, URLSearchParams, document: {} };
+const context = { window: { location: { search: '' } }, URLSearchParams, document: { querySelectorAll: () => [] } };
 vm.runInNewContext(source, context);
 const versions = context.window.ROLE_VERSIONS;
 assert.ok(versions && Object.keys(versions).length > 0, 'ROLE_VERSIONS 没有定义');
