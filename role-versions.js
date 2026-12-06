@@ -28,12 +28,17 @@
                 '视觉设计师，做过 K-pop 娱乐、游戏原画和日本动画场景美术，审美把控扎实，能适配多种视觉风格。',
                 '近两年专注把 AI 用进真实的内容生产：从 MV 概念、宣发物料到海外投流广告，用「AI 生成 + 3D（Blender）辅助 + 人工精修」的流程稳定交付商用画面；也训练专属 LoRA 保证风格一致，并用 AI 编程工具自建 AIGC 工作台，把零散的生成步骤整理成可复用的流程。'
             ],
+            // 完整版去掉「互动视觉实验」（proj-08），其余全部保留
             projects: [
-                'proj-01', 'proj-02', 'proj-03', 'proj-04', 'proj-05',
+                'proj-01', 'proj-02', 'proj-03', 'proj-04', 'proj-05', 'proj-06',
                 'proj-07',
-                'proj-ui-03',
-                'proj-09', 'proj-11'
-            ]
+                'proj-ui-01', 'proj-ui-02', 'proj-ui-03',
+                'proj-09', 'proj-10', 'proj-11'
+            ],
+            // 章节目录的描述文字（按原来指向的作品 id 改写）
+            chapterText: {
+                'proj-07': 'AI 模型探索 · 专属 LoRA 模型炼制与风格克隆'
+            }
         },
         ui: {
             pageTitle: 'Yijing Xia · UI / Product Design',
@@ -199,6 +204,9 @@
             var g = groupOf(a.getAttribute('data-target'));
             var idx = g ? shownGroups.indexOf(g) : -1;
             a.dataset.roleOrder = idx;
+            var custom = role.chapterText && role.chapterText[a.getAttribute('data-target')];
+            var desc = a.querySelector('.chapter-directory__description');
+            if (custom && desc) desc.textContent = custom;
             if (idx < 0) { hide(a); return; }
             // 原来指向的作品被隐藏了，就改指向这一组第一个可见作品
             var target = document.getElementById(a.getAttribute('data-target'));
