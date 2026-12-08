@@ -5,6 +5,7 @@ module.exports = {
   theme: {
     extend: {
       fontFamily: {
+        mono: ['"IBM Plex Mono"', 'ui-monospace', 'Menlo', 'Consolas', 'monospace'],
         inter: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Microsoft YaHei', 'sans-serif'],
       },
       colors: {

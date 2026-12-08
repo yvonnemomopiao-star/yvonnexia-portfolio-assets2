@@ -44,7 +44,7 @@
     <link rel="preconnect" href="https://res.cloudinary.com" crossorigin>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     
     <!-- 引入 Spline 3D 引擎 -->
@@ -53,14 +53,6 @@
     <script src="https://unpkg.com/@lottiefiles/lottie-player@2.0.12/dist/lottie-player.js"></script>
     
     <style>
-        @font-face {
-            font-family: "Bitcount";
-            src: url("fonts/Bitcount-Regular.ttf") format("truetype");
-            font-style: normal;
-            font-weight: 400;
-            font-display: swap;
-        }
-
         @font-face {
             font-family: "QEHADEX";
             src: url("fonts/QEHADEX.ttf") format("truetype");
@@ -100,7 +92,7 @@
             gap: 0;
             margin: 0 0 4.8cqw;
             color: #fff;
-            font-family: "Bitcount", monospace;
+            font-family: var(--font-mono);
             font-size: 9cqw;
             font-weight: 400;
             line-height: 1;
@@ -829,6 +821,7 @@
             --c-lilac: #b2b8f8;       /* 薰衣草 */
             --c-lilac-200: #d8dcfe;   /* 浅薰衣草 */
             --font-display: 'Chaslow', 'Inter', sans-serif;
+            --font-mono: 'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace;   /* 唯一的等宽字体：标签、目录说明、加载页、ASCII 涟漪 */
         }
         .about-card { max-width: 1060px; margin: 0 auto; }
         .about-hello { position: relative; width: min(900px, 100%); margin: 0 auto 48px; display: flex; justify-content: center; align-items: center; }
@@ -993,7 +986,7 @@
         .chapter-directory__description {
             margin: 0;
             color: var(--c-lilac-200);
-            font-family: 'Courier New', 'Microsoft YaHei', monospace;
+            font-family: var(--font-mono), 'Microsoft YaHei', sans-serif;
             font-size: clamp(12px, 1.05vw, 17px);
             line-height: 1.6;
             letter-spacing: .03em;
@@ -1006,7 +999,7 @@
             border-radius: 999px;
             background: var(--c-brand);
             color: #fff;
-            font: 700 13px/1 'Courier New', monospace;
+            font: 600 13px/1 var(--font-mono);
             white-space: nowrap;
         }
         #view-main .chapter-directory__link:focus-visible {
@@ -1170,7 +1163,7 @@
 
             const fontReady = document.fonts
                 ? Promise.all([
-                    document.fonts.load('400 32px Bitcount').catch(() => undefined),
+                    document.fonts.load('400 32px "IBM Plex Mono"').catch(() => undefined),
                     document.fonts.load('400 20px QEHADEX').catch(() => undefined)
                 ])
                 : Promise.resolve();

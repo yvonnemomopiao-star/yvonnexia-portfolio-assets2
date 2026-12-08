@@ -95,7 +95,7 @@
       mobileRain: 1, touchDrop: 0, softCrest: 0, crestBias: 0, scrambleSpeed: 90, damping: 0.01, edgeAbsorb: 0.22, edgeBand: 0.08 };
     for (var ok in OLD) cfg[ok] = OLD[ok];
   }
-  var FONT = 'ui-monospace, "JetBrains Mono", Menlo, Consolas, monospace';
+  var FONT = '"IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace';
   var Z = ds.rippleZ || '32';
   // 以下常量与参考组件一致
   var MIN_WIDTH = 768, IDLE_THRESHOLD = 0.0015, STEP = 1 / 90, MAX_STEPS = 4, RAMP_STEPS = 24, RESTORE = 0.004;
@@ -425,6 +425,8 @@
   if ('ResizeObserver' in window) new ResizeObserver(refresh).observe(host);
   else window.addEventListener('resize', refresh, { passive: true });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(refresh);
+  // 画布不会自己触发网页字体加载：主动加载 IBM Plex Mono，到了再重排一次
+  if (document.fonts && document.fonts.load) document.fonts.load('400 16px "IBM Plex Mono"').then(refresh, function () {});
 
   window.textRipple = {
     refresh: refresh,
