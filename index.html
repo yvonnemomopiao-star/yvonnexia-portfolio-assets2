@@ -44,7 +44,7 @@
     <link rel="preconnect" href="https://res.cloudinary.com" crossorigin>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=IBM+Plex+Mono:wght@400;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     
     <!-- 引入 Spline 3D 引擎 -->
@@ -92,14 +92,16 @@
             gap: 0;
             margin: 0 0 4.8cqw;
             color: #fff;
-            font-family: var(--font-mono);
-            font-size: 9cqw;
-            font-weight: 400;
+            font-family: var(--font-display);
+            font-size: 11cqw;
+            font-style: italic;
+            font-weight: 500;
             line-height: 1;
             letter-spacing: 0;
             white-space: nowrap;
             text-shadow: 0 0 5px #fff8, 0 0 19px #fff5;
         }
+        .site-preloader__percent { margin-left: .35em; font: 400 .55em/1 var(--font-mono); font-style: normal; }
         .site-preloader__label { animation: preloader-breathe 1.9s ease-in-out infinite; }
         .site-preloader__track {
             position: relative;
@@ -810,8 +812,6 @@
         }
 
         /* ---------- 关于我（含核心技能）卡片 ---------- */
-        /* TODO 上线前：Chaslow 目前是试用版，记得换掉（换正式授权版或其他字体） */
-        @font-face { font-family: 'Chaslow'; src: url('assets/fonts/chaslow.woff') format('woff'); font-display: swap; }
         :root {
             /* 颜色变量：见 Style Guide。Tailwind 的 purple 色阶在 tailwind.config.js，和这里保持同值 */
             --c-brand: #6733ea;       /* purple-600 品牌紫 */
@@ -820,7 +820,7 @@
             --c-brand-tint: #f0f0fd;  /* purple-50 浅紫底 */
             --c-lilac: #b2b8f8;       /* 薰衣草 */
             --c-lilac-200: #d8dcfe;   /* 浅薰衣草 */
-            --font-display: 'Chaslow', 'Inter', sans-serif;
+            --font-display: 'Cormorant Garamond', Georgia, 'PingFang SC', 'Microsoft YaHei', serif;   /* 展示字体：章节、区块、项目标题；中文自动回落到无衬线 */
             --font-mono: 'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace;   /* 唯一的等宽字体：标签、目录说明、加载页、ASCII 涟漪 */
         }
         .about-card { max-width: 1060px; margin: 0 auto; }
@@ -830,8 +830,8 @@
         .about-hello:hover .about-hello__avatar img { transform: scale(1.03); }
         .about-hello__lottie { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); width: 100%; aspect-ratio: 1348 / 442; pointer-events: none; z-index: 2; }
         .about-card__panel { background: rgba(255,255,255,.82); border: 1px solid rgba(178, 184, 248, .45); border-radius: 22px; padding: clamp(28px, 5vw, 64px) clamp(20px, 6vw, 76px); box-shadow: 0 10px 40px rgba(103,51,234,.05); }
-        .about-card__title { display: flex; align-items: center; gap: 12px; font-weight: 600; font-size: clamp(22px, 2.3vw, 30px); letter-spacing: -.03em; color: #2a2840; text-transform: uppercase; padding-bottom: 10px; border-bottom: 1px solid #e4e3f3; margin-bottom: 18px; }
-        .about-card__title--center { justify-content: center; border: 0; gap: 24px; margin-bottom: 28px; font-family: var(--font-display); font-weight: 400; letter-spacing: 0; font-size: clamp(30px, 3.4vw, 46px); color: #1f1d2e; }
+        .about-card__title { display: flex; align-items: center; gap: 12px; font-weight: 600; font-size: clamp(22px, 2.3vw, 30px); letter-spacing: .01em; color: #2a2840; text-transform: uppercase; font-family: var(--font-display); padding-bottom: 10px; border-bottom: 1px solid #e4e3f3; margin-bottom: 18px; }
+        .about-card__title--center { justify-content: center; border: 0; gap: 24px; margin-bottom: 28px; font-family: var(--font-display); font-weight: 600; letter-spacing: .01em; font-size: clamp(30px, 3.4vw, 46px); color: #1f1d2e; }
         .about-card__mark { color: var(--c-brand-soft); font-size: .8em; line-height: 1; }
         .about-card__summary { color: #4b4a5e; font-size: 15px; line-height: 1.75; display: grid; gap: 14px; }
         .about-card__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 clamp(32px, 7vw, 96px); margin-top: 56px; }
@@ -908,11 +908,11 @@
         }
         .chapter-directory__title {
             margin: 0;
-            font-family: Inter, 'Arial Black', sans-serif;
-            font-size: clamp(30px, 10.5vw, 180px);
-            font-weight: 800;
-            line-height: 1.02;
-            letter-spacing: -.065em;
+            font-family: var(--font-display);
+            font-size: clamp(34px, 11vw, 190px);
+            font-weight: 600;
+            line-height: .98;
+            letter-spacing: -.02em;
             transition: filter .32s ease, opacity .32s ease;
         }
         .chapter-directory__detail {
@@ -1046,6 +1046,10 @@
             .chapter-directory__detail { transition: none; }
             .chapter-directory__detail { transform: none; }
         }
+        /* 展示字体标题（Cormorant Garamond）：中文降为下方的无衬线副标题 */
+        .display-h2 { font-family: var(--font-display); font-weight: 600; font-size: clamp(36px, 5vw, 64px); line-height: 1.05; letter-spacing: .01em; text-wrap: balance; }
+        .proj-title { font-family: var(--font-display); font-weight: 600; font-size: clamp(26px, 2.6vw, 38px); line-height: 1.12; letter-spacing: .005em; text-wrap: balance; }
+        .proj-title-cn { margin-top: 10px; font-size: 14px; font-weight: 500; letter-spacing: .08em; color: var(--wr-body, #b9b9c6); }
         /* Veyra 设计流程 */
         .veyra-process { margin: 0 0 56px; padding-top: 32px; border-top: 1px solid rgba(255,255,255,.1); }
         .veyra-process__title { color: #fff; font-weight: 700; font-size: 18px; margin: 0 0 8px; }
@@ -1089,7 +1093,7 @@
     <div class="site-preloader paper-grain" id="sitePreloader" role="status" aria-live="polite" aria-label="网站资源加载中">
         <div class="site-preloader__loader">
             <div class="site-preloader__heading">
-                <span class="site-preloader__label" id="sitePreloaderLabel">Loading...</span><span id="sitePreloaderPercent">0%</span>
+                <span class="site-preloader__label" id="sitePreloaderLabel">Loading</span><span class="site-preloader__percent" id="sitePreloaderPercent">0%</span>
             </div>
             <div class="site-preloader__track" id="sitePreloaderTrack" role="progressbar" aria-label="首屏资源加载进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
                 <div class="site-preloader__fill" id="sitePreloaderFill"><div class="site-preloader__stripes"></div></div>
@@ -1164,6 +1168,7 @@
             const fontReady = document.fonts
                 ? Promise.all([
                     document.fonts.load('400 32px "IBM Plex Mono"').catch(() => undefined),
+                    document.fonts.load('italic 500 32px "Cormorant Garamond"').catch(() => undefined),
                     document.fonts.load('400 20px QEHADEX').catch(() => undefined)
                 ])
                 : Promise.resolve();
@@ -1730,7 +1735,7 @@
                 <div class="max-w-[1024px] mx-auto relative z-10">
                     
                     <div class="mb-24 text-center">
-                        <h2 class="text-3xl md:text-5xl font-black tracking-widest mb-3 text-[#fafafd] opacity-90 drop-shadow-sm">WORK EXPERIENCE</h2>
+                        <h2 class="display-h2 mb-3 text-[#fafafd] opacity-90 drop-shadow-sm">WORK EXPERIENCE</h2>
                         <p class="text-gray-500/50 mt-4 tracking-widest text-sm uppercase font-bold">The Books of My Career / 点击书脊查阅履历</p>
                     </div>
 
@@ -1783,7 +1788,7 @@
                 
                 <!-- 🌟 分类 1：AI 参与视觉项目 -->
                 <div class="max-w-[1024px] mx-auto px-6 md:px-12 mb-32 md:mb-40 text-center relative z-10">
-                    <h2 class="text-3xl md:text-[52px] font-black tracking-[0.1em] mb-4 text-white">PROJECT EXPERIENCE</h2>
+                    <h2 class="display-h2 mb-4 text-white">PROJECT EXPERIENCE</h2>
                     <p class="portfolio-section-gradient text-purple-400 tracking-widest text-sm md:text-[20px] uppercase font-bold mb-8">项目经历：AI-Driven Visual Exploration</p>
                     <div class="max-w-[800px] mx-auto mt-12">
                         <p class="text-sm md:text-base text-gray-400 leading-relaxed text-center">
@@ -1796,8 +1801,8 @@
                 <div id="proj-01" class="max-w-[1440px] mx-auto px-6 md:px-12 mb-40 relative">
                     <div class="absolute -top-20 md:-top-32 -left-4 md:-left-12 text-[10rem] md:text-[18rem] font-black text-white/5 select-none pointer-events-none z-0 font-sans leading-none">01</div>
                     <div class="mb-10 md:mb-12 relative z-10">
-                        <h3 class="text-xl md:text-2xl font-bold tracking-wide leading-snug">《If the police arrive》MV场景概念设计</h3>
-                        <p class="text-sm text-gray-400 mt-3 tracking-wide">Concept Design for the Music Video "If the police Arrive"</p>
+                        <h3 class="proj-title">Concept Design for the Music Video “If the Police Arrive”</h3>
+                        <p class="proj-title-cn">《If the police arrive》MV场景概念设计</p>
                         <div class="flex flex-wrap gap-4 mt-4 text-xs tracking-widest text-purple-400 uppercase font-medium">
                             <span>Volumetric Moonlight</span> <span>/</span> <span>Cyber-Noir</span> <span>/</span> <span>Human-in-the-loop</span>
                         </div>
@@ -1867,8 +1872,8 @@
                     <div class="absolute -top-20 md:-top-32 right-0 md:-right-12 text-[10rem] md:text-[18rem] font-black text-white/5 select-none pointer-events-none z-0 font-sans leading-none">02</div>
                     <div class="relative z-10">
                         <div class="mb-12">
-                            <h3 class="text-xl md:text-2xl font-bold tracking-wide">黑暗天使 - 电影时尚研究</h3>
-                            <p class="text-sm text-gray-400 mt-3 tracking-wide">Dark Angel - Cinematic Fashion Study</p>
+                            <h3 class="proj-title">Dark Angel — Cinematic Fashion Study</h3>
+                            <p class="proj-title-cn">黑暗天使 - 电影时尚研究</p>
                             <div class="flex flex-wrap gap-4 mt-4 text-xs tracking-widest text-purple-400 uppercase font-medium">
                                 <span>High-Fashion K-Pop Aesthetic</span> <span>/</span> <span>Dark Moonlight</span> <span>/</span> <span>Ethereal Realism</span>
                             </div>
@@ -1967,8 +1972,8 @@
                     <div class="absolute -top-20 md:-top-32 -left-4 md:-left-12 text-[10rem] md:text-[18rem] font-black text-white/5 select-none pointer-events-none z-0 font-sans leading-none">03</div>
                     <div class="relative z-10">
                         <div class="mb-12">
-                            <h3 class="text-xl md:text-2xl font-bold tracking-wide leading-snug">冷静系列——AIGC 叙事中的情感韧性</h3>
-                            <p class="text-sm text-gray-400 mt-3 tracking-wide">[The Stoic Series] — Emotional Resilience in AIGC Storytelling</p>
+                            <h3 class="proj-title">The Stoic Series — Emotional Resilience in AIGC Storytelling</h3>
+                            <p class="proj-title-cn">冷静系列——AIGC 叙事中的情感韧性</p>
                             <div class="flex flex-wrap gap-4 mt-4 text-xs tracking-widest text-purple-400 uppercase font-medium">
                                 <span>Vertical Ad</span> <span>/</span> <span>AIGC Storytelling</span> <span>/</span> <span>Emotional Resilience</span>
                             </div>
@@ -2096,8 +2101,8 @@
                     <div class="absolute -top-20 md:-top-32 right-0 md:-right-12 text-[10rem] md:text-[18rem] font-black text-white/5 select-none pointer-events-none z-0 font-sans leading-none">04</div>
                     <div class="relative z-10">
                         <div class="mb-12">
-                            <h3 class="text-xl md:text-2xl font-bold tracking-wide">K-Pop 舞台视觉与仿生人概念设计</h3>
-                            <p class="text-sm text-gray-400 mt-3 tracking-wide">Cyber-Ethereal Stage Visual & Android Concept</p>
+                            <h3 class="proj-title">Cyber-Ethereal Stage Visual & Android Concept</h3>
+                            <p class="proj-title-cn">K-Pop 舞台视觉与仿生人概念设计</p>
                             <div class="flex flex-wrap gap-4 mt-4 text-xs tracking-widest text-purple-400 uppercase font-medium">
                                 <span>Liquid-Chrome Fluidity</span> <span>/</span> <span>Iridescent Porcelain</span> <span>/</span> <span>Anisotropic Metal</span>
                             </div>
@@ -2170,8 +2175,8 @@
                     <div class="absolute -top-20 md:-top-32 -left-4 md:-left-12 text-[10rem] md:text-[18rem] font-black text-white/5 select-none pointer-events-none z-0 font-sans leading-none">05</div>
                     <div class="relative z-10">
                         <div class="mb-12">
-                            <h3 class="text-xl md:text-2xl font-bold tracking-wide">ADAM 音乐节海报设计</h3>
-                            <p class="text-sm text-gray-400 mt-3 tracking-wide">ADAM Music Festival Poster Design</p>
+                            <h3 class="proj-title">ADAM Music Festival Poster Design</h3>
+                            <p class="proj-title-cn">ADAM 音乐节海报设计</p>
                             <div class="flex flex-wrap gap-4 mt-4 text-xs tracking-widest text-purple-400 uppercase font-medium">
                                 <span>Humanoid</span> <span>/</span> <span>Inorganic Texture</span> <span>/</span> <span>Futuristic Digital Life</span>
                             </div>
@@ -2231,8 +2236,8 @@
                     <div class="absolute -top-20 md:-top-32 right-0 md:-right-12 text-[10rem] md:text-[18rem] font-black text-white/5 select-none pointer-events-none z-0 font-sans leading-none">06</div>
                     <div class="relative z-10">
                         <div class="mb-12">
-                            <h3 class="text-xl md:text-2xl font-bold tracking-wide">K-Pop Q版手办——BOSS系列</h3>
-                            <p class="text-sm text-gray-400 mt-3 tracking-wide">K-Pop Q-version Figurines - BOSS Series</p>
+                            <h3 class="proj-title">K-Pop Q-version Figurines — BOSS Series</h3>
+                            <p class="proj-title-cn">K-Pop Q版手办——BOSS系列</p>
                             <div class="flex flex-wrap gap-4 mt-4 text-xs tracking-widest text-purple-400 uppercase font-medium">
                                 <span>IP Design</span> <span>/</span> <span>Character Consistency</span> <span>/</span> <span>Commercial Standard</span>
                             </div>
@@ -2255,7 +2260,7 @@
 
                 <!-- ================= DIMENSION 3: 底层模型炼制与生成式交互 ================= -->
                 <div class="max-w-[1024px] mx-auto px-6 md:px-12 md:mt-48 mb-32 md:mb-40 text-center relative z-10">
-                    <h2 class="text-3xl md:text-[52px] font-black tracking-[0.1em] mb-4 text-white">AI MODEL EXPLORATION</h2>
+                    <h2 class="display-h2 mb-4 text-white">AI MODEL EXPLORATION</h2>
                     <p class="portfolio-section-gradient text-purple-400 tracking-widest text-sm md:text-[20px] uppercase font-bold mb-8">Ai 模型探索：LoRA 模型训练与底层控制</p>
                     
                     <div class="max-w-[800px] mx-auto mt-12">
@@ -2272,8 +2277,8 @@
                         <div class="mb-12">
                             <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
                                 <div>
-                                    <h3 class="text-xl md:text-2xl font-bold tracking-wide leading-snug">专属 LoRA 模型炼制与风格克隆</h3>
-                                    <p class="text-sm text-gray-400 mt-3 tracking-wide">Custom LoRA Model Training &amp; Style Replication</p>
+                                    <h3 class="proj-title">Custom LoRA Model Training &amp; Style Replication</h3>
+                                    <p class="proj-title-cn">专属 LoRA 模型炼制与风格克隆</p>
                                     <div class="flex flex-wrap gap-4 mt-4 text-xs tracking-widest text-purple-400 uppercase font-medium">
                                         <span>LoRA Training</span> <span>/</span> <span>Model Generalization</span> <span>/</span> <span>Style Consistency</span>
                                     </div>
@@ -2344,8 +2349,8 @@
                     <div class="absolute -top-20 md:-top-32 right-0 md:-right-12 text-[10rem] md:text-[18rem] font-black text-white/5 select-none pointer-events-none z-0 font-sans leading-none">08</div>
                     <div class="relative z-10">
                         <div class="mb-12">
-                            <h3 class="text-xl md:text-2xl font-bold tracking-wide leading-snug">互动视觉实验 - 基于 Google AI Studio</h3>
-                            <p class="text-sm text-gray-400 mt-3 tracking-wide">Interactive Visual Experiment — Powered by Google AI Studio</p>
+                            <h3 class="proj-title">Interactive Visual Experiment — Powered by Google AI Studio</h3>
+                            <p class="proj-title-cn">互动视觉实验 - 基于 Google AI Studio</p>
                             <div class="flex flex-wrap gap-4 mt-4 text-xs tracking-widest text-purple-400 uppercase font-medium">
                                 <span>Creative Coding</span> <span>/</span> <span>Google AI Studio</span> <span>/</span> <span>Generative UI</span>
                             </div>
@@ -2380,7 +2385,7 @@
 
                 <!-- 🌟 UI / Product 包装 -->
                 <div id="ui-product" class="max-w-[1024px] mx-auto px-6 md:px-12 md:mt-48 mb-32 md:mb-40 text-center relative z-10">
-                    <h2 class="text-3xl md:text-[52px] md:leading-[1.12] font-black tracking-[0.1em] mb-4 text-white">UI / PRODUCT</h2>
+                    <h2 class="display-h2 mb-4 text-white">UI / PRODUCT</h2>
                     <p class="portfolio-section-gradient text-purple-400 tracking-widest text-sm md:text-[20px] uppercase font-bold mb-8">产品设计：从界面到数据验证</p>
                     <div class="max-w-[800px] mx-auto mt-12">
                         <p class="text-sm md:text-base text-gray-400 leading-relaxed text-center">
@@ -2395,8 +2400,8 @@
                     <div class="absolute -top-20 md:-top-32 -left-4 md:-left-12 text-[10rem] md:text-[18rem] font-black text-white/5 select-none pointer-events-none z-0 font-sans leading-none">09</div>
                     <div class="relative z-10">
                         <div class="mb-12">
-                            <h3 class="text-xl md:text-2xl font-bold tracking-wide">短剧 App 图标优化与 Google Play A/B 测试</h3>
-                            <p class="text-sm text-gray-400 mt-3 tracking-wide">Project Name: App Icon Redesign &amp; Store Listing Experiment for a Short-Drama App</p>
+                            <h3 class="proj-title">App Icon Redesign &amp; Store Listing Experiment for a Short-Drama App</h3>
+                            <p class="proj-title-cn">短剧 App 图标优化与 Google Play A/B 测试</p>
                             <div class="flex flex-wrap gap-4 mt-6 text-xs tracking-widest text-purple-400 uppercase font-medium">
                                 <span>App Icon</span> <span>/</span> <span>A/B Testing</span> <span>/</span> <span>Shipped</span>
                             </div>
@@ -2504,8 +2509,8 @@
                     <div class="absolute -top-20 md:-top-32 right-0 md:-right-12 text-[10rem] md:text-[18rem] font-black text-white/5 select-none pointer-events-none z-0 font-sans leading-none">10</div>
                     <div class="relative z-10">
                         <div class="mb-12">
-                            <h3 class="text-xl md:text-2xl font-bold tracking-wide flex flex-wrap items-center gap-3">Veyra：本地优先的 A 股研究桌面应用 <span class="text-[10px] md:text-xs font-medium tracking-widest uppercase text-purple-300 border border-purple-500/50 rounded-full px-3 py-1">In Progress</span></h3>
-                            <p class="text-sm text-gray-400 mt-3 tracking-wide">Project Name: Veyra, a Local-First Stock Research Desktop App</p>
+                            <h3 class="proj-title flex flex-wrap items-center gap-3">Veyra, a Local-First Stock Research Desktop App <span class="text-[10px] md:text-xs font-medium tracking-widest uppercase text-purple-300 border border-purple-500/50 rounded-full px-3 py-1">In Progress</span></h3>
+                            <p class="proj-title-cn">Veyra：本地优先的 A 股研究桌面应用</p>
                             <div class="flex flex-wrap gap-4 mt-6 text-xs tracking-widest text-purple-400 uppercase font-medium">
                                 <span>Product Design</span> <span>/</span> <span>Desktop UI</span> <span>/</span> <span>AI-Assisted Development</span>
                             </div>
@@ -2574,8 +2579,8 @@
                     <div class="absolute -top-20 md:-top-32 -left-4 md:-left-12 text-[10rem] md:text-[18rem] font-black text-white/5 select-none pointer-events-none z-0 font-sans leading-none">11</div>
                     <div class="relative z-10">
                         <div class="mb-12">
-                            <h3 class="text-xl md:text-2xl font-bold tracking-wide">Lumina：AIGC 创作者工作台</h3>
-                            <p class="text-sm text-gray-400 mt-3 tracking-wide">Project Name: Lumina, an All-in-One Workspace for AIGC Creators</p>
+                            <h3 class="proj-title">Lumina, an All-in-One Workspace for AIGC Creators</h3>
+                            <p class="proj-title-cn">Lumina：AIGC 创作者工作台</p>
                             <div data-role-except="aigc" class="flex flex-wrap gap-4 mt-6 text-xs tracking-widest text-purple-400 uppercase font-medium">
                                 <span>Web App</span> <span>/</span> <span>Dashboard UI</span> <span>/</span> <span>Google AI Studio</span>
                             </div>
@@ -2649,7 +2654,7 @@
 
                 <!-- 🌟 美学底座 包装 -->
                 <div class="max-w-[1024px] mx-auto px-6 md:px-12 md:mt-48 mb-32 md:mb-40 text-center relative z-10">
-                    <h2 class="text-3xl md:text-[52px] md:leading-[1.12] font-black tracking-[0.1em] mb-4 text-white">THE FOUNDATION OF AESTHETICS</h2>
+                    <h2 class="display-h2 mb-4 text-white">THE FOUNDATION OF AESTHETICS</h2>
                     <p class="portfolio-section-gradient text-purple-400 tracking-widest text-sm md:text-[20px] uppercase font-bold mb-8">美学底座：2D游戏原画与一线动画场景经验</p>
                     
                     <div class="max-w-[800px] mx-auto mt-12">
@@ -2664,8 +2669,8 @@
                     <div class="absolute -top-20 md:-top-32 -left-4 md:-left-12 text-[10rem] md:text-[18rem] font-black text-white/5 select-none pointer-events-none z-0 font-sans leading-none">12</div>
                     <div class="relative z-10">
                         <div class="mb-12">
-                            <h3 class="text-xl md:text-2xl font-bold tracking-wide">欧美卡通风格游戏《才不是童话》日韩台上线</h3>
-                            <p class="text-sm text-gray-400 mt-3 tracking-wide">The dark fairy tale-style mobile game "It's Not a Fairy Tale"</p>
+                            <h3 class="proj-title">The Dark Fairy-Tale Mobile Game “It’s Not a Fairy Tale”</h3>
+                            <p class="proj-title-cn">欧美卡通风格游戏《才不是童话》日韩台上线</p>
                             <div class="flex flex-wrap gap-4 mt-6 text-xs tracking-widest text-purple-400 uppercase font-medium">
                                 <span>Dark Fairy Tale</span> <span>/</span> <span>Mobile Game</span> <span>/</span> <span>Scene Design</span>
                             </div>
@@ -2692,8 +2697,8 @@
                     <div class="absolute -top-20 md:-top-32 right-0 md:-right-12 text-[10rem] md:text-[18rem] font-black text-white/5 select-none pointer-events-none z-0 font-sans leading-none">13</div>
                     <div class="relative z-10">
                         <div class="mb-12">
-                            <h3 class="text-xl md:text-2xl font-bold tracking-wide">女性向恋爱&换装游戏《依依恋物语》与《七日恋人》</h3>
-                            <p class="text-sm text-gray-400 mt-3 tracking-wide">Otome Romance & Dress-up Games</p>
+                            <h3 class="proj-title">Otome Romance & Dress-up Games</h3>
+                            <p class="proj-title-cn">女性向恋爱&换装游戏《依依恋物语》与《七日恋人》</p>
                             <div class="flex flex-wrap gap-4 mt-6 text-xs tracking-widest text-purple-400 uppercase font-medium">
                                 <span>Otome Game</span> <span>/</span> <span>Romantic Fantasy</span> <span>/</span> <span>2D Illustration</span>
                             </div>
@@ -2724,8 +2729,8 @@
                     <div class="absolute -top-20 md:-top-32 -left-4 md:-left-12 text-[10rem] md:text-[18rem] font-black text-white/5 select-none pointer-events-none z-0 font-sans leading-none">14</div>
                     <div class="relative z-10">
                         <div class="mb-12">
-                            <h3 class="text-xl md:text-2xl font-bold tracking-wide leading-snug">日本动画《物语系列——化物语，伪物语》</h3>
-                            <p class="text-sm text-gray-400 mt-3 tracking-wide">Japanese Anime Series "Bakemonogatari & Nisemonogatari"</p>
+                            <h3 class="proj-title">Japanese Anime Series “Bakemonogatari & Nisemonogatari”</h3>
+                            <p class="proj-title-cn">日本动画《物语系列——化物语，伪物语》</p>
                             <div class="flex flex-wrap gap-4 mt-4 text-xs tracking-widest text-purple-400 uppercase font-medium">
                                 <span>Japanese Anime</span> <span>/</span> <span>Background Art</span> <span>/</span> <span>2D Layout</span>
                             </div>
