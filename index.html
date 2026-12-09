@@ -44,7 +44,7 @@
     <link rel="preconnect" href="https://res.cloudinary.com" crossorigin>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=IBM+Plex+Mono:wght@400;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Alumni+Sans:wght@900&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=IBM+Plex+Mono:wght@400;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     
     <!-- 引入 Spline 3D 引擎 -->
@@ -200,6 +200,126 @@
                 radial-gradient(ellipse 40% 78% at 50% 74%, rgba(250, 250, 253, .8) 0%, rgba(250, 250, 253, .5) 50%, rgba(250, 250, 253, 0) 100%),
                 #ECECFF;
             mix-blend-mode: multiply;
+        }
+
+        /* ===== 首页「报纸感」新版（2026-12-09，按用户的 PS 稿实现；地址加 ?hero=old 看旧版） =====
+           用户的 PS 做法：截图复制一层正片叠底，再叠 26% 线性加深的 #CBCBEF。
+           网页里直接用算好的最终颜色：把 #home::after 这层换成「叠完之后」的颜色。
+           --hero-bg-mix：0 = 旧背景，100% = PS 后的背景（调节面板可以改）。 */
+        #home.hero-v2 {
+            --hero-bg-mix: 100%;
+            --hero-glow-a: .15;
+            --hero-glow-size: 1.67;
+            --hero-glow-spread: .14;
+            --hero-robot-glow-a: .13;
+        }
+        #home.hero-v2::after {
+            z-index: 5;
+            background:
+                radial-gradient(ellipse 40% 78% at 50% 74%,
+                    color-mix(in srgb, #DDDDF6 var(--hero-bg-mix), #F1F1FE) 0%,
+                    color-mix(in srgb, #D5D5F7 var(--hero-bg-mix), #F3F3FF) 50%,
+                    color-mix(in srgb, #C8C8F9 var(--hero-bg-mix), #ECECFF) 100%),
+                color-mix(in srgb, #C8C8F9 var(--hero-bg-mix), #ECECFF);
+        }
+        /* 机器人原来在叠色层下面被染色；新版标题要在机器人后面、叠色层上面，
+           所以叠色层挪到最底下，机器人改用滤镜做同样的染色 + PS 曲线（#hero-robot-tint）。 */
+        #home.hero-v2 .hero-spline-stage spline-viewer { filter: url(#hero-robot-tint); }
+        #home.hero-v2.hero-robot-plain .hero-spline-stage spline-viewer { filter: url(#hero-robot-tint-plain); }
+        #home.hero-v2 .hero-title-lockup { display: none; }
+        #home:not(.hero-v2) .hero-cover,
+        #home:not(.hero-v2) .hero-cover-links { display: none; }
+
+        /* 构图按用户 2392×1209 的稿子：容器保持这个比例，在首屏里居中，里面全部用 cqw（容器宽度的 1%） */
+        .hero-cover,
+        .hero-cover-links {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            width: min(100%, calc(100vh * 2392 / 1209));
+            aspect-ratio: 2392 / 1209;
+            transform: translate(-50%, -50%);
+            container-type: inline-size;
+        }
+        .hero-cover { z-index: 8; pointer-events: none; user-select: none; }
+        .hero-cover-links { z-index: 50; pointer-events: none; }
+        .hero-dateline {
+            position: absolute;
+            left: 50%;
+            top: 3.49cqw;
+            width: 55cqw;
+            transform: translateX(-50%);
+            display: flex;
+            justify-content: space-between;
+            margin: 0;
+            color: #fff;
+            font: 600 .67cqw/1 var(--font-mono);
+            letter-spacing: .2em;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+        .hero-wordmark {
+            position: absolute;
+            left: 50%;
+            top: 6.39cqw;
+            width: 42cqw;
+            height: auto;
+            transform: translateX(-50%);
+        }
+        /* Alumni Sans 900，整体横向压到 86%（用户在 PS 里压过） */
+        .hero-headline {
+            position: absolute;
+            left: 0;
+            right: 0;
+            margin: 0;
+            color: #fff;
+            font-family: 'Alumni Sans', 'Arial Narrow', sans-serif;
+            font-weight: 900;
+            text-align: center;
+            white-space: nowrap;
+        }
+        .hero-headline > span {
+            display: inline-block;
+            transform: scaleX(.86);
+            text-shadow:
+                0 0 calc(var(--hero-glow-size) * var(--hero-glow-spread) * 2cqw) rgba(255, 255, 238, var(--hero-glow-a)),
+                0 0 calc(var(--hero-glow-size) * 1cqw) rgba(255, 255, 238, var(--hero-glow-a));
+        }
+        /* 字形大写字母高 = 0.6em；top 已经扣掉行框到大写字母顶的距离 */
+        .hero-headline--by { top: 14.41cqw; font-size: 4.25cqw; line-height: 1; }
+        .hero-headline--chapters { top: 18.79cqw; font-size: 8.37cqw; line-height: .669; }
+        .hero-headline--chapters > span { display: block; width: max-content; margin: 0 auto; }
+        .hero-cover-links .hero-headline--chapters > a {
+            display: block;
+            width: max-content;
+            margin: 0 auto;
+            color: transparent;
+            text-decoration: none;
+            transform: scaleX(.86);
+            pointer-events: auto;
+            border-radius: .05em;
+        }
+        .hero-cover-links .hero-headline--chapters > a:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+        .hero-robot-glow {
+            position: absolute;
+            left: 50%;
+            top: 25.57cqw;
+            width: 29.4cqw;
+            aspect-ratio: 1;
+            transform: translate(-50%, -50%);
+            border-radius: 50%;
+            background: radial-gradient(closest-side, rgba(171, 163, 195, var(--hero-robot-glow-a)) 56%, rgba(171, 163, 195, 0) 100%);
+            z-index: -1;
+        }
+        /* 手机竖屏：同样的元素重新按屏宽排，标题围绕屏幕中心（机器人的位置） */
+        @media (max-width: 767px) {
+            .hero-cover,
+            .hero-cover-links { width: 100%; height: 100%; aspect-ratio: auto; }
+            .hero-dateline { top: calc(50% - 72cqw); width: 86cqw; font-size: 2.3cqw; letter-spacing: .1em; }
+            .hero-wordmark { top: calc(50% - 65cqw); width: 84cqw; }
+            .hero-headline--by { top: calc(50% - 45.7cqw); font-size: 8.5cqw; }
+            .hero-headline--chapters { top: calc(50% - 32.6cqw); font-size: 18cqw; }
+            .hero-robot-glow { top: 50%; width: 62cqw; }
         }
 
         /* The Spline scene renders the robot right of centre; pull it back onto the page axis
@@ -1582,8 +1702,8 @@
         <!-- ================= 视图 A：主页综合视图 ================= -->
         <div id="view-main" class="view-active">
             
-            <section id="home" class="relative w-full h-screen overflow-hidden bg-[#FAFAFD]"
-                data-ripple-opacity="0.4" data-ripple-vignette="0.6" data-ripple-hole="0.3" data-ripple-feather="0.3"
+            <section id="home" class="hero-v2 relative w-full h-screen overflow-hidden bg-[#FAFAFD]"
+                data-ripple-opacity="0.4" data-ripple-v2-opacity="0.3" data-ripple-clear-pad="0.09" data-ripple-vignette="0.6" data-ripple-hole="0.3" data-ripple-feather="0.3"
                 data-ripple-size="26" data-ripple-speed="0.7" data-ripple-damping="0.01" data-ripple-viscosity="0.2"
                 data-ripple-refraction="2" data-ripple-rain="0" data-ripple-outline="0" data-ripple-hot-weight="700"
                 data-ripple-color="#ffffff" data-ripple-crest="#ffffff" data-ripple-trough="#9b52ff" data-ripple-outline-color="#3c2896">
@@ -1607,6 +1727,45 @@
                          class="hero-title-lockup__image object-contain opacity-100">
                     <p class="hero-signature" id="heroSignature" aria-label="ARTWORK BY YIJING XIA">ARTWORK BY YIJING XIA</p>
                 </div>
+
+                <!-- 新版首页：画面层（在机器人后面）。PORTFOLIO 花体是从用户 PS 稿里抠的占位图，之后换成用户自己画的 SVG -->
+                <div class="hero-cover" aria-hidden="true">
+                    <span class="hero-robot-glow"></span>
+                    <p class="hero-dateline"><span>Vol.01 · No.2026</span><span>Portfolio Edition</span><span>Dec 2026</span></p>
+                    <img class="hero-wordmark" src="assets/hero-wordmark.png" alt="" fetchpriority="high" decoding="async">
+                    <p class="hero-headline hero-headline--by"><span data-ripple-clear>DESIGNED BY YVONNE XIA</span></p>
+                    <p class="hero-headline hero-headline--chapters">
+                        <span data-ripple-clear>AI PRODUCTION</span>
+                        <span data-ripple-clear>AI EXPLORATION</span>
+                        <span data-ripple-clear>UI / PRODUCT</span>
+                        <span data-ripple-clear>VISUAL ART</span>
+                    </p>
+                </div>
+                <!-- 同一组章节标题的可点击层：透明文字盖在最上面（机器人会吃掉鼠标事件） -->
+                <div class="hero-cover-links">
+                    <h1 class="sr-only">Portfolio, designed by Yvonne Xia（夏怡静）</h1>
+                    <nav class="hero-headline hero-headline--chapters" aria-label="作品章节">
+                        <a href="#proj-01" data-page="portfolio" data-target="proj-01">AI PRODUCTION</a>
+                        <a href="#proj-07" data-page="portfolio" data-target="proj-07">AI EXPLORATION</a>
+                        <a href="#ui-product" data-page="portfolio" data-target="ui-product">UI / PRODUCT</a>
+                        <a href="#proj-09" data-page="portfolio" data-target="proj-09">VISUAL ART</a>
+                    </nav>
+                </div>
+                <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+                    <!-- 机器人染色：先乘上原来叠色层在机器人位置的颜色，再套用户 PS 的曲线（正片叠底 + 26% 线性加深 #CBCBEF） -->
+                    <filter id="hero-robot-tint" color-interpolation-filters="sRGB">
+                        <feColorMatrix type="matrix" values="0.957 0 0 0 0  0 0.957 0 0 0  0 0 0.995 0 0  0 0 0 1 0"/>
+                        <feComponentTransfer>
+                            <feFuncR type="table" tableValues="0 0.0029 0.0116 0.026 0.0462 0.0723 0.1041 0.1416 0.197 0.2634 0.3376 0.4196 0.5095 0.6071 0.7126 0.8259 0.947"/>
+                            <feFuncG type="table" tableValues="0 0.0029 0.0116 0.026 0.0462 0.0723 0.1041 0.1416 0.197 0.2634 0.3376 0.4196 0.5095 0.6071 0.7126 0.8259 0.947"/>
+                            <feFuncB type="table" tableValues="0 0.0029 0.0116 0.026 0.0462 0.0813 0.1243 0.1751 0.2337 0.3001 0.3743 0.4563 0.5462 0.6438 0.7493 0.8626 0.9837"/>
+                        </feComponentTransfer>
+                    </filter>
+                    <!-- 只染色、不套 PS 曲线（= 旧版机器人的样子），调节面板里可以切换对比 -->
+                    <filter id="hero-robot-tint-plain" color-interpolation-filters="sRGB">
+                        <feColorMatrix type="matrix" values="0.957 0 0 0 0  0 0.957 0 0 0  0 0 0.995 0 0  0 0 0 1 0"/>
+                    </filter>
+                </svg>
 
                 <div class="absolute top-1/2 left-1/2 -translate-x-1/2 z-20 pointer-events-none">
                     <img src="https://res.cloudinary.com/duzkdvaki/image/upload/q_auto/f_auto/v1775996070/shadow_hfjl7k.png" fetchpriority="high" class="mt-[150px] md:mt-[250px] w-64 md:w-[320px] opacity-80 blur-md mix-blend-multiply">
@@ -3536,7 +3695,12 @@
         })();
     </script>
     <!-- 首屏文字水面：鼠标划过会荡出波纹 -->
+    <script>
+        // ?hero=old 回到旧版首页（Portfolio 2026 标题图 + 署名动画），方便对比
+        if (/[?&]hero=old\b/.test(location.search)) document.getElementById('home').classList.remove('hero-v2');
+    </script>
     <script src="text-ripple.js" defer></script>
+    <script src="hero-tune.js" defer></script>
     <!-- 调参面板：只有网址后面加 ?tune 时才加载，平时访客看不到 -->
     <script>(function () { if (/[?&]tune\b/.test(location.search)) { var t = document.createElement('script'); t.src = 'ripple-tune.js'; document.body.appendChild(t); } })();</script>
     <!-- 首屏 → 作品章节目录 的像素入侵滚动衔接 -->

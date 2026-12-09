@@ -28,6 +28,8 @@
  *   data-ripple-vignette="0.6"  四边渐隐长度（1 = 短边的一半）
  *   data-ripple-hole="0.3"  data-ripple-feather="0.3"   机器人周围留空半径（× 首屏高度）/ 边缘柔和度
  *   data-ripple-z="32"
+ *   data-ripple-clear-pad="0.09"  首屏里带 data-ripple-clear 的文字周围清空水波：沿字形外扩一圈硬边（× 字号），每一行内部整片清空
+ *   data-ripple-v2-opacity="0.3"  首屏新版（#home.hero-v2）用的静止文字不透明度
  *
  * 接口：window.textRipple.set({...}) / get() / drop(x, y, strength) / calm() / refresh()
  */
@@ -63,7 +65,8 @@
     color: ds.rippleColor || '#ffffff',
     crest: ds.rippleCrest || '#ffffff',
     trough: ds.rippleTrough || '#ad57ff',
-    opacity: num(ds.rippleOpacity, 0.35),
+    opacity: host.classList.contains('hero-v2') && ds.rippleV2Opacity ? num(ds.rippleV2Opacity, 0.3) : num(ds.rippleOpacity, 0.35),
+    clearPad: num(ds.rippleClearPad, 0.09),
     resolution: 3,
     speed: num(ds.rippleSpeed, 0.7),
     damping: num(ds.rippleDamping, 0.01),    // 越大波浪消得越快
@@ -186,7 +189,57 @@
     S = buildSurface(lh / clamp(cfg.resolution, 1, 4));
     buildRamps();
     applyMask();
+    buildClear();
     return true;
+  }
+
+  // ---------- 文字让位：带 data-ripple-clear 的元素背后不画水波 ----------
+  // 形状 = 字形外扩一圈（硬边），再把每一行左右两端之间整片填满。每次重排时生成一张遮罩，画每帧时擦掉。
+  var clearCanvas = null;
+  function buildClear() {
+    clearCanvas = null;
+    var els = host.querySelectorAll('[data-ripple-clear]');
+    if (!els.length || cfg.clearPad < 0) return;
+    var hb = host.getBoundingClientRect(), sx = W / (hb.width || 1), sy = H / (hb.height || 1);
+    var cc = document.createElement('canvas');
+    cc.width = Math.round(W * dpr); cc.height = Math.round(H * dpr);
+    var cx = cc.getContext('2d'), any = false;
+    cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var tmp = document.createElement('canvas'), tx = tmp.getContext('2d');
+    for (var i = 0; i < els.length; i++) {
+      var el = els[i], text = (el.textContent || '').trim();
+      if (!text || !el.offsetParent) continue;
+      var cs = getComputedStyle(el), r = el.getBoundingClientRect();
+      if (!r.width || !r.height) continue;
+      var fs = parseFloat(cs.fontSize) * sy;
+      // 横向压缩：取元素自己 transform 的 scaleX（matrix(a, b, c, d, e, f) 里的 a）
+      var m = /matrix\(([^,]+),/.exec(cs.transform), kx = m ? parseFloat(m[1]) || 1 : 1;
+      var fnt = cs.fontStyle + ' ' + cs.fontWeight + ' ' + fs + 'px ' + cs.fontFamily;
+      tx.font = fnt;
+      var met = tx.measureText(text);
+      var asc = met.fontBoundingBoxAscent || fs * 0.9, desc = met.fontBoundingBoxDescent || fs * 0.3;
+      var lineH = parseFloat(cs.lineHeight); lineH = isNaN(lineH) ? fs * 1.2 : lineH * sy;
+      // 和 CSS 一样：字的内容区在行框里上下居中
+      var top = (r.top - hb.top) * sy, base = top + (r.height * sy - (asc + desc)) / 2 + asc;
+      var midX = (r.left - hb.left + r.width / 2) * sx;
+      var pad = cfg.clearPad * fs, wPx = Math.ceil(met.width * kx + pad * 4 + 4), hPx = Math.ceil(asc + desc + pad * 4 + 4);
+      tmp.width = Math.round(wPx * dpr); tmp.height = Math.round(hPx * dpr);
+      tx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      tx.font = fnt; tx.textAlign = 'center'; tx.textBaseline = 'alphabetic';
+      tx.save(); tx.translate(wPx / 2, pad * 2 + 2 + asc); tx.scale(kx, 1);
+      tx.lineJoin = 'round'; tx.lineWidth = pad * 2 / kx;
+      if (pad > 0) tx.strokeText(text, 0, 0);
+      tx.fillText(text, 0, 0); tx.restore();
+      var d = tx.getImageData(0, 0, tmp.width, tmp.height).data, tw = tmp.width, x0 = midX - wPx / 2, y0 = base - asc - pad * 2 - 2;
+      cx.fillStyle = '#000';
+      for (var y = 0; y < tmp.height; y++) {
+        var lo = -1, hi = -1, row = y * tw * 4;
+        for (var x = 0; x < tw; x++) if (d[row + x * 4 + 3] > 127) { if (lo < 0) lo = x; hi = x; }
+        if (lo >= 0) cx.fillRect(x0 + lo / dpr, y0 + y / dpr, (hi - lo + 1) / dpr, 1 / dpr + 0.01);
+      }
+      any = true;
+    }
+    if (any) clearCanvas = cc;
   }
 
   // 在 (px, py) 处把水面往下压一个圆滑的坑（smoothstep 轮廓）
@@ -324,6 +377,12 @@
       fade(0, 0, 0, band); fade(0, H, 0, H - band);
       ctx.restore();
     }
+    if (clearCanvas) {
+      ctx.save();
+      ctx.globalCompositeOperation = 'destination-out';
+      ctx.drawImage(clearCanvas, 0, 0, W, H);
+      ctx.restore();
+    }
   }
 
   // ---------- 循环 ----------
@@ -427,6 +486,8 @@
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(refresh);
   // 画布不会自己触发网页字体加载：主动加载 IBM Plex Mono，到了再重排一次
   if (document.fonts && document.fonts.load) document.fonts.load('400 16px "IBM Plex Mono"').then(refresh, function () {});
+  // 让位遮罩按标题字形生成：Alumni Sans 到了再重排一次
+  if (document.fonts && document.fonts.load && host.querySelector('[data-ripple-clear]')) document.fonts.load('900 64px "Alumni Sans"').then(refresh, function () {});
 
   window.textRipple = {
     refresh: refresh,
@@ -439,6 +500,7 @@
         cfg[k] = o[k];
         if (k === 'size' || k === 'lineHeight' || k === 'edges' || k === 'resolution') rebuild = true;
         if ((k === 'hole' || k === 'feather') && ready) applyMask();
+        if (k === 'clearPad' && ready) buildClear();
       }
       if (rebuild) refresh();
       else { buildRamps(); if (ready && !running) draw(performance.now()); if (raining()) wake(); }
