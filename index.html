@@ -203,10 +203,11 @@
         }
 
         /* ===== 首页「报纸感」新版（2026-12-09，按用户的 PS 稿实现；地址加 ?hero=old 看旧版） =====
-           图层（从下到上）：Spline 机器人画布（z10，不透明，自带白底）→ 原来的薰衣草正片叠底 #home::after（z30，不变，机器人颜色和旧版一样）
-           → .hero-bg-ps（z30，正片叠底，把背景压到用户 PS 叠加后的颜色，机器人位置挖空不压）
-           → 标题 .hero-cover（z31，机器人位置挖空，看起来就在机器人后面）→ 水波画布（z32，标题处让位）→ 可点击的透明标题（z50）。
-           用户的 PS 做法：截图复制一层正片叠底，再叠 26% 线性加深的 #CBCBEF；这里用算好的比例色直接正片叠底。 */
+           用户的 PS 做法：截图复制一层正片叠底，再叠 26% 线性加深的 #CBCBEF；这里用算好的最终颜色。
+           默认（Spline 场景已关掉 BG Color，画布透明，2026-12-09）：
+             薰衣草叠色层 #home::after（z5，PS 后的颜色）→ 标题 .hero-cover（z8）→ 机器人外发光（z9）
+             → Spline 机器人（z10，用 #hero-robot-tint 滤镜做原来叠色层给它的染色）→ 水波（z32，标题处让位）→ 可点击的透明标题（z50）。
+           备用 ?robot=hole（Spline 画布不透明时）：叠色层回到机器人上面（z30），标题在机器人位置挖空。 */
         #home.hero-v2 {
             --hero-bg-mix: 100%;
             --hero-glow-a: .15;
@@ -220,6 +221,25 @@
             --robot-hole: 16.3vh;
         }
         #home.hero-v2 .hero-title-lockup { display: none; }
+        /* ---- 默认：透明的 Spline 画布 ---- */
+        #home.hero-v2:not(.hero-robot-hole)::after {
+            z-index: 5;
+            background:
+                radial-gradient(ellipse 40% 78% at 50% 74%,
+                    color-mix(in srgb, #DDDDF6 var(--hero-bg-mix), #F7F7FE) 0%,
+                    color-mix(in srgb, #D5D5F7 var(--hero-bg-mix), #F3F3FE) 50%,
+                    color-mix(in srgb, #C8C8F9 var(--hero-bg-mix), #ECECFF) 100%),
+                color-mix(in srgb, #C8C8F9 var(--hero-bg-mix), #ECECFF);
+        }
+        #home.hero-v2:not(.hero-robot-hole) .hero-spline-stage spline-viewer { filter: url(#hero-robot-tint); }
+        #home.hero-v2:not(.hero-robot-hole) .hero-bg-ps { display: none; }
+        #home.hero-v2:not(.hero-robot-hole) .hero-cover { z-index: 8; -webkit-mask-image: none; mask-image: none; }
+        #home.hero-v2:not(.hero-robot-hole) .hero-robot-glow {
+            z-index: 9;
+            background: radial-gradient(circle at var(--robot-x) var(--robot-y),
+                rgba(171, 163, 195, var(--hero-robot-glow-a)) var(--robot-r),
+                rgba(171, 163, 195, 0) calc(var(--robot-r) + 12.8vh));
+        }
         #home:not(.hero-v2) .hero-bg-ps,
         #home:not(.hero-v2) .hero-robot-glow,
         #home:not(.hero-v2) .hero-cover,
@@ -1747,6 +1767,12 @@
 
                 <!-- 新版首页：画面层（在机器人后面）。PORTFOLIO 花体是从用户 PS 稿里抠的占位图，之后换成用户自己画的 SVG -->
                 <div class="hero-bg-ps" aria-hidden="true"></div>
+                <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+                    <!-- 机器人染色：原来叠色层在机器人位置的颜色（#ECECFF 和白光混合 ≈ 0.957 / 0.957 / 0.995），乘上去 = 旧版机器人的样子 -->
+                    <filter id="hero-robot-tint" color-interpolation-filters="sRGB">
+                        <feColorMatrix type="matrix" values="0.957 0 0 0 0  0 0.957 0 0 0  0 0 0.995 0 0  0 0 0 1 0"/>
+                    </filter>
+                </svg>
                 <div class="hero-robot-glow" aria-hidden="true"></div>
                 <div class="hero-cover" aria-hidden="true"><div class="hero-cover__box">
                     <p class="hero-dateline"><span>Vol.01 · No.2026</span><span>Portfolio Edition</span><span>Dec 2026</span></p>
@@ -3701,6 +3727,8 @@
     <script>
         // ?hero=old 回到旧版首页（Portfolio 2026 标题图 + 署名动画），方便对比
         if (/[?&]hero=old\b/.test(location.search)) document.getElementById('home').classList.remove('hero-v2');
+        // ?robot=hole：Spline 画布不透明时的备用方案（标题在机器人位置挖空）
+        if (/[?&]robot=hole\b/.test(location.search)) document.getElementById('home').classList.add('hero-robot-hole');
     </script>
     <script src="text-ripple.js" defer></script>
     <script src="hero-tune.js" defer></script>
