@@ -217,8 +217,10 @@
             /* 机器人（球）在首屏里的位置和半径：按 2576×1301 截图量的，球的大小跟屏幕高度走 */
             --robot-x: 49.8%;
             --robot-y: 49.4%;
-            --robot-r: 16.3vh;
+            --robot-r: 13.6vh;
             --robot-hole: 16.3vh;
+            --robot-core: .88;
+            --robot-core-color: #F4F4FE;
         }
         #home.hero-v2 .hero-title-lockup { display: none; }
         /* ---- 默认：透明的 Spline 画布 ---- */
@@ -231,7 +233,21 @@
                     color-mix(in srgb, #C8C8F9 var(--hero-bg-mix), #ECECFF) 100%),
                 color-mix(in srgb, #C8C8F9 var(--hero-bg-mix), #ECECFF);
         }
-        #home.hero-v2:not(.hero-robot-hole):not(.hero-robot-raw) .hero-spline-stage spline-viewer { filter: url(#hero-robot-tint); }
+        /* Spline 场景用白色不透明背景（玻璃边缘要靠白底才亮）。画布整体用正片叠底盖在标题上：
+           白底 × 下面 = 下面（看不见白底），机器人 × 薰衣草 = 和旧版一样的染色。
+           球后面垫一个和背景同色、比球小一圈的圆（.hero-robot-core），挡住标题，球转头时也不会露边。 */
+        #home.hero-v2:not(.hero-robot-hole) .hero-spline-stage { mix-blend-mode: multiply; background: #fff; }
+        #home.hero-v2:not(.hero-robot-hole).hero-robot-tint .hero-spline-stage spline-viewer { filter: url(#hero-robot-tint); }
+        .hero-robot-core {
+            position: absolute;
+            inset: 0;
+            z-index: 9;
+            pointer-events: none;
+            background: radial-gradient(circle calc(var(--robot-r) * var(--robot-core)) at var(--robot-x) var(--robot-y),
+                var(--robot-core-color) 97%, transparent 100%);
+        }
+        #home.hero-robot-hole .hero-robot-core,
+        #home:not(.hero-v2) .hero-robot-core { display: none; }
         #home.hero-v2:not(.hero-robot-hole) .hero-bg-ps { display: none; }
         #home.hero-v2:not(.hero-robot-hole) .hero-cover { z-index: 8; -webkit-mask-image: none; mask-image: none; }
         #home.hero-v2:not(.hero-robot-hole) .hero-robot-glow {
@@ -1774,6 +1790,7 @@
                     </filter>
                 </svg>
                 <div class="hero-robot-glow" aria-hidden="true"></div>
+                <div class="hero-robot-core" aria-hidden="true"></div>
                 <div class="hero-cover" aria-hidden="true"><div class="hero-cover__box">
                     <p class="hero-dateline"><span>Vol.01 · No.2026</span><span>Portfolio Edition</span><span>Dec 2026</span></p>
                     <img class="hero-wordmark" src="assets/hero-wordmark.png" alt="" fetchpriority="high" decoding="async">
