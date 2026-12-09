@@ -214,11 +214,13 @@
             --hero-glow-size: 1.67;
             --hero-glow-spread: .14;
             --hero-robot-glow-a: .13;
-            /* 机器人（球）在首屏里的位置和半径：按 2576×1301 截图量的，球的大小跟屏幕高度走 */
-            --robot-x: 49.8%;
-            --robot-y: 49.4%;
-            --robot-r: 13.6vh;
-            --robot-hole: 16.3vh;
+            /* 机器人（外层玻璃球）：Spline 里是固定像素大小，不随窗口缩放（2026-12-09 在 5 种窗口尺寸下实测）。
+               外层球半径约 180px；跟随鼠标时整体左右移动约 ±25px、上下 ±13px，眼睛会探出球外一点，
+               所以标题挖空的半径取 215px，盖住整个活动范围。中心 = Spline 里的 50.8% / 51.4%，再减去舞台往左挪的 1vw。 */
+            --robot-x: calc(50.8% - 1vw);
+            --robot-y: 51.4%;
+            --robot-r: 180px;
+            --robot-hole: 215px;
             --robot-core: .88;
             --robot-core-color: #F4F4FE;
         }
@@ -272,8 +274,9 @@
                     color-mix(in srgb, #E0E0F8 var(--hero-bg-mix), #fff) 50%,
                     color-mix(in srgb, #D8D8F9 var(--hero-bg-mix), #fff) 100%),
                 color-mix(in srgb, #D8D8F9 var(--hero-bg-mix), #fff);
-            -webkit-mask-image: radial-gradient(circle var(--robot-hole) at var(--robot-x) var(--robot-y), transparent 98%, #000 100%);
-            mask-image: radial-gradient(circle var(--robot-hole) at var(--robot-x) var(--robot-y), transparent 98%, #000 100%);
+            /* 机器人也一起压暗一点（和 PS 稿一致）；只在球中心留一个柔和的浅区，避免机器人发灰 */
+            -webkit-mask-image: radial-gradient(circle var(--robot-r) at var(--robot-x) var(--robot-y), rgba(0,0,0,.45) 0%, rgba(0,0,0,.45) 60%, #000 100%);
+            mask-image: radial-gradient(circle var(--robot-r) at var(--robot-x) var(--robot-y), rgba(0,0,0,.45) 0%, rgba(0,0,0,.45) 60%, #000 100%);
         }
         /* 机器人外发光 #ABA3C3：从球的边缘往外 155px（稿子里，≈ 12.8% 屏高） */
         .hero-robot-glow {
@@ -282,9 +285,9 @@
             z-index: 31;
             pointer-events: none;
             background: radial-gradient(circle at var(--robot-x) var(--robot-y),
-                rgba(171, 163, 195, 0) var(--robot-r),
-                rgba(171, 163, 195, var(--hero-robot-glow-a)) calc(var(--robot-r) + 1px),
-                rgba(171, 163, 195, 0) calc(var(--robot-r) + 12.8vh));
+                rgba(171, 163, 195, 0) var(--robot-hole),
+                rgba(171, 163, 195, var(--hero-robot-glow-a)) calc(var(--robot-hole) + 1px),
+                rgba(171, 163, 195, 0) calc(var(--robot-hole) + 12.8vh));
         }
         .hero-cover {
             position: absolute;
@@ -369,6 +372,8 @@
         @media (max-width: 767px) {
             .hero-cover__box,
             .hero-cover-links { width: 100%; height: 100%; aspect-ratio: auto; }
+            /* 手机上 Spline 画布放大到 133% 再缩到 0.75，机器人也是 0.75 倍；舞台往左挪 4.2vw */
+            #home.hero-v2 { --robot-x: calc(50.8% - 4.2vw); --robot-r: 135px; --robot-hole: 161px; }
             .hero-dateline { top: calc(50% - 72cqw); width: 86cqw; font-size: 2.3cqw; letter-spacing: .1em; }
             .hero-wordmark { top: calc(50% - 65cqw); width: 84cqw; }
             .hero-headline--by { top: calc(50% - 45.7cqw); font-size: 8.5cqw; }
@@ -1755,7 +1760,7 @@
         <!-- ================= 视图 A：主页综合视图 ================= -->
         <div id="view-main" class="view-active">
             
-            <section id="home" class="hero-v2 relative w-full h-screen overflow-hidden bg-[#FAFAFD]"
+            <section id="home" class="hero-v2 hero-robot-hole relative w-full h-screen overflow-hidden bg-[#FAFAFD]"
                 data-ripple-opacity="0.4" data-ripple-v2-opacity="0.3" data-ripple-clear-pad="0.09" data-ripple-vignette="0.6" data-ripple-hole="0.3" data-ripple-feather="0.3"
                 data-ripple-size="26" data-ripple-speed="0.7" data-ripple-damping="0.01" data-ripple-viscosity="0.2"
                 data-ripple-refraction="2" data-ripple-rain="0" data-ripple-outline="0" data-ripple-hot-weight="700"
