@@ -203,35 +203,65 @@
         }
 
         /* ===== 首页「报纸感」新版（2026-12-09，按用户的 PS 稿实现；地址加 ?hero=old 看旧版） =====
-           用户的 PS 做法：截图复制一层正片叠底，再叠 26% 线性加深的 #CBCBEF。
-           网页里直接用算好的最终颜色：把 #home::after 这层换成「叠完之后」的颜色。
-           --hero-bg-mix：0 = 旧背景，100% = PS 后的背景（调节面板可以改）。 */
+           图层（从下到上）：Spline 机器人画布（z10，不透明，自带白底）→ 原来的薰衣草正片叠底 #home::after（z30，不变，机器人颜色和旧版一样）
+           → .hero-bg-ps（z30，正片叠底，把背景压到用户 PS 叠加后的颜色，机器人位置挖空不压）
+           → 标题 .hero-cover（z31，机器人位置挖空，看起来就在机器人后面）→ 水波画布（z32，标题处让位）→ 可点击的透明标题（z50）。
+           用户的 PS 做法：截图复制一层正片叠底，再叠 26% 线性加深的 #CBCBEF；这里用算好的比例色直接正片叠底。 */
         #home.hero-v2 {
             --hero-bg-mix: 100%;
             --hero-glow-a: .15;
             --hero-glow-size: 1.67;
             --hero-glow-spread: .14;
             --hero-robot-glow-a: .13;
+            /* 机器人（球）在首屏里的位置和半径：按 2576×1301 截图量的，球的大小跟屏幕高度走 */
+            --robot-x: 49.8%;
+            --robot-y: 49.4%;
+            --robot-r: 16.3vh;
+            --robot-hole: 16.3vh;
         }
-        #home.hero-v2::after {
-            z-index: 5;
-            background:
-                radial-gradient(ellipse 40% 78% at 50% 74%,
-                    color-mix(in srgb, #DDDDF6 var(--hero-bg-mix), #F1F1FE) 0%,
-                    color-mix(in srgb, #D5D5F7 var(--hero-bg-mix), #F3F3FF) 50%,
-                    color-mix(in srgb, #C8C8F9 var(--hero-bg-mix), #ECECFF) 100%),
-                color-mix(in srgb, #C8C8F9 var(--hero-bg-mix), #ECECFF);
-        }
-        /* 机器人原来在叠色层下面被染色；新版标题要在机器人后面、叠色层上面，
-           所以叠色层挪到最底下，机器人改用滤镜做同样的染色 + PS 曲线（#hero-robot-tint）。 */
-        #home.hero-v2 .hero-spline-stage spline-viewer { filter: url(#hero-robot-tint); }
-        #home.hero-v2.hero-robot-plain .hero-spline-stage spline-viewer { filter: url(#hero-robot-tint-plain); }
         #home.hero-v2 .hero-title-lockup { display: none; }
+        #home:not(.hero-v2) .hero-bg-ps,
+        #home:not(.hero-v2) .hero-robot-glow,
         #home:not(.hero-v2) .hero-cover,
         #home:not(.hero-v2) .hero-cover-links { display: none; }
+        .hero-bg-ps {
+            position: absolute;
+            inset: 0;
+            z-index: 30;
+            pointer-events: none;
+            mix-blend-mode: multiply;
+            background:
+                radial-gradient(ellipse 40% 78% at 50% 74%,
+                    color-mix(in srgb, #E4E4F8 var(--hero-bg-mix), #fff) 0%,
+                    color-mix(in srgb, #E0E0F8 var(--hero-bg-mix), #fff) 50%,
+                    color-mix(in srgb, #D8D8F9 var(--hero-bg-mix), #fff) 100%),
+                color-mix(in srgb, #D8D8F9 var(--hero-bg-mix), #fff);
+            -webkit-mask-image: radial-gradient(circle var(--robot-hole) at var(--robot-x) var(--robot-y), transparent 98%, #000 100%);
+            mask-image: radial-gradient(circle var(--robot-hole) at var(--robot-x) var(--robot-y), transparent 98%, #000 100%);
+        }
+        /* 机器人外发光 #ABA3C3：从球的边缘往外 155px（稿子里，≈ 12.8% 屏高） */
+        .hero-robot-glow {
+            position: absolute;
+            inset: 0;
+            z-index: 31;
+            pointer-events: none;
+            background: radial-gradient(circle at var(--robot-x) var(--robot-y),
+                rgba(171, 163, 195, 0) var(--robot-r),
+                rgba(171, 163, 195, var(--hero-robot-glow-a)) calc(var(--robot-r) + 1px),
+                rgba(171, 163, 195, 0) calc(var(--robot-r) + 12.8vh));
+        }
+        .hero-cover {
+            position: absolute;
+            inset: 0;
+            z-index: 31;
+            pointer-events: none;
+            user-select: none;
+            -webkit-mask-image: radial-gradient(circle var(--robot-hole) at var(--robot-x) var(--robot-y), transparent 98%, #000 100%);
+            mask-image: radial-gradient(circle var(--robot-hole) at var(--robot-x) var(--robot-y), transparent 98%, #000 100%);
+        }
 
         /* 构图按用户 2392×1209 的稿子：容器保持这个比例，在首屏里居中，里面全部用 cqw（容器宽度的 1%） */
-        .hero-cover,
+        .hero-cover__box,
         .hero-cover-links {
             position: absolute;
             left: 50%;
@@ -241,7 +271,6 @@
             transform: translate(-50%, -50%);
             container-type: inline-size;
         }
-        .hero-cover { z-index: 8; pointer-events: none; user-select: none; }
         .hero-cover-links { z-index: 50; pointer-events: none; }
         .hero-dateline {
             position: absolute;
@@ -300,26 +329,14 @@
             border-radius: .05em;
         }
         .hero-cover-links .hero-headline--chapters > a:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
-        .hero-robot-glow {
-            position: absolute;
-            left: 50%;
-            top: 25.57cqw;
-            width: 29.4cqw;
-            aspect-ratio: 1;
-            transform: translate(-50%, -50%);
-            border-radius: 50%;
-            background: radial-gradient(closest-side, rgba(171, 163, 195, var(--hero-robot-glow-a)) 56%, rgba(171, 163, 195, 0) 100%);
-            z-index: -1;
-        }
         /* 手机竖屏：同样的元素重新按屏宽排，标题围绕屏幕中心（机器人的位置） */
         @media (max-width: 767px) {
-            .hero-cover,
+            .hero-cover__box,
             .hero-cover-links { width: 100%; height: 100%; aspect-ratio: auto; }
             .hero-dateline { top: calc(50% - 72cqw); width: 86cqw; font-size: 2.3cqw; letter-spacing: .1em; }
             .hero-wordmark { top: calc(50% - 65cqw); width: 84cqw; }
             .hero-headline--by { top: calc(50% - 45.7cqw); font-size: 8.5cqw; }
             .hero-headline--chapters { top: calc(50% - 32.6cqw); font-size: 18cqw; }
-            .hero-robot-glow { top: 50%; width: 62cqw; }
         }
 
         /* The Spline scene renders the robot right of centre; pull it back onto the page axis
@@ -1729,8 +1746,9 @@
                 </div>
 
                 <!-- 新版首页：画面层（在机器人后面）。PORTFOLIO 花体是从用户 PS 稿里抠的占位图，之后换成用户自己画的 SVG -->
-                <div class="hero-cover" aria-hidden="true">
-                    <span class="hero-robot-glow"></span>
+                <div class="hero-bg-ps" aria-hidden="true"></div>
+                <div class="hero-robot-glow" aria-hidden="true"></div>
+                <div class="hero-cover" aria-hidden="true"><div class="hero-cover__box">
                     <p class="hero-dateline"><span>Vol.01 · No.2026</span><span>Portfolio Edition</span><span>Dec 2026</span></p>
                     <img class="hero-wordmark" src="assets/hero-wordmark.png" alt="" fetchpriority="high" decoding="async">
                     <p class="hero-headline hero-headline--by"><span data-ripple-clear>DESIGNED BY YVONNE XIA</span></p>
@@ -1740,7 +1758,7 @@
                         <span data-ripple-clear>UI / PRODUCT</span>
                         <span data-ripple-clear>VISUAL ART</span>
                     </p>
-                </div>
+                </div></div>
                 <!-- 同一组章节标题的可点击层：透明文字盖在最上面（机器人会吃掉鼠标事件） -->
                 <div class="hero-cover-links">
                     <h1 class="sr-only">Portfolio, designed by Yvonne Xia（夏怡静）</h1>
@@ -1751,21 +1769,6 @@
                         <a href="#proj-09" data-page="portfolio" data-target="proj-09">VISUAL ART</a>
                     </nav>
                 </div>
-                <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-                    <!-- 机器人染色：先乘上原来叠色层在机器人位置的颜色，再套用户 PS 的曲线（正片叠底 + 26% 线性加深 #CBCBEF） -->
-                    <filter id="hero-robot-tint" color-interpolation-filters="sRGB">
-                        <feColorMatrix type="matrix" values="0.957 0 0 0 0  0 0.957 0 0 0  0 0 0.995 0 0  0 0 0 1 0"/>
-                        <feComponentTransfer>
-                            <feFuncR type="table" tableValues="0 0.0029 0.0116 0.026 0.0462 0.0723 0.1041 0.1416 0.197 0.2634 0.3376 0.4196 0.5095 0.6071 0.7126 0.8259 0.947"/>
-                            <feFuncG type="table" tableValues="0 0.0029 0.0116 0.026 0.0462 0.0723 0.1041 0.1416 0.197 0.2634 0.3376 0.4196 0.5095 0.6071 0.7126 0.8259 0.947"/>
-                            <feFuncB type="table" tableValues="0 0.0029 0.0116 0.026 0.0462 0.0813 0.1243 0.1751 0.2337 0.3001 0.3743 0.4563 0.5462 0.6438 0.7493 0.8626 0.9837"/>
-                        </feComponentTransfer>
-                    </filter>
-                    <!-- 只染色、不套 PS 曲线（= 旧版机器人的样子），调节面板里可以切换对比 -->
-                    <filter id="hero-robot-tint-plain" color-interpolation-filters="sRGB">
-                        <feColorMatrix type="matrix" values="0.957 0 0 0 0  0 0.957 0 0 0  0 0 0.995 0 0  0 0 0 1 0"/>
-                    </filter>
-                </svg>
 
                 <div class="absolute top-1/2 left-1/2 -translate-x-1/2 z-20 pointer-events-none">
                     <img src="https://res.cloudinary.com/duzkdvaki/image/upload/q_auto/f_auto/v1775996070/shadow_hfjl7k.png" fetchpriority="high" class="mt-[150px] md:mt-[250px] w-64 md:w-[320px] opacity-80 blur-md mix-blend-multiply">

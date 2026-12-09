@@ -31,6 +31,18 @@
     ['robotGlowA', '机器人外发光 不透明度', 0, 0.6, 0.01,
       function () { return cssNum('--hero-robot-glow-a', 0.13); },
       function (v) { home.style.setProperty('--hero-robot-glow-a', v); }],
+    ['robotY', '机器人位置 上下（% 屏高）', 40, 60, 0.1,
+      function () { return cssNum('--robot-y', 49.4); },
+      function (v) { home.style.setProperty('--robot-y', v + '%'); }],
+    ['robotX', '机器人位置 左右（% 屏宽）', 40, 60, 0.1,
+      function () { return cssNum('--robot-x', 49.8); },
+      function (v) { home.style.setProperty('--robot-x', v + '%'); }],
+    ['robotR', '机器人半径（% 屏高，发光从这里开始）', 8, 30, 0.1,
+      function () { return cssNum('--robot-r', 16.3); },
+      function (v) { home.style.setProperty('--robot-r', v + 'vh'); }],
+    ['robotHole', '标题在机器人处挖空的半径（% 屏高）', 8, 30, 0.1,
+      function () { return cssNum('--robot-hole', 16.3); },
+      function (v) { home.style.setProperty('--robot-hole', v + 'vh'); }],
     ['rippleOpacity', '水波小字 不透明度', 0, 0.8, 0.01,
       function () { return ripple().opacity != null ? ripple().opacity : 0.3; },
       function (v) { if (window.textRipple) window.textRipple.set({ opacity: v }); }],
@@ -52,8 +64,7 @@
     html += '<label style="display:block;margin:10px 0 2px">' + c[1] + ' <span data-out="' + c[0] + '" style="float:right;font-family:monospace"></span></label>' +
       '<input type="range" data-key="' + c[0] + '" min="' + c[2] + '" max="' + c[3] + '" step="' + c[4] + '" style="width:100%">';
   });
-  html += '<label style="display:flex;gap:8px;align-items:center;margin:12px 0 4px"><input type="checkbox" data-key="robotPs" checked> 机器人也套用 PS 曲线</label>' +
-    '<div style="display:flex;gap:8px;margin-top:12px"><button type="button" data-act="copy" style="flex:1;padding:8px;border:0;border-radius:8px;background:#6733ea;color:#fff;cursor:pointer">复制参数</button>' +
+  html += '<div style="display:flex;gap:8px;margin-top:12px"><button type="button" data-act="copy" style="flex:1;padding:8px;border:0;border-radius:8px;background:#6733ea;color:#fff;cursor:pointer">复制参数</button>' +
     '<button type="button" data-act="reset" style="padding:8px 10px;border:0;border-radius:8px;background:#ffffff22;color:#fff;cursor:pointer">恢复</button></div>' +
     '<textarea data-out="json" readonly rows="3" style="width:100%;margin-top:8px;font:11px monospace;background:#0006;color:#ddd;border:0;border-radius:6px;padding:6px"></textarea>';
   panel.innerHTML = html;
@@ -70,19 +81,13 @@
       initial[c[0]] = state[c[0]] = v;
       panel.querySelector('[data-key="' + c[0] + '"]').value = v;
     });
-    initial.robotPs = state.robotPs = true;
     show();
   }
   panel.addEventListener('input', function (e) {
     var key = e.target.getAttribute('data-key');
     if (!key) return;
-    if (key === 'robotPs') {
-      state.robotPs = e.target.checked;
-      home.classList.toggle('hero-robot-plain', !state.robotPs);
-    } else {
-      var c = controls.filter(function (x) { return x[0] === key; })[0], v = +e.target.value;
-      state[key] = v; c[6](v);
-    }
+    var c = controls.filter(function (x) { return x[0] === key; })[0], v = +e.target.value;
+    state[key] = v; c[6](v);
     show();
   });
   panel.addEventListener('click', function (e) {
@@ -102,8 +107,6 @@
         state[c[0]] = initial[c[0]]; c[6](initial[c[0]]);
         panel.querySelector('[data-key="' + c[0] + '"]').value = initial[c[0]];
       });
-      state.robotPs = true; home.classList.remove('hero-robot-plain');
-      panel.querySelector('[data-key="robotPs"]').checked = true;
       show();
     }
   });
