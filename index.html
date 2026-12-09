@@ -231,7 +231,7 @@
                     color-mix(in srgb, #C8C8F9 var(--hero-bg-mix), #ECECFF) 100%),
                 color-mix(in srgb, #C8C8F9 var(--hero-bg-mix), #ECECFF);
         }
-        #home.hero-v2:not(.hero-robot-hole) .hero-spline-stage spline-viewer { filter: url(#hero-robot-tint); }
+        #home.hero-v2:not(.hero-robot-hole):not(.hero-robot-raw) .hero-spline-stage spline-viewer { filter: url(#hero-robot-tint); }
         #home.hero-v2:not(.hero-robot-hole) .hero-bg-ps { display: none; }
         #home.hero-v2:not(.hero-robot-hole) .hero-cover { z-index: 8; -webkit-mask-image: none; mask-image: none; }
         #home.hero-v2:not(.hero-robot-hole) .hero-robot-glow {
@@ -3729,6 +3729,8 @@
         if (/[?&]hero=old\b/.test(location.search)) document.getElementById('home').classList.remove('hero-v2');
         // ?robot=hole：Spline 画布不透明时的备用方案（标题在机器人位置挖空）
         if (/[?&]robot=hole\b/.test(location.search)) document.getElementById('home').classList.add('hero-robot-hole');
+        // ?robot=raw：机器人不加染色滤镜（排查用）
+        if (/[?&]robot=raw\b/.test(location.search)) document.getElementById('home').classList.add('hero-robot-raw');
     </script>
     <script src="text-ripple.js" defer></script>
     <script src="hero-tune.js" defer></script>
