@@ -217,10 +217,13 @@
             /* 机器人（外层玻璃球）：Spline 里是固定像素大小，不随窗口缩放（2026-12-09 在 5 种窗口尺寸下实测）。
                外层球半径约 180px；跟随鼠标时整体左右移动约 ±25px、上下 ±13px，眼睛会探出球外一点，
                所以标题挖空的半径取 215px，盖住整个活动范围。中心 = Spline 里的 50.8% / 51.4%，再减去舞台往左挪的 1vw。 */
-            --robot-x: calc(50.8% - 1vw);
-            --robot-y: 51.4%;
+            /* --robot-dx / --robot-dy 由 hero-robot-track.js 每帧写入（跟着 3D 机器人移动），读不到时为 0 */
+            --robot-dx: 0px;
+            --robot-dy: 0px;
+            --robot-x: calc(50.8% - 1vw + var(--robot-dx));
+            --robot-y: calc(51.4% + var(--robot-dy));
             --robot-r: 180px;
-            --robot-hole: 215px;
+            --robot-hole: 192px;
             --robot-core: .88;
             --robot-core-color: #F4F4FE;
         }
@@ -274,9 +277,10 @@
                     color-mix(in srgb, #E0E0F8 var(--hero-bg-mix), #fff) 50%,
                     color-mix(in srgb, #D8D8F9 var(--hero-bg-mix), #fff) 100%),
                 color-mix(in srgb, #D8D8F9 var(--hero-bg-mix), #fff);
-            /* 机器人也一起压暗一点（和 PS 稿一致）；只在球中心留一个柔和的浅区，避免机器人发灰 */
-            -webkit-mask-image: radial-gradient(circle var(--robot-r) at var(--robot-x) var(--robot-y), rgba(0,0,0,.45) 0%, rgba(0,0,0,.45) 60%, #000 100%);
-            mask-image: radial-gradient(circle var(--robot-r) at var(--robot-x) var(--robot-y), rgba(0,0,0,.45) 0%, rgba(0,0,0,.45) 60%, #000 100%);
+            /* 机器人不再额外压暗（2026-12-10 用户反馈比以前偏紫）：叠色只压背景，机器人只保留旧版那层薰衣草染色。
+               圆心跟着 hero-robot-track.js 移动，所以可以贴着球边。 */
+            -webkit-mask-image: radial-gradient(circle var(--robot-hole) at var(--robot-x) var(--robot-y), transparent 0%, transparent calc(100% - (var(--robot-hole) - var(--robot-r))), #000 100%);
+            mask-image: radial-gradient(circle var(--robot-hole) at var(--robot-x) var(--robot-y), transparent 0%, transparent calc(100% - (var(--robot-hole) - var(--robot-r))), #000 100%);
         }
         /* 机器人外发光 #ABA3C3：从球的边缘往外 155px（稿子里，≈ 12.8% 屏高） */
         .hero-robot-glow {
@@ -373,7 +377,7 @@
             .hero-cover__box,
             .hero-cover-links { width: 100%; height: 100%; aspect-ratio: auto; }
             /* 手机上 Spline 画布放大到 133% 再缩到 0.75，机器人也是 0.75 倍；舞台往左挪 4.2vw */
-            #home.hero-v2 { --robot-x: calc(50.8% - 4.2vw); --robot-r: 135px; --robot-hole: 161px; }
+            #home.hero-v2 { --robot-x: calc(50.8% - 4.2vw + var(--robot-dx)); --robot-r: 135px; --robot-hole: 144px; }
             .hero-dateline { top: calc(50% - 72cqw); width: 86cqw; font-size: 2.3cqw; letter-spacing: .1em; }
             .hero-wordmark { top: calc(50% - 65cqw); width: 84cqw; }
             .hero-headline--by { top: calc(50% - 45.7cqw); font-size: 8.5cqw; }
@@ -3756,6 +3760,7 @@
     </script>
     <script src="text-ripple.js" defer></script>
     <script src="hero-tune.js" defer></script>
+    <script src="hero-robot-track.js" defer></script>
     <!-- 调参面板：只有网址后面加 ?tune 时才加载，平时访客看不到 -->
     <script>(function () { if (/[?&]tune\b/.test(location.search)) { var t = document.createElement('script'); t.src = 'ripple-tune.js'; document.body.appendChild(t); } })();</script>
     <!-- 首屏 → 作品章节目录 的像素入侵滚动衔接 -->
