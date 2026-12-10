@@ -361,7 +361,7 @@
                 0 0 calc(var(--hero-glow-size) * 1cqw) rgba(255, 255, 238, var(--hero-glow-a));
         }
         /* 字形大写字母高 = 0.6em；top 已经扣掉行框到大写字母顶的距离 */
-        .hero-headline--by { top: 14.41cqw; font-size: 4.25cqw; line-height: 1; font-weight: 800; }   /* 用户 2026-12-10 在稿子里把署名换细一档，和 900 的章节标题拉开层级 */
+        .hero-headline--by { top: 14.41cqw; font-size: 4.25cqw; line-height: 1; font-weight: var(--hero-by-weight, 600); }   /* 署名比 900 的章节标题细，拉开层级（2026-12-10 用户要求再细：600；?hero-tune 可调） */
         .hero-headline--chapters { top: 18.79cqw; font-size: 8.37cqw; line-height: .669; }
         .hero-headline--chapters > span { display: block; width: max-content; margin: 0 auto; }
         .hero-cover-links .hero-headline--chapters > a {
