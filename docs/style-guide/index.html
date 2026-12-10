@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>作品集网站 Style Guide</title>
+<meta name="claude:search" content="A style guide page for a portfolio website, documenting its real design tokens: lavender and black colour palettes with hex values and CSS names, typefaces with samples and a type scale table, skill logo icons, corner radii, spacing and surface effects. Laid out as white rounded cards on a pale lavender ground, like a design system reference sheet. Click any colour to copy its value.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=IBM+Plex+Mono:wght@400;600&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE  work reference, calm and exact, in the site's own voice
+   IDEA   the site's About card turned into a spec sheet: lavender ground, white 22px panels, ✦ marks
+   PICTURE the swatch cards themselves, with the works area as a full black card
+   COLOUR #F3F3FC ground, white panels, brand purple #6733ea, lilac #b2b8f8, black #000 for works
+   TYPE   Cormorant Garamond for titles (site display face), Inter + YaHei body, IBM Plex Mono labels
+   LAYOUT one 1060px column like the About card; swatch grids wrap to 3 then 2 columns on phones */
+@font-face{font-family:"QEHADEX";src:url("../../fonts/QEHADEX.ttf") format("truetype");font-display:swap}
+:root{color-scheme:light;--bg:#F3F3FC;--panel:#fff;--ink:#1f1d2e;--body:#4b4a5e;--muted:#6b6a80;--line:#e4e3f3;--edge:rgba(178,184,248,.45);--brand:#6733ea;--mark:#8f77e9}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--body);font:15px/1.75 Inter,"Microsoft YaHei","PingFang SC",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1060px;margin:0 auto;padding:clamp(40px,6vw,88px) max(4vw,16px) 96px}
+h1{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:clamp(40px,6vw,64px);line-height:1.05;color:var(--ink);margin:0 0 12px}
+.lede{max-width:680px;margin:0 0 20px}
+.src{font-size:13px;color:var(--muted)}
+.src code{background:#e9e7fb;color:#5824cd;padding:1px 6px;border-radius:6px;font-size:12px}
+nav.scroll{display:flex;gap:8px;overflow-x:auto;margin:28px 0 8px;padding-bottom:4px}
+nav.scroll a{flex:none;font-size:13px;font-weight:600;color:#5a5478;text-decoration:none;padding:7px 14px;border-radius:8px;background:rgba(236,234,253,.9);border:1px solid rgba(178,184,248,.5)}
+nav.scroll a:hover{color:#5824cd;background:rgba(103,51,234,.08)}
+section{margin-top:72px}
+h2{display:flex;align-items:center;gap:12px;font-size:clamp(22px,2.3vw,28px);font-weight:600;letter-spacing:-.02em;color:#2a2840;margin:0 0 10px}
+h2 i{font-style:normal;color:var(--mark);font-size:.8em}
+h2+p,.intro{max-width:760px;margin:0 0 22px}
+h3{font-size:15px;font-weight:700;color:var(--ink);margin:0 0 4px}
+.panel{background:var(--panel);border:1px solid var(--edge);border-radius:22px;padding:clamp(20px,3.4vw,36px);box-shadow:0 10px 40px rgba(103,51,234,.05);margin-bottom:20px}
+.panel>.note{font-size:13px;color:var(--muted);margin:0 0 20px}
+.sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:22px 18px}
+.sw button{all:unset;cursor:pointer;display:block;align-self:start;border-radius:14px}
+.sw button:focus-visible{outline:2px solid var(--brand);outline-offset:4px}
+.chip{height:72px;border-radius:16px;border:1px solid rgba(0,0,0,.06);margin-bottom:10px;transition:transform .2s}
+.sw button:hover .chip{transform:translateY(-2px)}
+.nm{font-size:13px;font-weight:600;color:var(--ink);line-height:1.35}
+.hx{font:500 12px/1.5 ui-monospace,Menlo,monospace;color:var(--body);text-transform:uppercase}
+.vr{font:11px/1.45 ui-monospace,Menlo,monospace;color:#8b88a8;overflow-wrap:anywhere}
+.use{font-size:12px;color:var(--muted);line-height:1.45;margin-top:4px}
+.dark{background:#000;border-color:#1c1c22;color:#b9b9c6}
+.dark h3,.dark .nm{color:#fff}
+.dark .hx{color:#d1d5db}.dark .vr{color:#8a8a98}.dark .use{color:#9a9aa8}
+.dark .chip{border-color:rgba(255,255,255,.1)}
+.dark>.note{color:#9a9aa8}
+.scale{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));border-radius:14px;overflow:hidden;margin-top:6px}
+.scale div{height:64px;display:flex;flex-direction:column;justify-content:flex-end;padding:6px;font:10px/1.3 ui-monospace,monospace}
+.grad{height:56px;border-radius:14px;background:linear-gradient(90deg,#6733ea,#b2b8f8,#6733ea)}
+.gradt{font:900 clamp(18px,3vw,28px)/1.2 Inter;letter-spacing:.1em;background:linear-gradient(90deg,#6733ea,#b2b8f8,#6733ea);-webkit-background-clip:text;background-clip:text;color:transparent;margin:16px 0 4px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.face{border-radius:22px;padding:clamp(22px,3vw,34px);min-height:220px;display:flex;flex-direction:column;justify-content:space-between}
+.face .aa{font-size:clamp(56px,7vw,84px);line-height:1;font-weight:700;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.face .aa small{font-size:20px;font-weight:600}
+.face .abc{font-size:13px;letter-spacing:.12em;line-height:1.9;margin-top:18px;opacity:.85;overflow-wrap:anywhere}
+.face .why{font-size:13px;line-height:1.6;margin-top:12px;opacity:.9}
+.f1{background:#d8dcfe;color:#5824cd}
+.f2{background:#6733ea;color:#fff}
+.f3{background:#fff;border:1px solid var(--edge);color:var(--ink)}
+.f4{background:#B2B8F8;color:#fff}
+.f5{background:#08070D;color:#b2b8f8}
+.mini{min-height:180px}
+.mini .aa{font-size:clamp(40px,5vw,56px)}
+.tbl{overflow-x:auto;margin-top:4px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;font-weight:600;color:var(--muted);font-size:12px;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+td.s{white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--ink);font-weight:600}
+td code,.panel code{font:11.5px/1.5 ui-monospace,Menlo,monospace;color:#5824cd;overflow-wrap:anywhere}
+.dark td code{color:#b2b8f8}
+.smp{color:var(--ink);white-space:nowrap}
+.icons{display:grid;grid-template-columns:repeat(auto-fill,minmax(72px,1fr));gap:18px 14px}
+.ic{display:grid;justify-items:center;gap:6px}
+.ic span{width:56px;height:56px;border-radius:12px;overflow:hidden;background:#fff;border:1px solid #e4e4ea;display:grid;place-items:center;transition:transform .2s,border-color .2s,box-shadow .2s}
+.ic:hover span{transform:translateY(-2px);border-color:#b9b9c4;box-shadow:0 4px 12px rgba(0,0,0,.06)}
+.ic img{width:100%;height:100%;object-fit:contain}
+.ic em{font-style:normal;font-size:11px;color:var(--muted);text-align:center;line-height:1.25}
+.glyphs{display:flex;flex-wrap:wrap;gap:14px;margin-top:6px}
+.glyph{display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:12px;background:#f6f5fe;font-size:13px}
+.glyph b{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:#fff;color:#6733ea;font-size:18px}
+.radii{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:20px}
+.rd{height:76px;background:#ecebfd;border:1.5px solid #b2b8f8;margin-bottom:8px}
+.kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 36px}
+.kv div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+.kv div span:last-child{font:12px/1.6 ui-monospace,Menlo,monospace;color:#5824cd;text-align:right}
+.fx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.fxb{border-radius:16px;height:120px;position:relative;overflow:hidden;display:flex;align-items:flex-end;padding:12px;font-size:12px;font-weight:600}
+.issues{margin:0;padding:0;list-style:none;display:grid;gap:14px}
+.issues li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;font-size:14px}
+.issues li>span{color:var(--mark);line-height:1.75}
+.issues b{color:var(--ink)}
+pre{background:#14131c;color:#d9dcff;border-radius:14px;padding:18px;font:12px/1.65 ui-monospace,Menlo,monospace;overflow-x:auto;margin:0}
+.copy{all:unset;cursor:pointer;font-size:12px;font-weight:600;color:#fff;background:#6733ea;padding:7px 14px;border-radius:999px;margin-bottom:12px;display:inline-block}
+.copy:focus-visible{outline:2px solid #5824cd;outline-offset:3px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;background:rgba(10,10,10,.85);color:#fff;font-size:13px;padding:8px 16px;border-radius:999px;transition:.25s;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:760px){.two,.three,.fx{grid-template-columns:minmax(0,1fr)}.kv{grid-template-columns:minmax(0,1fr)}.scale{grid-template-columns:repeat(6,minmax(0,1fr))}section{margin-top:56px}}
+@media(max-width:600px){.sw{grid-template-columns:repeat(2,minmax(0,1fr))}table{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.chip,.ic span,.toast{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Style Guide</h1>
+<p class="lede">作品集网站的视觉规范。所有数值都从网站代码里直接读出，改网站时按这里的名字去找对应的 CSS 变量、class 或 Tailwind 类。</p>
+<p class="src">来源：仓库 <code>yvonnexia-portfolio-assets2</code> · 分支 <code>claude/display-font</code>（PR #19，2026-12-08）· 文件 <code>index.html</code> 的 &lt;style&gt; 和 <code>tailwind.config.js</code>。点任意色块可复制色值。</p>
+<nav class="scroll" aria-label="章节">
+<a href="#colors">颜色</a><a href="#type">字体</a><a href="#icons">图标</a><a href="#radius">圆角</a><a href="#space">间距与布局</a><a href="#effects">材质与动效</a><a href="#fix">已统一</a><a href="#tokens">颜色变量</a>
+</nav>
+
+<section id="colors">
+<h2><i>✦</i>Colors</h2>
+<p>网站分成两个世界：首页、关于、经历是<b>浅色薰衣草</b>，作品区是<b>纯黑</b>。品牌主色只有一个，紫 #6733ea；薰衣草 #B2B8F8 负责柔和的辅助和过渡。作品区里紫色只做点缀（标签、关键结论），图片描边和小圆点都刻意改成了灰白。</p>
+
+<div class="panel"><h3>品牌紫</h3><p class="note">Tailwind 的 purple 色阶已在 tailwind.config.js 里被改写成这套值，所以 <code>purple-600</code> 就是品牌紫。</p><div class="sw" id="brand"></div>
+<div class="scale" id="scale" aria-label="Tailwind purple 色阶"></div></div>
+
+<div class="panel"><h3>浅色区：底色与文字</h3><p class="note">背景按区块分层：首屏最浅，往下越来越紫。文字是偏紫的深灰，不用纯黑。</p><div class="sw" id="light"></div></div>
+
+<div class="panel dark"><h3>作品区：纯黑系</h3><p class="note">作品区灰字在 #view-portfolio 里被统一提亮，Tailwind 的 gray-400/500/600 会被改写成下面三个变量。</p><div class="sw" id="darksw"></div></div>
+
+<div class="panel"><h3>渐变与专项色</h3><div class="grad"></div><div class="gradt">PROJECT EXPERIENCE</div><p class="note" style="margin:0 0 20px"><code>.portfolio-section-gradient</code>：linear-gradient(90deg, #6733ea, #b2b8f8, #6733ea)，背景尺寸 300%，16s 往返流动。</p><div class="sw" id="special"></div></div>
+</section>
+
+<section id="type">
+<h2><i>✦</i>Typography</h2>
+<p>全站只留三款字体：<b>展示字体 Cormorant Garamond</b> 负责章节、区块和项目标题；<b>正文 Inter + 微软雅黑</b>；<b>等宽 IBM Plex Mono</b> 负责标签、数字、加载页和首屏 ASCII 涟漪。中文不用展示字体：项目标题以英文为主，中文降为下方的无衬线副标题。三款都是免费可商用（SIL OFL）或系统字体。</p>
+<div class="two">
+<div class="face f1"><div><div class="aa" style="font-family:'Cormorant Garamond',serif;font-weight:600">Aa <small>Cormorant Garamond</small></div><div class="abc" style="font-family:'Cormorant Garamond',serif;font-size:16px">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz 0123456789</div></div><div class="why">500 / 600 / 700，含斜体 · <code style="color:inherit">--font-display</code> · 24px 以下不用</div></div>
+<div class="face f2"><div><div class="aa">Aa <small>Inter + 微软雅黑</small></div><div class="abc" style="letter-spacing:.04em">利用 AIGC 探索视觉上限，通过人工干预回归真实逻辑。</div></div><div class="why">正文、导航、按钮、24px 以下的小标题。中文系统字体，Mac 和 iPhone 上回落到苹方。</div></div>
+</div>
+<div class="three" style="margin-top:20px">
+<div class="face f3 mini"><div class="aa" style="font-family:'IBM Plex Mono',monospace;font-weight:400">Aa <small style="font-family:Inter">IBM Plex Mono</small></div><div class="why">唯一的等宽字体 <code>--font-mono</code>：标签、页码、章节说明、加载页百分比、ASCII 涟漪。</div></div>
+<div class="face f4 mini"><div class="aa" style="font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:500">Loading <small style="font-family:'IBM Plex Mono',monospace;font-style:normal">42%</small></div><div class="why">加载页：Cormorant 斜体 + Plex Mono 数字。以后换成自制字标。</div></div>
+<div class="face f5 mini"><div class="aa" style="font-family:QEHADEX;font-weight:400;font-style:oblique 12deg;color:#a4a7bf">Aa <small style="font-family:Inter;color:#b2b8f8">QEHADEX</small></div><div class="why" style="color:#d9dcff">首屏签名，临时保留，等自制 SVG 字标后一起替换。</div></div>
+</div>
+
+<div class="panel" style="margin-top:20px"><h3>字号层级</h3><p class="note">手机 → 桌面。Tailwind 断点 md = 768px，lg = 1024px。</p>
+<div class="tbl"><table><thead><tr><th>层级</th><th>字号</th><th>字重 / 行高 / 字距</th><th>用在哪</th><th>代码</th></tr></thead><tbody id="scaleT"></tbody></table></div></div>
+</section>
+
+<section id="icons">
+<h2><i>✦</i>Iconography</h2>
+<p>技能用各软件的官方 logo，放在统一的白色圆角方块里，名字写在下方，靠真实 logo 让 HR 一眼认出工具。界面里的符号只用三种：✦ 星形标记、细线箭头、小圆点。</p>
+<div class="panel"><h3>技能 logo · TECHNICAL SKILLS</h3><p class="note"><code>.skill-chip__icon</code>：56 × 56px，圆角 12px，白底，1px #e4e4ea 描边；悬停上浮 2px，描边变 #b9b9c4，阴影 0 4px 12px rgba(0,0,0,.06)。桌面 4 列，列宽 72px，间距 16px 14px。</p><div class="icons" id="ic1"></div></div>
+<div class="panel"><h3>AI 工具 · AI SKILLS</h3><div class="icons" id="ic2"></div></div>
+<div class="panel"><h3>界面符号</h3><div class="glyphs">
+<div class="glyph"><b>✦</b><span>标题标记 · <code>.about-card__mark</code> #8f77e9，0.8em</span></div>
+<div class="glyph"><b><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 9l-7 7-7-7"/></svg></b><span>下拉箭头 · 描边 2，圆头，悬停旋转 180°</span></div>
+<div class="glyph"><b><i style="width:6px;height:6px;border-radius:50%;background:#6b7280;display:block"></i></b><span>列表圆点 · 6px，作品区为灰 #6b7280</span></div>
+</div></div>
+</section>
+
+<section id="radius">
+<h2><i>✦</i>Corner radius</h2>
+<p>小元素用小圆角，越大的容器圆角越大；标签和按钮用全圆。作品图片刻意只用 6px，让画面显得利落。</p>
+<div class="panel"><div class="radii" id="radii"></div></div>
+</section>
+
+<section id="space">
+<h2><i>✦</i>Spacing &amp; layout</h2>
+<p>间距沿用 Tailwind 的 4px 网格。作品区段落之间留得很大（160px），让每个项目像独立的一页。</p>
+<div class="panel"><div class="kv" id="kv"></div></div>
+</section>
+
+<section id="effects">
+<h2><i>✦</i>Surfaces &amp; motion</h2>
+<p>三种材质：毛玻璃导航、纸张颗粒、作品区的深色玻璃。动效都偏慢偏柔，并且都在 prefers-reduced-motion 下关闭。</p>
+<div class="fx">
+<div class="fxb" style="background:linear-gradient(135deg,#b2b8f8,#ECECFF 60%,#fafafd)"><div style="position:absolute;inset:18px 18px auto;height:44px;border-radius:12px;background:rgba(236,234,253,.6);border:1px solid rgba(178,184,248,.5);backdrop-filter:blur(24px) saturate(1.08)"></div><span style="color:#5a5478">浅色导航玻璃</span></div>
+<div class="fxb" style="background:#d8dcfe"><i style="position:absolute;inset:0;background:url('img/paper-grain.png');background-size:256px;opacity:.35;mix-blend-mode:overlay"></i><span style="position:relative;color:#5a5478">纸张颗粒 paper-grain.png（示意已加强）</span></div>
+<div class="fxb" style="background:linear-gradient(135deg,#24124f,#000 70%)"><div style="position:absolute;inset:18px 18px auto;height:44px;border-radius:12px;background:rgba(10,10,10,.7);border:1px solid rgba(255,255,255,.1);box-shadow:0 4px 30px rgba(0,0,0,.5)"></div><span style="color:#d1d5db">深色导航玻璃</span></div>
+</div>
+<div class="panel" style="margin-top:20px"><div class="kv" id="fxkv"></div></div>
+</section>
+
+<section id="fix">
+<h2><i>✦</i>已统一</h2>
+<p>2026-12-08 在 PR #17 里处理了整理时发现的不一致。合并之后，改品牌色只需改 :root 里的变量和 tailwind.config.js 两处。</p>
+<div class="panel"><ul class="issues">
+<li><span>✦</span><div><b>键盘焦点改回品牌紫。</b>原来是 Tailwind 原生紫 #7e22ce / #c084fc；现在浅色和悬停一致（#5824cd + 8% 紫底），深色和选中一致（#8f77e9 + 16% 紫底）。</div></li>
+<li><span>✦</span><div><b>近似紫色已合并。</b>列表 ✦ 的 #6f5ae0 改成和标题 ✦ 同色的 #8f77e9；二维码按钮改为 #5824cd 字 + purple-50 底；链接下划线 #c9c4f5 改为薰衣草 #b2b8f8。</div></li>
+<li><span>✦</span><div><b>删掉了没用的变量。</b><code>--about-ink</code> 和 <code>--about-line</code> 从没被引用过，已删除。</div></li>
+<li><span>✦</span><div><b>Veyra 步骤编号</b>从 #a78bfa 改为作品区统一的 #8f77e9。</div></li>
+<li><span>✦</span><div><b>三个近似浅薰衣草合一。</b>#d8dcff、#d9dcff、#ddd6fe 统一为 #d8dcfe。&lt;style&gt; 里写死的品牌色也都改成了 var(--c-…)，共 35 处。</div></li>
+<li><span>✦</span><div><b>字体收成三款（PR #18、#19）。</b>删掉试用版 Chaslow 和 Bitcount 像素字，Courier New 换成 IBM Plex Mono。首屏签名 QEHADEX 暂留，等自制字标。</div></li>
+</ul></div>
+</section>
+
+<section id="tokens">
+<h2><i>✦</i>颜色变量</h2>
+<p>网站 :root 里现在已有的颜色变量（PR #17）。作品区灰字和导航玻璃另有 --wr-* 和 --nav-* 变量，见上文。</p>
+<button class="copy" id="cp">复制代码</button>
+<pre id="code"></pre>
+</section>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const brand=[["品牌紫","#6733EA","--c-brand · purple-600","导航选中胶囊、焦点描边、渐变起点、CTA 按钮。白字对比 6.5:1"],["深紫墨色","#5824CD","--c-brand-ink · purple-700","浅色区链接和导航的悬停文字"],["亮紫","#8F77E9","--c-brand-soft · purple-400","✦ 标记、作品区标签字、图表主线、深色导航选中字"],["薰衣草","#B2B8F8","--c-lilac","加载页底色、渐变中段、项目 meta 字、描边"],["浅薰衣草","#D8DCFE","--c-lilac-200","经历区背景、目录说明字、图表光点"],["雾紫","#ECECFF","#home::after","首屏 multiply 底色"]];
+const light=[["首屏底","#FAFAFD","html, body, #home","页面最底层底色"],["关于区底","#F3F3FC","bg-[#F3F3FC]","关于我整块背景"],["卡片白","#FFFFFF","rgba(255,255,255,.82)","关于卡片，82% 不透明"],["分隔线","#E4E3F3",".about-card__title","标题下的细线"],["标题墨","#1F1D2E",".about-card__title--center","关于区居中大标题"],["小标题","#2A2840",".about-card__title","关于区各小节标题"],["正文","#4B4A5E",".about-card__summary","关于区正文、列表"],["导航字","#5A5478","--nav-icon-color","浅色导航文字和图标"],["签名灰","#A4A7BF",".hero-signature","首屏签名"]];
+const dark=[["作品区底","#000000","bg-black","作品集整页"],["目录底","#08070D",".chapter-directory","首页的章节巨字目录"],["卡片","#111111","bg-[#111]","提示框、卡片"],["卡片悬停","#151515","bg-[#151515]","卡片悬停"],["标题","#FFFFFF","text-white","项目标题、大数字"],["正文","#B9B9C6","--wr-body","原 gray-400"],["次要","#9A9AA8","--wr-muted","原 gray-500"],["弱化","#8A8A98","--wr-faint","原 gray-600"],["描边","rgba(255,255,255,.1)","border-white/10","卡片、图片、分隔线"],["目录说明","#D8DCFE","--c-lilac-200","目录悬停说明文字"]];
+const special=[["Veyra 橙","#FB6A3C",".veyra-process","只在 Veyra 项目里标记“选定方案”"],["Lumina 底","#0B0D1A",".lumina-frame","Lumina 截图外框"],["图表提示","rgba(12,12,16,.92)",".ab-tooltip","A/B 图表悬停卡片"]];
+const scale=[[50,"#f0f0fd"],[100,"#e4e2fb"],[200,"#cfc9f7"],[300,"#b1a4f1"],[400,"#8f77e9"],[500,"#724ee0"],[600,"#6733ea"],[700,"#5824cd"],[800,"#481fa7"],[900,"#3d1a88"],[950,"#250e5e"]];
+const types=[["章节巨字","34 → 190px","Cormorant 600 · .98 · -.02em","首页章节目录","clamp(34px,11vw,190px)",".chapter-directory__title"],["区块大标题","36 → 64px","Cormorant 600 · 1.05 · .01em","PROJECT EXPERIENCE、WORK EXPERIENCE 等","clamp(36px,5vw,64px)",".display-h2"],["关于居中标题","26 → 46px","Cormorant 600 · .01em","PERSONAL SUMMARY","clamp(30px,3.4vw,46px)",".about-card__title--center"],["关于小节标题","22 → 30px","Cormorant 600 · .01em · 大写","CONTACT、AI SKILLS 等","clamp(22px,2.3vw,30px)",".about-card__title"],["项目标题","26 → 38px","Cormorant 600 · 1.12","每个项目的英文主标题","clamp(26px,2.6vw,38px)",".proj-title"],["项目中文副标题","14px","Inter/雅黑 500 · .08em","英文标题下的中文名","",".proj-title-cn"],["数据大数字","24 → 36px","Inter 900","项目里的“2 周 / 10+ 版”","text-2xl md:text-4xl font-black",""],["渐变副标题","14 → 20px","Inter 700 · 大写 · .1em","项目经历：AI-Driven…","text-sm md:text-[20px] tracking-widest",".portfolio-section-gradient"],["作品区正文","15 → 16px","400 · 1.7","项目说明段落","p.leading-relaxed，≥1024px 为 16px","#view-portfolio"],["关于正文","15px","400 · 1.75","个人总结、列表","",".about-card__summary"],["导航","11 → 12 → 14px","Inter 700","顶部导航","text-[11px] md:text-xs lg:text-sm font-bold",""],["标签 / 说明","11 → 17px","Plex Mono 400–600","章节说明、VIEW MORE、方框标签","var(--font-mono)",".chapter-directory__description"],["加载页","11cqw","Cormorant 斜体 500 + Plex Mono","Loading 42%","",".site-preloader__heading"]];
+const icons1=["Photoshop","Illustrator","After Effects","Blender","CapCut","Figma","Procreate"],icons2=["Claude","Codex","ComfyUI","Gemini","Seedance","Midjourney","Higgsfield","Veo"];
+const radii=[["6px","rounded-md","作品图片、二维码按钮"],["8px","rounded-lg","导航胶囊、快捷目录项、Veyra 步骤卡"],["10px","","图表提示卡"],["12px","rounded-xl","技能 logo、导航下拉项、Lumina 外框"],["16px","rounded-2xl","导航下拉面板、悬浮目录"],["22px","","关于卡片大面板"],["999px","rounded-full","技能标签、CTA、圆点、滑块把手"]];
+const kv=[["页面最大宽度（导航、项目）","1440px"],["区块引言 / 经历区","1024px"],["关于卡片","1060px"],["引言正文","800px"],["章节目录","1800px"],["左右边距","24px → md 48px"],["导航高度","56px → md 64px"],["关于 / 经历区上下留白","96px → md 128px"],["作品区顶部留白","160px → md 192px"],["项目之间","160px（mb-40）"],["关于卡片内边距","clamp(28,5vw,64) × clamp(20,6vw,76)"],["技能 logo 间距","16px 行 / 14px 列"],["标签胶囊","6px × 16px，1.5px #8b88a8 描边"],["断点","md 768 · lg 1024 · 手机 ≤767 / ≤480"]];
+const fxkv=[["浅色玻璃","rgba(236,234,253,.6) + blur(24px) saturate(1.08)"],["深色玻璃","rgba(10,10,10,.7) + 阴影 0 4px 30px rgba(0,0,0,.5)"],["关于卡片阴影","0 10px 40px rgba(103,51,234,.05)"],["纸纹透明度","首屏 .12 · 默认 .14 · 关于 .045"],["页面切换","fadeIn .5s cubic-bezier(.2,.8,.2,1)，上移 15px"],["悬停过渡","颜色 .2s / .25s，目录虚化 .32s"],["渐变流动","16s linear infinite"],["焦点描边","浅色 2px #6733ea · 深色 2px rgba(255,255,255,.82)"]];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const sw=a=>a.map(([n,h,v,u])=>`<button type="button" data-c="${esc(h)}" aria-label="复制 ${esc(n)} ${esc(h)}"><div class="chip" style="background:${h}"></div><div class="nm">${esc(n)}</div><div class="hx">${esc(h)}</div><div class="vr">${esc(v)}</div><div class="use">${esc(u)}</div></button>`).join("");
+const $=id=>document.getElementById(id);
+$("brand").innerHTML=sw(brand);$("light").innerHTML=sw(light);$("darksw").innerHTML=sw(dark);$("special").innerHTML=sw(special);
+$("scale").innerHTML=scale.map(([k,h])=>`<div style="background:${h};color:${k<400?"#3d1a88":"#fff"}">${k}<br>${h.slice(1)}</div>`).join("");
+$("scaleT").innerHTML=types.map(r=>`<tr><td class="smp">${esc(r[0])}</td><td class="s">${esc(r[1])}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td><td><code>${esc(r[4])}</code>${r[5]?` <code>${esc(r[5])}</code>`:""}</td></tr>`).join("");
+const ic=a=>a.map(n=>`<div class="ic"><span><img src="logos/${n.toLowerCase().replace(/ /g,"-")}.png" alt=""></span><em>${esc(n)}</em></div>`).join("");
+$("ic1").innerHTML=ic(icons1);$("ic2").innerHTML=ic(icons2);
+$("radii").innerHTML=radii.map(([r,t,u])=>`<div><div class="rd" style="border-radius:${r==="999px"?"999px":r}"></div><div class="nm">${r}</div><div class="vr">${esc(t)}</div><div class="use">${esc(u)}</div></div>`).join("");
+const kvh=a=>a.map(([k,v])=>`<div><span>${esc(k)}</span><span>${esc(v)}</span></div>`).join("");
+$("kv").innerHTML=kvh(kv);$("fxkv").innerHTML=kvh(fxkv);
+const code=`:root {
+  --c-brand: #6733ea;       /* purple-600 品牌紫 */
+  --c-brand-ink: #5824cd;   /* purple-700 浅色区悬停文字 */
+  --c-brand-soft: #8f77e9;  /* purple-400 ✦ 标记、深色区点缀 */
+  --c-brand-tint: #f0f0fd;  /* purple-50 浅紫底 */
+  --c-lilac: #b2b8f8;       /* 薰衣草 */
+  --c-lilac-200: #d8dcfe;   /* 浅薰衣草 */
+  --font-display: 'Cormorant Garamond', Georgia, 'PingFang SC', 'Microsoft YaHei', serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace;
+}`;
+$("code").textContent=code;
+const toast=$("toast");let tt;
+const say=m=>{toast.textContent=m;toast.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove("on"),1400)};
+const copy=t=>{try{navigator.clipboard.writeText(t).then(()=>say("已复制 "+(t.length>30?"代码":t)),()=>say("复制失败，请手动选中"))}catch(e){say("复制失败，请手动选中")}};
+document.addEventListener("click",e=>{const b=e.target.closest("[data-c]");if(b)copy(b.dataset.c)});
+$("cp").addEventListener("click",()=>copy(code));
+}
+</script>
+</body>
+</html>
