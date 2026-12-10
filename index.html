@@ -210,10 +210,10 @@
            备用 ?robot=hole（Spline 画布不透明时）：叠色层回到机器人上面（z30），标题在机器人位置挖空。 */
         #home.hero-v2 {
             --hero-bg-mix: 100%;
-            --hero-glow-a: .32;
-            --hero-glow-size: 1.3;
-            --hero-glow-spread: .14;
-            --hero-robot-glow-a: .13;
+            --hero-glow-a: .27;
+            --hero-glow-size: 1.45;
+            --hero-glow-spread: .51;
+            --hero-robot-glow-a: .2;
             /* 机器人（外层玻璃球）：Spline 里是固定像素大小，不随窗口缩放（2026-12-09 在 5 种窗口尺寸下实测）。
                外层球半径约 178px。舞台已挪正（见 .hero-spline-stage），所以静止时中心就是屏幕 50% / 50%；
                跟随鼠标的位移由 hero-robot-track.js 实时补上，挖空只需比球大一点（181px）。 */
@@ -223,9 +223,9 @@
             --robot-x: calc(50% + var(--robot-dx));
             --robot-y: calc(50% + var(--robot-dy));
             --robot-r: 178px;
-            --robot-hole: 181px;
+            --robot-hole: 179px;
             /* 挖空边缘的柔边宽度（往圆内羽化，2026-12-10 用户要一点点柔边） */
-            --robot-feather: 8px;
+            --robot-feather: 1px;
             --robot-core: .88;
             --robot-core-color: #F4F4FE;
         }
@@ -458,6 +458,13 @@
             --nav-glass-shadow: 0 4px 30px rgba(0, 0, 0, .5);
             --nav-icon-color: #9ca3af;
             --nav-icon-hover: var(--c-brand-soft);
+        }
+        /* 新版首页：导航压在首屏上时不再叠一层浅色，直接透出（模糊后的）首屏背景，颜色和 BG 同步；
+           滚出首屏后恢复原来的浅色玻璃。class 由下面的脚本按滚动位置切换。 */
+        #nav-light { transition: --nav-glass-bg .3s; }
+        #nav-light.nav-on-hero {
+            --nav-glass-bg: rgba(200, 200, 242, .12);
+            --nav-glass-border: rgba(255, 255, 255, .35);
         }
         /* Lavender-tinted light navigation: ink and accent come from the brand purple, not neutral grey. */
         #nav-light {
@@ -1773,7 +1780,7 @@
         <div id="view-main" class="view-active">
             
             <section id="home" class="hero-v2 hero-robot-hole relative w-full h-screen overflow-hidden bg-[#FAFAFD]"
-                data-ripple-opacity="0.4" data-ripple-v2-opacity="0.29" data-ripple-clear-pad="0.09" data-ripple-vignette="0.6" data-ripple-hole="0.3" data-ripple-v2-hole="0" data-ripple-feather="0.3"
+                data-ripple-opacity="0.4" data-ripple-v2-opacity="0.35" data-ripple-clear-pad="0.155" data-ripple-vignette="0.6" data-ripple-hole="0.3" data-ripple-v2-hole="0" data-ripple-feather="0.3"
                 data-ripple-size="26" data-ripple-speed="0.7" data-ripple-damping="0.01" data-ripple-viscosity="0.2"
                 data-ripple-refraction="2" data-ripple-rain="0" data-ripple-outline="0" data-ripple-hot-weight="700"
                 data-ripple-color="#ffffff" data-ripple-crest="#ffffff" data-ripple-trough="#9b52ff" data-ripple-outline-color="#3c2896">
@@ -3769,6 +3776,23 @@
     <script src="text-ripple.js" defer></script>
     <script src="hero-tune.js" defer></script>
     <script src="hero-robot-track.js" defer></script>
+    <script>
+        // 导航在新版首屏上方时加 nav-on-hero（底色跟首屏背景同步）
+        (function () {
+            var home = document.getElementById('home'), nav = document.getElementById('nav-light');
+            if (!home || !nav) return;
+            var ticking = false;
+            function update() {
+                ticking = false;
+                var on = home.classList.contains('hero-v2') && home.offsetParent !== null &&
+                    home.getBoundingClientRect().bottom > nav.offsetHeight;
+                nav.classList.toggle('nav-on-hero', on);
+            }
+            window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+            window.addEventListener('resize', update, { passive: true });
+            update();
+        })();
+    </script>
     <!-- 调参面板：只有网址后面加 ?tune 时才加载，平时访客看不到 -->
     <script>(function () { if (/[?&]tune\b/.test(location.search)) { var t = document.createElement('script'); t.src = 'ripple-tune.js'; document.body.appendChild(t); } })();</script>
     <!-- 首屏 → 作品章节目录 的像素入侵滚动衔接 -->
