@@ -7,13 +7,13 @@
 <meta name="claude:search" content="A style guide page for a portfolio website, documenting its real design tokens: lavender and black colour palettes with hex values and CSS names, typefaces with samples and a type scale table, skill logo icons, corner radii, spacing and surface effects. Laid out as white rounded cards on a pale lavender ground, like a design system reference sheet. Click any colour to copy its value.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=IBM+Plex+Mono:wght@400;600&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alumni+Sans:ital,wght@0,500..900;1,500..900&family=IBM+Plex+Mono:wght@400;600&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 /* VOICE  work reference, calm and exact, in the site's own voice
    IDEA   the site's About card turned into a spec sheet: lavender ground, white 22px panels, ✦ marks
    PICTURE the swatch cards themselves, with the works area as a full black card
    COLOUR #F3F3FC ground, white panels, brand purple #6733ea, lilac #b2b8f8, black #000 for works
-   TYPE   Cormorant Garamond for titles (site display face), Inter + YaHei body, IBM Plex Mono labels
+   TYPE   Alumni Sans for English titles (site display face, condensed, uppercase), Inter + YaHei body, IBM Plex Mono labels
    LAYOUT one 1060px column like the About card; swatch grids wrap to 3 then 2 columns on phones */
 @font-face{font-family:"QEHADEX";src:url("../../fonts/QEHADEX.ttf") format("truetype");font-display:swap}
 :root{color-scheme:light;--bg:#F3F3FC;--panel:#fff;--ink:#1f1d2e;--body:#4b4a5e;--muted:#6b6a80;--line:#e4e3f3;--edge:rgba(178,184,248,.45);--brand:#6733ea;--mark:#8f77e9}
@@ -21,7 +21,7 @@
 html{scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--body);font:15px/1.75 Inter,"Microsoft YaHei","PingFang SC",system-ui,sans-serif;overflow-x:clip}
 .wrap{max-width:1060px;margin:0 auto;padding:clamp(40px,6vw,88px) max(4vw,16px) 96px}
-h1{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:clamp(40px,6vw,64px);line-height:1.05;color:var(--ink);margin:0 0 12px}
+h1{font-family:"Alumni Sans","Arial Narrow",sans-serif;font-weight:900;font-size:clamp(48px,7vw,80px);line-height:1;letter-spacing:.01em;color:var(--ink);margin:0 0 12px}
 .lede{max-width:680px;margin:0 0 20px}
 .src{font-size:13px;color:var(--muted)}
 .src code{background:#e9e7fb;color:#5824cd;padding:1px 6px;border-radius:6px;font-size:12px}
@@ -58,6 +58,12 @@ h3{font-size:15px;font-weight:700;color:var(--ink);margin:0 0 4px}
 .face{border-radius:22px;padding:clamp(22px,3vw,34px);min-height:220px;display:flex;flex-direction:column;justify-content:space-between}
 .face .aa{font-size:clamp(56px,7vw,84px);line-height:1;font-weight:700;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
 .face .aa small{font-size:20px;font-weight:600}
+.herodemo{position:relative;background:radial-gradient(ellipse 40% 78% at 50% 74%,#D6D6F3,#CDCDF3 50%,#C4C4F2);color:#fff;text-align:center;padding:28px 16px 34px;font-family:"Alumni Sans","Arial Narrow",sans-serif;container-type:inline-size}
+.hd-date{display:flex;justify-content:space-between;max-width:56cqw;margin:0 auto 2cqw;font:600 max(9px,1cqw)/1 "IBM Plex Mono",monospace;letter-spacing:.2em}
+.hd-mark{display:block;width:42cqw;margin:0 auto}
+.hd-by,.hd-ch{transform:scaleX(.86);text-shadow:0 0 calc(1.45*.51*2cqw) rgba(255,255,238,.27),0 0 1.45cqw rgba(255,255,238,.27)}
+.hd-by{font-weight:750;font-size:6cqw;line-height:1;margin-top:1cqw}
+.hd-ch{font-weight:900;font-size:11.5cqw;line-height:.669;margin-top:2cqw;padding-top:.12em}
 .face .abc{font-size:13px;letter-spacing:.12em;line-height:1.9;margin-top:18px;opacity:.85;overflow-wrap:anywhere}
 .face .why{font-size:13px;line-height:1.6;margin-top:12px;opacity:.9}
 .f1{background:#d8dcfe;color:#5824cd}
@@ -88,6 +94,10 @@ td code,.panel code{font:11.5px/1.5 ui-monospace,Menlo,monospace;color:#5824cd;o
 .rd{height:76px;background:#ecebfd;border:1.5px solid #b2b8f8;margin-bottom:8px}
 .kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 36px}
 .kv div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+.kv.wide{grid-template-columns:minmax(0,1fr)}
+.kv.wide div{grid-template-columns:150px minmax(0,1fr)}
+.kv.wide div span:first-child{font-weight:600;color:var(--ink)}
+.kv.wide div span:last-child{font:13px/1.6 Inter,"Microsoft YaHei",sans-serif;color:var(--body);text-align:left}
 .kv div span:last-child{font:12px/1.6 ui-monospace,Menlo,monospace;color:#5824cd;text-align:right}
 .fx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 .fxb{border-radius:16px;height:120px;position:relative;overflow:hidden;display:flex;align-items:flex-end;padding:12px;font-size:12px;font-weight:600}
@@ -109,10 +119,24 @@ pre{background:#14131c;color:#d9dcff;border-radius:14px;padding:18px;font:12px/1
 <div class="wrap">
 <h1>Style Guide</h1>
 <p class="lede">作品集网站的视觉规范。所有数值都从网站代码里直接读出，改网站时按这里的名字去找对应的 CSS 变量、class 或 Tailwind 类。</p>
-<p class="src">来源：仓库 <code>yvonnexia-portfolio-assets2</code> · 分支 <code>claude/display-font</code>（PR #19，2026-12-08）· 文件 <code>index.html</code> 的 &lt;style&gt; 和 <code>tailwind.config.js</code>。点任意色块可复制色值。</p>
+<p class="src">来源：仓库 <code>yvonnexia-portfolio-assets2</code> · 分支 <code>main</code>（PR #20 合并后，2026-12-10）· 文件 <code>index.html</code> 的 &lt;style&gt; 和 <code>tailwind.config.js</code>。点任意色块可复制色值。</p>
 <nav class="scroll" aria-label="章节">
-<a href="#colors">颜色</a><a href="#type">字体</a><a href="#icons">图标</a><a href="#radius">圆角</a><a href="#space">间距与布局</a><a href="#effects">材质与动效</a><a href="#fix">已统一</a><a href="#tokens">颜色变量</a>
+<a href="#hero">首页</a><a href="#colors">颜色</a><a href="#type">字体</a><a href="#icons">图标</a><a href="#radius">圆角</a><a href="#space">间距与布局</a><a href="#effects">材质与动效</a><a href="#fix">已统一</a><a href="#tokens">颜色变量</a>
 </nav>
+
+<section id="hero">
+<h2><i>✦</i>Homepage</h2>
+<p>新首页（PR #20）按用户的 PS 稿还原：报纸刊头式的排版，白字压在薰衣草底上，机器人居中，背后是可以被鼠标搅动的 ASCII 水波小字。所有数值都可以在网址后加 <code>?hero-tune</code> 打开面板实时调，调好点「复制参数」。</p>
+<div class="panel" style="padding:0;overflow:hidden"><div class="herodemo">
+<div class="hd-date"><span>VOL.01 · NO.2026</span><span>PORTFOLIO EDITION</span><span>DEC 2026</span></div>
+<img class="hd-mark" src="img/hero-wordmark.png" alt="PORTFOLIO（占位字标）">
+<div class="hd-by">DESIGNED BY YVONNE XIA</div>
+<div class="hd-ch">AI PRODUCTION<br>AI EXPLORATION<br>UI / PRODUCT<br>VISUAL ART</div>
+</div></div>
+<div class="panel"><h3>排版</h3><p class="note">所有尺寸用 cqw（相对首屏内容框宽度，框按 2392 × 1209 的稿子比例），所以任何窗口下比例都和稿子一致。</p><div class="tbl"><table><thead><tr><th>元素</th><th>字体</th><th>字号 / 行高</th><th>位置（top）</th><th>代码</th></tr></thead><tbody id="heroT"></tbody></table></div></div>
+<div class="panel"><h3>背景、发光与机器人</h3><div class="kv wide" id="herokv"></div></div>
+<div class="panel"><h3>调参面板默认值（2026-12-10 用户定稿）</h3><p class="note">对应 <code>?hero-tune</code> 面板的「复制参数」格式，改默认值时改 index.html 里 #home.hero-v2 的 CSS 变量和 data-ripple-* 属性。</p><pre id="herojson"></pre></div>
+</section>
 
 <section id="colors">
 <h2><i>✦</i>Colors</h2>
@@ -130,15 +154,15 @@ pre{background:#14131c;color:#d9dcff;border-radius:14px;padding:18px;font:12px/1
 
 <section id="type">
 <h2><i>✦</i>Typography</h2>
-<p>全站只留三款字体：<b>展示字体 Cormorant Garamond</b> 负责章节、区块和项目标题；<b>正文 Inter + 微软雅黑</b>；<b>等宽 IBM Plex Mono</b> 负责标签、数字、加载页和首屏 ASCII 涟漪。中文不用展示字体：项目标题以英文为主，中文降为下方的无衬线副标题。三款都是免费可商用（SIL OFL）或系统字体。</p>
+<p>全站只留三款字体：<b>展示字体 Alumni Sans</b>（窄体无衬线，2026-12-10 从 Cormorant Garamond 换来，和首页同一款）负责章节、区块和项目标题的英文；<b>正文 Inter + 微软雅黑</b>；<b>等宽 IBM Plex Mono</b> 负责标签、数字、加载页和首屏 ASCII 涟漪。中文不用展示字体：项目标题以英文为主，中文降为下方的无衬线副标题。三款都是免费可商用（SIL OFL）或系统字体。</p>
 <div class="two">
-<div class="face f1"><div><div class="aa" style="font-family:'Cormorant Garamond',serif;font-weight:600">Aa <small>Cormorant Garamond</small></div><div class="abc" style="font-family:'Cormorant Garamond',serif;font-size:16px">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz 0123456789</div></div><div class="why">500 / 600 / 700，含斜体 · <code style="color:inherit">--font-display</code> · 24px 以下不用</div></div>
+<div class="face f1"><div><div class="aa" style="font-family:'Alumni Sans',sans-serif;font-weight:900">Aa <small>Alumni Sans</small></div><div class="abc" style="font-family:'Alumni Sans',sans-serif;font-size:18px;font-weight:700">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz 0123456789</div></div><div class="why">可变字重 500–900，含斜体 · <code style="color:inherit">--font-display</code> · 只用于英文，24px 以下不用 · 首页章节 900、署名 750、区块标题 800、项目标题 700</div></div>
 <div class="face f2"><div><div class="aa">Aa <small>Inter + 微软雅黑</small></div><div class="abc" style="letter-spacing:.04em">利用 AIGC 探索视觉上限，通过人工干预回归真实逻辑。</div></div><div class="why">正文、导航、按钮、24px 以下的小标题。中文系统字体，Mac 和 iPhone 上回落到苹方。</div></div>
 </div>
 <div class="three" style="margin-top:20px">
-<div class="face f3 mini"><div class="aa" style="font-family:'IBM Plex Mono',monospace;font-weight:400">Aa <small style="font-family:Inter">IBM Plex Mono</small></div><div class="why">唯一的等宽字体 <code>--font-mono</code>：标签、页码、章节说明、加载页百分比、ASCII 涟漪。</div></div>
-<div class="face f4 mini"><div class="aa" style="font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:500">Loading <small style="font-family:'IBM Plex Mono',monospace;font-style:normal">42%</small></div><div class="why">加载页：Cormorant 斜体 + Plex Mono 数字。以后换成自制字标。</div></div>
-<div class="face f5 mini"><div class="aa" style="font-family:QEHADEX;font-weight:400;font-style:oblique 12deg;color:#a4a7bf">Aa <small style="font-family:Inter;color:#b2b8f8">QEHADEX</small></div><div class="why" style="color:#d9dcff">首屏签名，临时保留，等自制 SVG 字标后一起替换。</div></div>
+<div class="face f3 mini"><div class="aa" style="font-family:'IBM Plex Mono',monospace;font-weight:400">Aa <small style="font-family:Inter">IBM Plex Mono</small></div><div class="why">唯一的等宽字体 <code>--font-mono</code>：标签、页码、章节说明、首页日期行、ASCII 水波小字。</div></div>
+<div class="face f4 mini"><div class="aa" style="font-family:'Alumni Sans',sans-serif;font-style:italic;font-weight:500">Loading 42%</div><div class="why">加载页：Alumni Sans 斜体 500，数字同款、等宽排列（跳数不抖）。以后换成自制字标。</div></div>
+<div class="face f5 mini"><div class="aa" style="font-family:QEHADEX;font-weight:400;font-style:oblique 12deg;color:#a4a7bf">Aa <small style="font-family:Inter;color:#b2b8f8">QEHADEX</small></div><div class="why" style="color:#d9dcff">旧首页的签名字体（?hero=old 时才显示）。新首页的 PORTFOLIO 花体目前是占位 PNG，等自制 SVG 字标后替换。</div></div>
 </div>
 
 <div class="panel" style="margin-top:20px"><h3>字号层级</h3><p class="note">手机 → 桌面。Tailwind 断点 md = 768px，lg = 1024px。</p>
@@ -151,7 +175,7 @@ pre{background:#14131c;color:#d9dcff;border-radius:14px;padding:18px;font:12px/1
 <div class="panel"><h3>技能 logo · TECHNICAL SKILLS</h3><p class="note"><code>.skill-chip__icon</code>：56 × 56px，圆角 12px，白底，1px #e4e4ea 描边；悬停上浮 2px，描边变 #b9b9c4，阴影 0 4px 12px rgba(0,0,0,.06)。桌面 4 列，列宽 72px，间距 16px 14px。</p><div class="icons" id="ic1"></div></div>
 <div class="panel"><h3>AI 工具 · AI SKILLS</h3><div class="icons" id="ic2"></div></div>
 <div class="panel"><h3>界面符号</h3><div class="glyphs">
-<div class="glyph"><b>✦</b><span>标题标记 · <code>.about-card__mark</code> #8f77e9，0.8em</span></div>
+<div class="glyph"><b>✦</b><span>标题标记 · <code>.about-card__mark</code> #8f77e9，0.63em（和大写字母同高，按基线对齐）</span></div>
 <div class="glyph"><b><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 9l-7 7-7-7"/></svg></b><span>下拉箭头 · 描边 2，圆头，悬停旋转 180°</span></div>
 <div class="glyph"><b><i style="width:6px;height:6px;border-radius:50%;background:#6b7280;display:block"></i></b><span>列表圆点 · 6px，作品区为灰 #6b7280</span></div>
 </div></div>
@@ -189,6 +213,7 @@ pre{background:#14131c;color:#d9dcff;border-radius:14px;padding:18px;font:12px/1
 <li><span>✦</span><div><b>删掉了没用的变量。</b><code>--about-ink</code> 和 <code>--about-line</code> 从没被引用过，已删除。</div></li>
 <li><span>✦</span><div><b>Veyra 步骤编号</b>从 #a78bfa 改为作品区统一的 #8f77e9。</div></li>
 <li><span>✦</span><div><b>三个近似浅薰衣草合一。</b>#d8dcff、#d9dcff、#ddd6fe 统一为 #d8dcfe。&lt;style&gt; 里写死的品牌色也都改成了 var(--c-…)，共 35 处。</div></li>
+<li><span>✦</span><div><b>展示字体换成 Alumni Sans（PR #20，2026-12-10）。</b>Cormorant 的衬线曲线和铬金属 / 赛博 / K-pop 的作品气质不搭，统一成首页的窄体无衬线；字号按窄体放大约 10%，PROJECT EXPERIENCE 要比下面的渐变副标题宽。</div></li>
 <li><span>✦</span><div><b>字体收成三款（PR #18、#19）。</b>删掉试用版 Chaslow 和 Bitcount 像素字，Courier New 换成 IBM Plex Mono。首屏签名 QEHADEX 暂留，等自制字标。</div></li>
 </ul></div>
 </section>
@@ -205,11 +230,14 @@ pre{background:#14131c;color:#d9dcff;border-radius:14px;padding:18px;font:12px/1
 <script>
 {
 const brand=[["品牌紫","#6733EA","--c-brand · purple-600","导航选中胶囊、焦点描边、渐变起点、CTA 按钮。白字对比 6.5:1"],["深紫墨色","#5824CD","--c-brand-ink · purple-700","浅色区链接和导航的悬停文字"],["亮紫","#8F77E9","--c-brand-soft · purple-400","✦ 标记、作品区标签字、图表主线、深色导航选中字"],["薰衣草","#B2B8F8","--c-lilac","加载页底色、渐变中段、项目 meta 字、描边"],["浅薰衣草","#D8DCFE","--c-lilac-200","经历区背景、目录说明字、图表光点"],["雾紫","#ECECFF","#home::after","首屏 multiply 底色"]];
-const light=[["首屏底","#FAFAFD","html, body, #home","页面最底层底色"],["关于区底","#F3F3FC","bg-[#F3F3FC]","关于我整块背景"],["卡片白","#FFFFFF","rgba(255,255,255,.82)","关于卡片，82% 不透明"],["分隔线","#E4E3F3",".about-card__title","标题下的细线"],["标题墨","#1F1D2E",".about-card__title--center","关于区居中大标题"],["小标题","#2A2840",".about-card__title","关于区各小节标题"],["正文","#4B4A5E",".about-card__summary","关于区正文、列表"],["导航字","#5A5478","--nav-icon-color","浅色导航文字和图标"],["签名灰","#A4A7BF",".hero-signature","首屏签名"]];
+const light=[["首屏底","#FAFAFD","html, body, #home","页面最底层底色"],["关于区底","#F3F3FC","bg-[#F3F3FC]","关于我整块背景"],["卡片白","#FFFFFF","rgba(255,255,255,.82)","关于卡片，82% 不透明"],["分隔线","#E4E3F3",".about-card__title","标题下的细线"],["标题墨","#1F1D2E",".about-card__title--center","关于区居中大标题"],["小标题","#2A2840",".about-card__title","关于区各小节标题"],["正文","#4B4A5E",".about-card__summary","关于区正文、列表"],["导航字","#5A5478","--nav-icon-color","浅色导航文字和图标"],["首页叠色·中心","#E4E4F8",".hero-bg-ps","正片叠底，PS 稿换算，中心最浅"],["首页叠色·中段","#E0E0F8",".hero-bg-ps","椭圆 50% 处"],["首页叠色·边缘","#D8D8F9",".hero-bg-ps","四周最深，合成后 ≈ #C4C4F2"],["机器人发光","#ABA3C3",".hero-robot-glow","不透明度 .2，从挖空边往外 12.8vh"],["标题外发光","#FFFFEE",".hero-headline","不透明度 .27，只在字形上"]];
 const dark=[["作品区底","#000000","bg-black","作品集整页"],["目录底","#08070D",".chapter-directory","首页的章节巨字目录"],["卡片","#111111","bg-[#111]","提示框、卡片"],["卡片悬停","#151515","bg-[#151515]","卡片悬停"],["标题","#FFFFFF","text-white","项目标题、大数字"],["正文","#B9B9C6","--wr-body","原 gray-400"],["次要","#9A9AA8","--wr-muted","原 gray-500"],["弱化","#8A8A98","--wr-faint","原 gray-600"],["描边","rgba(255,255,255,.1)","border-white/10","卡片、图片、分隔线"],["目录说明","#D8DCFE","--c-lilac-200","目录悬停说明文字"]];
 const special=[["Veyra 橙","#FB6A3C",".veyra-process","只在 Veyra 项目里标记“选定方案”"],["Lumina 底","#0B0D1A",".lumina-frame","Lumina 截图外框"],["图表提示","rgba(12,12,16,.92)",".ab-tooltip","A/B 图表悬停卡片"]];
 const scale=[[50,"#f0f0fd"],[100,"#e4e2fb"],[200,"#cfc9f7"],[300,"#b1a4f1"],[400,"#8f77e9"],[500,"#724ee0"],[600,"#6733ea"],[700,"#5824cd"],[800,"#481fa7"],[900,"#3d1a88"],[950,"#250e5e"]];
-const types=[["章节巨字","34 → 190px","Cormorant 600 · .98 · -.02em","首页章节目录","clamp(34px,11vw,190px)",".chapter-directory__title"],["区块大标题","36 → 64px","Cormorant 600 · 1.05 · .01em","PROJECT EXPERIENCE、WORK EXPERIENCE 等","clamp(36px,5vw,64px)",".display-h2"],["关于居中标题","26 → 46px","Cormorant 600 · .01em","PERSONAL SUMMARY","clamp(30px,3.4vw,46px)",".about-card__title--center"],["关于小节标题","22 → 30px","Cormorant 600 · .01em · 大写","CONTACT、AI SKILLS 等","clamp(22px,2.3vw,30px)",".about-card__title"],["项目标题","26 → 38px","Cormorant 600 · 1.12","每个项目的英文主标题","clamp(26px,2.6vw,38px)",".proj-title"],["项目中文副标题","14px","Inter/雅黑 500 · .08em","英文标题下的中文名","",".proj-title-cn"],["数据大数字","24 → 36px","Inter 900","项目里的“2 周 / 10+ 版”","text-2xl md:text-4xl font-black",""],["渐变副标题","14 → 20px","Inter 700 · 大写 · .1em","项目经历：AI-Driven…","text-sm md:text-[20px] tracking-widest",".portfolio-section-gradient"],["作品区正文","15 → 16px","400 · 1.7","项目说明段落","p.leading-relaxed，≥1024px 为 16px","#view-portfolio"],["关于正文","15px","400 · 1.75","个人总结、列表","",".about-card__summary"],["导航","11 → 12 → 14px","Inter 700","顶部导航","text-[11px] md:text-xs lg:text-sm font-bold",""],["标签 / 说明","11 → 17px","Plex Mono 400–600","章节说明、VIEW MORE、方框标签","var(--font-mono)",".chapter-directory__description"],["加载页","11cqw","Cormorant 斜体 500 + Plex Mono","Loading 42%","",".site-preloader__heading"]];
+const types=[["章节巨字","34 → 190px","Alumni 900 · .9 · 0","首页章节目录","clamp(34px,11vw,190px)",".chapter-directory__title"],["区块大标题","44 → 104px","Alumni 800 · 1 · .02em","PROJECT EXPERIENCE 等","clamp(44px,6.8vw,104px)",".display-h2"],["经历区标题","40 → 92px","Alumni 800 · 小一档","WORK EXPERIENCE","clamp(40px,6vw,92px)",".display-h2--sm"],["关于居中标题","32 → 64px","Alumni 800 · .02em","PERSONAL SUMMARY","clamp(40px,4.6vw,64px)",".about-card__title--center"],["关于小节标题","24 → 32px","Alumni 800 · .02em · 大写","CONTACT、AI SKILLS 等","clamp(24px,2.5vw,32px)",".about-card__title"],["项目标题","28 → 42px","Alumni 700 · 1.08 · .01em","每个项目的英文主标题","clamp(28px,2.9vw,42px)",".proj-title"],["项目中文副标题","14px","Inter/雅黑 500 · .08em","英文标题下的中文名","",".proj-title-cn"],["数据大数字","24 → 36px","Inter 900","项目里的“2 周 / 10+ 版”","text-2xl md:text-4xl font-black",""],["渐变副标题","14 → 20px","Inter 700 · 大写 · .1em","项目经历：AI-Driven…","text-sm md:text-[20px] tracking-widest",".portfolio-section-gradient"],["作品区正文","15 → 16px","400 · 1.7","项目说明段落","p.leading-relaxed，≥1024px 为 16px","#view-portfolio"],["关于正文","15px","400 · 1.75","个人总结、列表","",".about-card__summary"],["导航","11 → 12 → 14px","Inter 700","顶部导航","text-[11px] md:text-xs lg:text-sm font-bold",""],["标签 / 说明","11 → 17px","Plex Mono 400–600","章节说明、VIEW MORE、方框标签","var(--font-mono)",".chapter-directory__description"],["加载页","11cqw","Alumni 斜体 500（数字同款）","Loading 42%","",".site-preloader__heading"]];
+const heroT=[["日期行","IBM Plex Mono 600 · 白","0.67cqw · 字距 .2em","3.49cqw · 宽 55cqw",".hero-dateline"],["PORTFOLIO 花体","占位 PNG（白）","宽 42cqw","6.39cqw",".hero-wordmark"],["DESIGNED BY…","Alumni Sans 750 · scaleX(.86)","4.25cqw / 1","14.41cqw",".hero-headline--by · --hero-by-weight"],["四行章节","Alumni Sans 900 · scaleX(.86)","8.37cqw / .669","18.79cqw",".hero-headline--chapters"],["手机竖屏","同上，按屏宽重排","章节 18cqw","围绕屏幕中心","@media (max-width:767px)"]];
+const herokv=[["背景","站点原有薰衣草层 × .hero-bg-ps 正片叠底（PS：复制一层正片叠底 + 26% 线性加深 #cbcbef）"],["叠色避开机器人","按机器人真实半径 --robot-r 留空，机器人只保留旧版染色"],["标题外发光","0 0 (1.45×.51×2)cqw + 0 0 1.45cqw rgba(255,255,238,.27)"],["机器人","Spline 白底画布，球半径 ≈178px 固定像素；舞台挪 (-19px, 5.5px) 后绝对居中"],["标题挖空","圆，半径 179px，柔边 1px，圆心每帧跟随 Spline 相机（hero-robot-track.js）"],["水波小字","IBM Plex Mono 白，静止不透明度 .35；字形外扩 .155 × 字号后逐行填满让位（硬边）"],["水波补缝","PORTFOLIO 和 DESIGNED BY 之间用 data-ripple-bridge 填满"],["投影","机器人投影图在标题前面（z 33）"],["导航","压在首屏上时去掉浅色叠层、底线改半透明白；滚出首屏恢复"],["对比用参数","?hero=old 旧首页 · ?hero-tune 调参面板 · ?tune 旧水波面板"]];
+const heroJson=JSON.stringify({glowA:.27,glowSize:1.45,glowSpread:.51,bgMix:100,byWeight:750,robotGlowA:.2,robotY:50,robotX:50,robotHole:179,robotFeather:1,rippleOpacity:.35,clearPad:.155},null,2);
 const icons1=["Photoshop","Illustrator","After Effects","Blender","CapCut","Figma","Procreate"],icons2=["Claude","Codex","ComfyUI","Gemini","Seedance","Midjourney","Higgsfield","Veo"];
 const radii=[["6px","rounded-md","作品图片、二维码按钮"],["8px","rounded-lg","导航胶囊、快捷目录项、Veyra 步骤卡"],["10px","","图表提示卡"],["12px","rounded-xl","技能 logo、导航下拉项、Lumina 外框"],["16px","rounded-2xl","导航下拉面板、悬浮目录"],["22px","","关于卡片大面板"],["999px","rounded-full","技能标签、CTA、圆点、滑块把手"]];
 const kv=[["页面最大宽度（导航、项目）","1440px"],["区块引言 / 经历区","1024px"],["关于卡片","1060px"],["引言正文","800px"],["章节目录","1800px"],["左右边距","24px → md 48px"],["导航高度","56px → md 64px"],["关于 / 经历区上下留白","96px → md 128px"],["作品区顶部留白","160px → md 192px"],["项目之间","160px（mb-40）"],["关于卡片内边距","clamp(28,5vw,64) × clamp(20,6vw,76)"],["技能 logo 间距","16px 行 / 14px 列"],["标签胶囊","6px × 16px，1.5px #8b88a8 描边"],["断点","md 768 · lg 1024 · 手机 ≤767 / ≤480"]];
@@ -217,6 +245,7 @@ const fxkv=[["浅色玻璃","rgba(236,234,253,.6) + blur(24px) saturate(1.08)"],
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const sw=a=>a.map(([n,h,v,u])=>`<button type="button" data-c="${esc(h)}" aria-label="复制 ${esc(n)} ${esc(h)}"><div class="chip" style="background:${h}"></div><div class="nm">${esc(n)}</div><div class="hx">${esc(h)}</div><div class="vr">${esc(v)}</div><div class="use">${esc(u)}</div></button>`).join("");
 const $=id=>document.getElementById(id);
+$("heroT").innerHTML=heroT.map(r=>`<tr>${r.map((c,i)=>i===4?`<td><code>${esc(c)}</code></td>`:`<td${i===0?' class="smp"':""}>${esc(c)}</td>`).join("")}</tr>`).join("");$("herokv").innerHTML=heroT&&herokv.map(([k,v])=>`<div><span>${esc(k)}</span><span>${esc(v)}</span></div>`).join("");$("herojson").textContent=heroJson;
 $("brand").innerHTML=sw(brand);$("light").innerHTML=sw(light);$("darksw").innerHTML=sw(dark);$("special").innerHTML=sw(special);
 $("scale").innerHTML=scale.map(([k,h])=>`<div style="background:${h};color:${k<400?"#3d1a88":"#fff"}">${k}<br>${h.slice(1)}</div>`).join("");
 $("scaleT").innerHTML=types.map(r=>`<tr><td class="smp">${esc(r[0])}</td><td class="s">${esc(r[1])}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td><td><code>${esc(r[4])}</code>${r[5]?` <code>${esc(r[5])}</code>`:""}</td></tr>`).join("");
@@ -232,7 +261,7 @@ const code=`:root {
   --c-brand-tint: #f0f0fd;  /* purple-50 浅紫底 */
   --c-lilac: #b2b8f8;       /* 薰衣草 */
   --c-lilac-200: #d8dcfe;   /* 浅薰衣草 */
-  --font-display: 'Cormorant Garamond', Georgia, 'PingFang SC', 'Microsoft YaHei', serif;
+  --font-display: 'Alumni Sans', 'Arial Narrow', 'PingFang SC', 'Microsoft YaHei', sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace;
 }`;
 $("code").textContent=code;
