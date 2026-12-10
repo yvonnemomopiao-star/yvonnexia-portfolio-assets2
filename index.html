@@ -210,8 +210,8 @@
            备用 ?robot=hole（Spline 画布不透明时）：叠色层回到机器人上面（z30），标题在机器人位置挖空。 */
         #home.hero-v2 {
             --hero-bg-mix: 100%;
-            --hero-glow-a: .15;
-            --hero-glow-size: 1.67;
+            --hero-glow-a: .32;
+            --hero-glow-size: 1.3;
             --hero-glow-spread: .14;
             --hero-robot-glow-a: .13;
             /* 机器人（外层玻璃球）：Spline 里是固定像素大小，不随窗口缩放（2026-12-09 在 5 种窗口尺寸下实测）。
@@ -221,9 +221,9 @@
             --robot-dx: 0px;
             --robot-dy: 0px;
             --robot-x: calc(50.8% - 1vw + var(--robot-dx));
-            --robot-y: calc(51.4% + var(--robot-dy));
+            --robot-y: calc(49.5% + var(--robot-dy));
             --robot-r: 180px;
-            --robot-hole: 192px;
+            --robot-hole: 181px;
             --robot-core: .88;
             --robot-core-color: #F4F4FE;
         }
@@ -371,13 +371,15 @@
             pointer-events: auto;
             border-radius: .05em;
         }
+        /* 机器人投影放在标题前面（2026-12-10 用户要求），仍在可点的链接层下面 */
+        #home.hero-v2 .hero-shadow { z-index: 33; }
         .hero-cover-links .hero-headline--chapters > a:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
         /* 手机竖屏：同样的元素重新按屏宽排，标题围绕屏幕中心（机器人的位置） */
         @media (max-width: 767px) {
             .hero-cover__box,
             .hero-cover-links { width: 100%; height: 100%; aspect-ratio: auto; }
             /* 手机上 Spline 画布放大到 133% 再缩到 0.75，机器人也是 0.75 倍；舞台往左挪 4.2vw */
-            #home.hero-v2 { --robot-x: calc(50.8% - 4.2vw + var(--robot-dx)); --robot-r: 135px; --robot-hole: 144px; }
+            #home.hero-v2 { --robot-x: calc(50.8% - 4.2vw + var(--robot-dx)); --robot-r: 135px; --robot-hole: 136px; }
             .hero-dateline { top: calc(50% - 72cqw); width: 86cqw; font-size: 2.3cqw; letter-spacing: .1em; }
             .hero-wordmark { top: calc(50% - 65cqw); width: 84cqw; }
             .hero-headline--by { top: calc(50% - 45.7cqw); font-size: 8.5cqw; }
@@ -1765,7 +1767,7 @@
         <div id="view-main" class="view-active">
             
             <section id="home" class="hero-v2 hero-robot-hole relative w-full h-screen overflow-hidden bg-[#FAFAFD]"
-                data-ripple-opacity="0.4" data-ripple-v2-opacity="0.3" data-ripple-clear-pad="0.09" data-ripple-vignette="0.6" data-ripple-hole="0.3" data-ripple-feather="0.3"
+                data-ripple-opacity="0.4" data-ripple-v2-opacity="0.29" data-ripple-clear-pad="0.09" data-ripple-vignette="0.6" data-ripple-hole="0.3" data-ripple-v2-hole="0" data-ripple-feather="0.3"
                 data-ripple-size="26" data-ripple-speed="0.7" data-ripple-damping="0.01" data-ripple-viscosity="0.2"
                 data-ripple-refraction="2" data-ripple-rain="0" data-ripple-outline="0" data-ripple-hot-weight="700"
                 data-ripple-color="#ffffff" data-ripple-crest="#ffffff" data-ripple-trough="#9b52ff" data-ripple-outline-color="#3c2896">
@@ -1802,7 +1804,7 @@
                 <div class="hero-robot-core" aria-hidden="true"></div>
                 <div class="hero-cover" aria-hidden="true"><div class="hero-cover__box">
                     <p class="hero-dateline"><span>Vol.01 · No.2026</span><span>Portfolio Edition</span><span>Dec 2026</span></p>
-                    <img class="hero-wordmark" src="assets/hero-wordmark.png" alt="" fetchpriority="high" decoding="async">
+                    <img class="hero-wordmark" data-ripple-clear src="assets/hero-wordmark.png" alt="" fetchpriority="high" decoding="async">
                     <p class="hero-headline hero-headline--by"><span data-ripple-clear>DESIGNED BY YVONNE XIA</span></p>
                     <p class="hero-headline hero-headline--chapters">
                         <span data-ripple-clear>AI PRODUCTION</span>
@@ -1822,7 +1824,7 @@
                     </nav>
                 </div>
 
-                <div class="absolute top-1/2 left-1/2 -translate-x-1/2 z-20 pointer-events-none">
+                <div class="hero-shadow absolute top-1/2 left-1/2 -translate-x-1/2 z-20 pointer-events-none">
                     <img src="https://res.cloudinary.com/duzkdvaki/image/upload/q_auto/f_auto/v1775996070/shadow_hfjl7k.png" fetchpriority="high" class="mt-[150px] md:mt-[250px] w-64 md:w-[320px] opacity-80 blur-md mix-blend-multiply">
                 </div>
 

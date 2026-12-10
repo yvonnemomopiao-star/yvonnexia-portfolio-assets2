@@ -8,7 +8,19 @@
     if (!home || !viewer) return;
     var KX = -0.065, KY = 0.072;      // px / 相机单位（桌面尺寸下）
     var CX = 8.4, CY = 19.5;          // 鼠标在正中时的相机位置
-    var cam = null, lastX = null, lastY = null, tries = 0;
+    var cam = null, lastX = null, lastY = null, tries = 0, idle = 0;
+    // 测量点：用 CSS 算出机器人圆心（--robot-x / --robot-y）和挖空半径，交给水波小字做同一个圆的让位
+    var probe = document.createElement('div');
+    probe.setAttribute('aria-hidden', 'true');
+    probe.style.cssText = 'position:absolute;left:var(--robot-x);top:var(--robot-y);width:var(--robot-hole);height:0;pointer-events:none;visibility:hidden';
+    home.appendChild(probe);
+    function publish() {
+        var o = { x: probe.offsetLeft, y: probe.offsetTop, r: probe.offsetWidth };
+        var p = window.heroRobot;
+        if (p && p.x === o.x && p.y === o.y && p.r === o.r) return;
+        window.heroRobot = o;
+        if (window.textRipple && window.textRipple.redraw) window.textRipple.redraw();
+    }
 
     function findCamera() {
         var app = viewer._spline;
@@ -30,10 +42,14 @@
             var p = cam.position, s = scale();
             var dx = Math.round((p.x - CX) * KX * s * 10) / 10;
             var dy = Math.round((p.y - CY) * KY * s * 10) / 10;
+            var changed = dx !== lastX || dy !== lastY;
             if (dx !== lastX) { home.style.setProperty('--robot-dx', dx + 'px'); lastX = dx; }
             if (dy !== lastY) { home.style.setProperty('--robot-dy', dy + 'px'); lastY = dy; }
+            if (changed || !window.heroRobot || ++idle > 30) { publish(); idle = 0; }
         }
         requestAnimationFrame(tick);
     }
+    publish();
+    window.addEventListener('resize', publish, { passive: true });
     requestAnimationFrame(tick);
 })();

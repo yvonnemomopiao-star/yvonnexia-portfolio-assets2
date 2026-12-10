@@ -86,7 +86,8 @@
     refraction: num(ds.rippleRefraction, 2),
     scramble: 1, scrambleSpeed: 90, dither: 0.5,
     vignette: num(ds.rippleVignette, 0.6),
-    hole: num(ds.rippleHole, 0.3),
+    // 新版首页：机器人改用跟着它走的硬边圆形让位（window.heroRobot），旧的柔边椭圆留空关掉
+    hole: host.classList.contains('hero-v2') && ds.rippleV2Hole != null ? num(ds.rippleV2Hole, 0) : num(ds.rippleHole, 0.3),
     feather: num(ds.rippleFeather, 0.3),
     outline: num(ds.rippleOutline, 0),
     hotWeight: num(ds.rippleHotWeight, 700),
@@ -207,7 +208,9 @@
     cx.setTransform(dpr, 0, 0, dpr, 0, 0);
     var tmp = document.createElement('canvas'), tx = tmp.getContext('2d');
     for (var i = 0; i < els.length; i++) {
-      var el = els[i], text = (el.textContent || '').trim();
+      var el = els[i];
+      if (el.tagName === 'IMG') { if (clearImage(el, cx, hb, sx, sy)) any = true; continue; }
+      var text = (el.textContent || '').trim();
       if (!text || !el.offsetParent) continue;
       var cs = getComputedStyle(el), r = el.getBoundingClientRect();
       if (!r.width || !r.height) continue;
@@ -240,6 +243,33 @@
       any = true;
     }
     if (any) clearCanvas = cc;
+  }
+  // 图片（PORTFOLIO 花体）：按透明度取形状，外扩 pad（以图片高度 × clearPad 计）再逐行填满，和标题同一套规则
+  function clearImage(img, cx, hb, sx, sy) {
+    if (!img.complete || !img.naturalWidth || !img.offsetParent) return false;
+    var r = img.getBoundingClientRect();
+    if (!r.width || !r.height) return false;
+    var w = r.width * sx, h = r.height * sy, pad = cfg.clearPad * h * 0.5;
+    var wPx = Math.ceil(w + pad * 2 + 4), hPx = Math.ceil(h + pad * 2 + 4);
+    var t = document.createElement('canvas'); t.width = Math.round(wPx * dpr); t.height = Math.round(hPx * dpr);
+    var c = t.getContext('2d'); c.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var N = pad > 0 ? 24 : 1;
+    try {
+      for (var k = 0; k < N; k++) {
+        var a = k / N * Math.PI * 2;
+        c.drawImage(img, pad + 2 + Math.cos(a) * pad, pad + 2 + Math.sin(a) * pad, w, h);
+      }
+      if (pad > 0) c.drawImage(img, pad + 2, pad + 2, w, h);
+      var d = c.getImageData(0, 0, t.width, t.height).data;
+    } catch (e) { return false; }   // 跨域图片读不到像素时跳过
+    var tw = t.width, x0 = (r.left - hb.left) * sx - pad - 2, y0 = (r.top - hb.top) * sy - pad - 2;
+    cx.fillStyle = '#000';
+    for (var y = 0; y < t.height; y++) {
+      var lo = -1, hi = -1, row = y * tw * 4;
+      for (var x = 0; x < tw; x++) if (d[row + x * 4 + 3] > 40) { if (lo < 0) lo = x; hi = x; }
+      if (lo >= 0) cx.fillRect(x0 + lo / dpr, y0 + y / dpr, (hi - lo + 1) / dpr, 1 / dpr + 0.01);
+    }
+    return true;
   }
 
   // 在 (px, py) 处把水面往下压一个圆滑的坑（smoothstep 轮廓）
@@ -383,6 +413,14 @@
       ctx.drawImage(clearCanvas, 0, 0, W, H);
       ctx.restore();
     }
+    // 机器人：硬边圆形让位，圆心和半径由 hero-robot-track.js 每帧给出（和标题挖空同一个圆）
+    var rb = window.heroRobot;
+    if (rb && rb.r > 0 && host.classList.contains('hero-v2')) {
+      ctx.save();
+      ctx.globalCompositeOperation = 'destination-out';
+      ctx.beginPath(); ctx.arc(rb.x, rb.y, rb.r, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+    }
   }
 
   // ---------- 循环 ----------
@@ -489,8 +527,15 @@
   // 让位遮罩按标题字形生成：Alumni Sans 到了再重排一次
   if (document.fonts && document.fonts.load && host.querySelector('[data-ripple-clear]')) document.fonts.load('900 64px "Alumni Sans"').then(refresh, function () {});
 
+  // 让位的图片加载完再重排一次
+  Array.prototype.forEach.call(host.querySelectorAll('img[data-ripple-clear]'), function (im) {
+    if (!im.complete) im.addEventListener('load', refresh, { once: true });
+  });
+
   window.textRipple = {
     refresh: refresh,
+    // 水面静止时也重画一帧（机器人移动后更新它的让位圆）
+    redraw: function () { if (ready && !running) draw(performance.now()); },
     get: function () { var o = {}; for (var k in cfg) o[k] = cfg[k]; return o; },
     drop: function (x, y, strength) { if (!ready || reduced) return; disturb(x, y, cfg.dropRadius * kz, strength || cfg.dropStrength); wake(); },
     calm: function () { if (!S) return; flatten(); draw(performance.now()); },
