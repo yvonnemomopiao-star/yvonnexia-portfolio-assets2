@@ -12,12 +12,12 @@
     // 测量点：用 CSS 算出机器人圆心（--robot-x / --robot-y）和挖空半径，交给水波小字做同一个圆的让位
     var probe = document.createElement('div');
     probe.setAttribute('aria-hidden', 'true');
-    probe.style.cssText = 'position:absolute;left:var(--robot-x);top:var(--robot-y);width:var(--robot-hole);height:0;pointer-events:none;visibility:hidden';
+    probe.style.cssText = 'position:absolute;left:var(--robot-x);top:var(--robot-y);width:var(--robot-hole);height:var(--robot-feather);pointer-events:none;visibility:hidden';
     home.appendChild(probe);
     function publish() {
-        var o = { x: probe.offsetLeft, y: probe.offsetTop, r: probe.offsetWidth };
+        var o = { x: probe.offsetLeft, y: probe.offsetTop, r: probe.offsetWidth, f: probe.offsetHeight };
         var p = window.heroRobot;
-        if (p && p.x === o.x && p.y === o.y && p.r === o.r) return;
+        if (p && p.x === o.x && p.y === o.y && p.r === o.r && p.f === o.f) return;
         window.heroRobot = o;
         if (window.textRipple && window.textRipple.redraw) window.textRipple.redraw();
     }

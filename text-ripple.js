@@ -418,6 +418,13 @@
     if (rb && rb.r > 0 && host.classList.contains('hero-v2')) {
       ctx.save();
       ctx.globalCompositeOperation = 'destination-out';
+      var f = Math.min(rb.r, Math.max(0, rb.f || 0));
+      ctx.fillStyle = '#000';
+      if (f > 0) {
+        var g = ctx.createRadialGradient(rb.x, rb.y, rb.r - f - 1, rb.x, rb.y, rb.r);
+        g.addColorStop(0, 'rgba(0,0,0,1)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = g;
+      }
       ctx.beginPath(); ctx.arc(rb.x, rb.y, rb.r, 0, Math.PI * 2); ctx.fill();
       ctx.restore();
     }

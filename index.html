@@ -224,6 +224,8 @@
             --robot-y: calc(50% + var(--robot-dy));
             --robot-r: 178px;
             --robot-hole: 181px;
+            /* 挖空边缘的柔边宽度（往圆内羽化，2026-12-10 用户要一点点柔边） */
+            --robot-feather: 8px;
             --robot-core: .88;
             --robot-core-color: #F4F4FE;
         }
@@ -300,8 +302,8 @@
             z-index: 31;
             pointer-events: none;
             user-select: none;
-            -webkit-mask-image: radial-gradient(circle var(--robot-hole) at var(--robot-x) var(--robot-y), transparent 98%, #000 100%);
-            mask-image: radial-gradient(circle var(--robot-hole) at var(--robot-x) var(--robot-y), transparent 98%, #000 100%);
+            -webkit-mask-image: radial-gradient(circle var(--robot-hole) at var(--robot-x) var(--robot-y), transparent calc(100% - var(--robot-feather) - 1px), #000 100%);
+            mask-image: radial-gradient(circle var(--robot-hole) at var(--robot-x) var(--robot-y), transparent calc(100% - var(--robot-feather) - 1px), #000 100%);
         }
 
         /* 构图按用户 2392×1209 的稿子：容器保持这个比例，在首屏里居中，里面全部用 cqw（容器宽度的 1%） */
