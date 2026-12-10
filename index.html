@@ -101,7 +101,7 @@
             white-space: nowrap;
             text-shadow: 0 0 5px #fff8, 0 0 19px #fff5;
         }
-        .site-preloader__percent { margin-left: .35em; font: 400 .55em/1 var(--font-mono); font-style: normal; }
+        .site-preloader__percent { margin-left: .3em; font: italic 500 1em/1 var(--font-display); font-variant-numeric: tabular-nums; display: inline-block; min-width: 2.4em; text-align: left; }   /* 数字和 Loading 用同一款 Alumni Sans（2026-12-10） */
         .site-preloader__label { animation: preloader-breathe 1.9s ease-in-out infinite; }
         .site-preloader__track {
             position: relative;
@@ -1033,8 +1033,10 @@
         .about-hello__lottie { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); width: 100%; aspect-ratio: 1348 / 442; pointer-events: none; z-index: 2; }
         .about-card__panel { background: rgba(255,255,255,.82); border: 1px solid rgba(178, 184, 248, .45); border-radius: 22px; padding: clamp(28px, 5vw, 64px) clamp(20px, 6vw, 76px); box-shadow: 0 10px 40px rgba(103,51,234,.05); }
         .about-card__title { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: clamp(24px, 2.5vw, 32px); letter-spacing: .02em; color: #2a2840; text-transform: uppercase; font-family: var(--font-display); padding-bottom: 10px; border-bottom: 1px solid #e4e3f3; margin-bottom: 18px; }
-        .about-card__title--center { justify-content: center; border: 0; gap: 24px; margin-bottom: 28px; font-family: var(--font-display); font-weight: 800; letter-spacing: .02em; font-size: clamp(32px, 3.6vw, 50px); color: #1f1d2e; }
-        .about-card__mark { color: var(--c-brand-soft); font-size: .8em; line-height: 1; }
+        .about-card__title--center { justify-content: center; border: 0; gap: 24px; margin-bottom: 28px; font-family: var(--font-display); font-weight: 800; letter-spacing: .02em; font-size: clamp(40px, 4.6vw, 64px); color: #1f1d2e; }
+        /* ✦ 和大写字母同高（Alumni Sans 大写高 ≈ .6em，✦ 字形 ≈ .95em → .63em），两者都坐在基线上，所以上下居中 */
+        .about-card__title { align-items: baseline; }
+        .about-card__mark { color: var(--c-brand-soft); font-size: .63em; line-height: 1; position: relative; top: -.06em; }
         .about-card__summary { color: #4b4a5e; font-size: 15px; line-height: 1.75; display: grid; gap: 14px; }
         .about-card__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 clamp(32px, 7vw, 96px); margin-top: 56px; }
         .about-card__col { display: grid; align-content: start; gap: 48px; min-width: 0; }
@@ -1054,7 +1056,7 @@
         .skill-chip:hover .skill-chip__icon { transform: translateY(-2px); border-color: #b9b9c4; box-shadow: 0 4px 12px rgba(0,0,0,.06); }
         .skill-chip__name { font-size: 11px; color: #6b6a80; text-align: center; line-height: 1.25; }
         @media (max-width: 767px) {
-            .about-card__title--center { font-size: 26px; gap: 12px; white-space: nowrap; }
+            .about-card__title--center { font-size: 32px; gap: 12px; white-space: nowrap; }
             .about-card__grid { display: flex; flex-direction: column; gap: 36px; margin-top: 40px; }
             .about-card__col { display: contents; }
             .about-card #skills { order: -1; }   /* 手机上 AI 技能紧跟在个人总结后面 */
@@ -1249,7 +1251,7 @@
             .chapter-directory__detail { transform: none; }
         }
         /* 展示字体标题（Alumni Sans）：中文降为下方的无衬线副标题 */
-        .display-h2 { font-family: var(--font-display); font-weight: 800; font-size: clamp(40px, 5.4vw, 72px); line-height: 1; letter-spacing: .02em; text-wrap: balance; }
+        .display-h2 { font-family: var(--font-display); font-weight: 800; font-size: clamp(44px, 6.8vw, 104px); line-height: 1; letter-spacing: .02em; text-wrap: balance; }
         .proj-title { font-family: var(--font-display); font-weight: 700; font-size: clamp(28px, 2.9vw, 42px); line-height: 1.08; letter-spacing: .01em; text-wrap: balance; }
         .proj-title-cn { margin-top: 10px; font-size: 14px; font-weight: 500; letter-spacing: .08em; color: var(--wr-body, #b9b9c6); }
         /* Veyra 设计流程 */
