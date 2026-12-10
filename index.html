@@ -215,14 +215,14 @@
             --hero-glow-spread: .14;
             --hero-robot-glow-a: .13;
             /* 机器人（外层玻璃球）：Spline 里是固定像素大小，不随窗口缩放（2026-12-09 在 5 种窗口尺寸下实测）。
-               外层球半径约 180px；跟随鼠标时整体左右移动约 ±25px、上下 ±13px，眼睛会探出球外一点，
-               所以标题挖空的半径取 215px，盖住整个活动范围。中心 = Spline 里的 50.8% / 51.4%，再减去舞台往左挪的 1vw。 */
+               外层球半径约 178px。舞台已挪正（见 .hero-spline-stage），所以静止时中心就是屏幕 50% / 50%；
+               跟随鼠标的位移由 hero-robot-track.js 实时补上，挖空只需比球大一点（181px）。 */
             /* --robot-dx / --robot-dy 由 hero-robot-track.js 每帧写入（跟着 3D 机器人移动），读不到时为 0 */
             --robot-dx: 0px;
             --robot-dy: 0px;
-            --robot-x: calc(50.8% - 1vw + var(--robot-dx));
-            --robot-y: calc(49.5% + var(--robot-dy));
-            --robot-r: 180px;
+            --robot-x: calc(50% + var(--robot-dx));
+            --robot-y: calc(50% + var(--robot-dy));
+            --robot-r: 178px;
             --robot-hole: 181px;
             --robot-core: .88;
             --robot-core-color: #F4F4FE;
@@ -380,7 +380,7 @@
             .hero-cover__box,
             .hero-cover-links { width: 100%; height: 100%; aspect-ratio: auto; }
             /* 手机上 Spline 画布放大到 133% 再缩到 0.75，机器人也是 0.75 倍；舞台往左挪 4.2vw */
-            #home.hero-v2 { --robot-x: calc(50.8% - 4.2vw + var(--robot-dx)); --robot-r: 135px; --robot-hole: 136px; }
+            #home.hero-v2 { --robot-r: 135px; --robot-hole: 136px; }
             .hero-dateline { top: calc(50% - 72cqw); width: 86cqw; font-size: 2.3cqw; letter-spacing: .1em; }
             .hero-wordmark { top: calc(50% - 65cqw); width: 84cqw; }
             .hero-headline--by { top: calc(50% - 45.7cqw); font-size: 8.5cqw; }
@@ -390,9 +390,12 @@
         /* The Spline scene renders the robot right of centre; pull it back onto the page axis
            (and over its shadow). Measured 2026-10-22: about 20px on a 1987px desktop window,
            about 16px on a 392px-wide phone. */
-        .hero-spline-stage { transform: translateX(-1vw); }
+        /* 2026-12-10 实测（5 种窗口比例，含方形）：Spline 里机器人中心固定在画布中心 右 19px、上 5.5px，
+           是固定像素、不随窗口变（之前按 vw 挪，方形窗口就对不齐）。手机上画布 ×0.75，偏移也 ×0.75。
+           舞台反向挪回去后，机器人在任何窗口都绝对居中（50% / 50%）。 */
+        .hero-spline-stage { transform: translate(-19px, 5.5px); }
         @media (max-width: 767px) {
-            .hero-spline-stage { transform: translateX(-4.2vw); }
+            .hero-spline-stage { transform: translate(-14.25px, 4.1px); }
         }
 
         .hero-scroll-cue {
