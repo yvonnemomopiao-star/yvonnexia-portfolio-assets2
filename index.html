@@ -279,8 +279,9 @@
                 color-mix(in srgb, #D8D8F9 var(--hero-bg-mix), #fff);
             /* 机器人不再额外压暗（2026-12-10 用户反馈比以前偏紫）：叠色只压背景，机器人只保留旧版那层薰衣草染色。
                圆心跟着 hero-robot-track.js 移动，所以可以贴着球边。 */
-            -webkit-mask-image: radial-gradient(circle var(--robot-hole) at var(--robot-x) var(--robot-y), transparent 0%, transparent calc(100% - (var(--robot-hole) - var(--robot-r))), #000 100%);
-            mask-image: radial-gradient(circle var(--robot-hole) at var(--robot-x) var(--robot-y), transparent 0%, transparent calc(100% - (var(--robot-hole) - var(--robot-r))), #000 100%);
+            /* 按机器人真实大小（--robot-r）留空，和挖空半径脱钩：挖空调小时球里不会多出一圈边，看起来像两个机器人 */
+            -webkit-mask-image: radial-gradient(circle calc(var(--robot-r) + 4px) at var(--robot-x) var(--robot-y), transparent 97%, #000 100%);
+            mask-image: radial-gradient(circle calc(var(--robot-r) + 4px) at var(--robot-x) var(--robot-y), transparent 97%, #000 100%);
         }
         /* 机器人外发光 #ABA3C3：从球的边缘往外 155px（稿子里，≈ 12.8% 屏高） */
         .hero-robot-glow {
@@ -289,9 +290,9 @@
             z-index: 31;
             pointer-events: none;
             background: radial-gradient(circle at var(--robot-x) var(--robot-y),
-                rgba(171, 163, 195, 0) var(--robot-hole),
-                rgba(171, 163, 195, var(--hero-robot-glow-a)) calc(var(--robot-hole) + 1px),
-                rgba(171, 163, 195, 0) calc(var(--robot-hole) + 12.8vh));
+                rgba(171, 163, 195, 0) max(var(--robot-hole), var(--robot-r)),
+                rgba(171, 163, 195, var(--hero-robot-glow-a)) calc(max(var(--robot-hole), var(--robot-r)) + 1px),
+                rgba(171, 163, 195, 0) calc(max(var(--robot-hole), var(--robot-r)) + 12.8vh));
         }
         .hero-cover {
             position: absolute;
