@@ -29,7 +29,7 @@
       function () { return cssNum('--hero-bg-mix', 100); },
       function (v) { home.style.setProperty('--hero-bg-mix', v + '%'); }],
     ['byWeight', 'DESIGNED BY 字重（100–900）', 100, 900, 50,
-      function () { return cssNum('--hero-by-weight', 600); },
+      function () { return cssNum('--hero-by-weight', 750); },
       function (v) { home.style.setProperty('--hero-by-weight', v); if (window.textRipple) window.textRipple.refresh(); }],
     ['robotGlowA', '机器人外发光 不透明度', 0, 0.6, 0.01,
       function () { return cssNum('--hero-robot-glow-a', 0.13); },
