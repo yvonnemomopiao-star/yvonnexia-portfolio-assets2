@@ -464,8 +464,14 @@
         #nav-light { transition: --nav-glass-bg .3s; }
         #nav-light.nav-on-hero {
             --nav-glass-bg: rgba(200, 200, 242, .12);
-            --nav-glass-border: rgba(255, 255, 255, .35);
+            --nav-glass-border: rgba(255, 255, 255, .5);
+            border-bottom-width: 2px;
         }
+        /* 导航文字颜色对比版：?nav=white（和标题同白）/ ?nav=ink（深紫）。默认保持原来的灰紫。只在首屏上生效 */
+        #nav-light.nav-on-hero.nav-white nav > a:not([aria-current]),
+        #nav-light.nav-on-hero.nav-white .portfolio-nav-trigger:not([aria-current]) { color: #fff; }
+        #nav-light.nav-on-hero.nav-ink nav > a:not([aria-current]),
+        #nav-light.nav-on-hero.nav-ink .portfolio-nav-trigger:not([aria-current]) { color: var(--c-brand-ink); }
         /* Lavender-tinted light navigation: ink and accent come from the brand purple, not neutral grey. */
         #nav-light {
             border-bottom-color: var(--nav-glass-border);
@@ -1818,7 +1824,7 @@
                 <div class="hero-cover" aria-hidden="true"><div class="hero-cover__box">
                     <p class="hero-dateline"><span>Vol.01 · No.2026</span><span>Portfolio Edition</span><span>Dec 2026</span></p>
                     <img class="hero-wordmark" data-ripple-clear src="assets/hero-wordmark.png" alt="" fetchpriority="high" decoding="async">
-                    <p class="hero-headline hero-headline--by"><span data-ripple-clear>DESIGNED BY YVONNE XIA</span></p>
+                    <p class="hero-headline hero-headline--by"><span data-ripple-clear data-ripple-bridge>DESIGNED BY YVONNE XIA</span></p>
                     <p class="hero-headline hero-headline--chapters">
                         <span data-ripple-clear>AI PRODUCTION</span>
                         <span data-ripple-clear>AI EXPLORATION</span>
@@ -3781,6 +3787,8 @@
         (function () {
             var home = document.getElementById('home'), nav = document.getElementById('nav-light');
             if (!home || !nav) return;
+            var m = /[?&]nav=(white|ink)\b/.exec(location.search);
+            if (m) nav.classList.add('nav-' + m[1]);
             var ticking = false;
             function update() {
                 ticking = false;

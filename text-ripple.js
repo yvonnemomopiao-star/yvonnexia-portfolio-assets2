@@ -206,10 +206,10 @@
     cc.width = Math.round(W * dpr); cc.height = Math.round(H * dpr);
     var cx = cc.getContext('2d'), any = false;
     cx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    var tmp = document.createElement('canvas'), tx = tmp.getContext('2d');
+    var tmp = document.createElement('canvas'), tx = tmp.getContext('2d'), prevEdge = null;
     for (var i = 0; i < els.length; i++) {
       var el = els[i];
-      if (el.tagName === 'IMG') { if (clearImage(el, cx, hb, sx, sy)) any = true; continue; }
+      if (el.tagName === 'IMG') { var ie = clearImage(el, cx, hb, sx, sy); if (ie) { bridge(cx, el, prevEdge, ie); prevEdge = ie; any = true; } continue; }
       var text = (el.textContent || '').trim();
       if (!text || !el.offsetParent) continue;
       var cs = getComputedStyle(el), r = el.getBoundingClientRect();
@@ -235,14 +235,30 @@
       tx.fillText(text, 0, 0); tx.restore();
       var d = tx.getImageData(0, 0, tmp.width, tmp.height).data, tw = tmp.width, x0 = midX - wPx / 2, y0 = base - asc - pad * 2 - 2;
       cx.fillStyle = '#000';
+      var ed = null;
       for (var y = 0; y < tmp.height; y++) {
         var lo = -1, hi = -1, row = y * tw * 4;
         for (var x = 0; x < tw; x++) if (d[row + x * 4 + 3] > 127) { if (lo < 0) lo = x; hi = x; }
-        if (lo >= 0) cx.fillRect(x0 + lo / dpr, y0 + y / dpr, (hi - lo + 1) / dpr, 1 / dpr + 0.01);
+        if (lo >= 0) {
+          cx.fillRect(x0 + lo / dpr, y0 + y / dpr, (hi - lo + 1) / dpr, 1 / dpr + 0.01);
+          ed = edge(ed, x0 + lo / dpr, x0 + (hi + 1) / dpr, y0 + y / dpr, y0 + (y + 1) / dpr);
+        }
       }
+      bridge(cx, el, prevEdge, ed); prevEdge = ed || prevEdge;
       any = true;
     }
     if (any) clearCanvas = cc;
+  }
+  // 记录让位形状最上一行和最下一行的左右范围，用于 data-ripple-bridge 补缝
+  function edge(e, l, r, t, b) {
+    if (!e) return { top: t, bottom: b, l: l, r: r };
+    e.bottom = b; if (l < e.l) e.l = l; if (r > e.r) e.r = r; return e;
+  }
+  // data-ripple-bridge：把这个元素和上一个让位元素之间的缝填满（宽度取两者重叠的横向范围，即较窄的那个）
+  function bridge(cx, el, a, b) {
+    if (!a || !b || !el.hasAttribute('data-ripple-bridge') || b.top <= a.bottom) return;
+    var l = Math.max(a.l, b.l), r = Math.min(a.r, b.r);
+    if (r > l) cx.fillRect(l, a.bottom - 0.5, r - l, b.top - a.bottom + 1);
   }
   // 图片（PORTFOLIO 花体）：按透明度取形状，外扩 pad（以图片高度 × clearPad 计）再逐行填满，和标题同一套规则
   function clearImage(img, cx, hb, sx, sy) {
@@ -264,12 +280,16 @@
     } catch (e) { return false; }   // 跨域图片读不到像素时跳过
     var tw = t.width, x0 = (r.left - hb.left) * sx - pad - 2, y0 = (r.top - hb.top) * sy - pad - 2;
     cx.fillStyle = '#000';
+    var ed = null;
     for (var y = 0; y < t.height; y++) {
       var lo = -1, hi = -1, row = y * tw * 4;
       for (var x = 0; x < tw; x++) if (d[row + x * 4 + 3] > 40) { if (lo < 0) lo = x; hi = x; }
-      if (lo >= 0) cx.fillRect(x0 + lo / dpr, y0 + y / dpr, (hi - lo + 1) / dpr, 1 / dpr + 0.01);
+      if (lo >= 0) {
+        cx.fillRect(x0 + lo / dpr, y0 + y / dpr, (hi - lo + 1) / dpr, 1 / dpr + 0.01);
+        ed = edge(ed, x0 + lo / dpr, x0 + (hi + 1) / dpr, y0 + y / dpr, y0 + (y + 1) / dpr);
+      }
     }
-    return true;
+    return ed;
   }
 
   // 在 (px, py) 处把水面往下压一个圆滑的坑（smoothstep 轮廓）
