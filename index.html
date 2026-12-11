@@ -189,6 +189,15 @@
                 mask-image: radial-gradient(ellipse 38% 29% at 50% 54%, transparent 0 80%, #000 100%);
             }
         }
+        /* 新版首页：纸纹留空改成跟着机器人的正圆（2026-12-11）。
+           原来按屏幕百分比画椭圆：桌面 1920×1080 下约是半径 1.85 倍球、圆心比球低 0.24 倍球；
+           手机竖屏同样的百分比变成又窄又高的椭圆，比球还窄，球左右两侧会盖上纸纹，和桌面不一致。
+           现在直接用 --robot-r（手机已是 0.75 倍）和 --robot-x / --robot-y，任何窗口都是同一个比例，还会跟着机器人移动。 */
+        #home.hero-v2::before {
+            --grain-clear: radial-gradient(circle calc(var(--robot-r) * 1.85) at var(--robot-x) calc(var(--robot-y) + var(--robot-r) * .24), transparent 0 80%, #000 100%);
+            -webkit-mask-image: var(--grain-clear);
+            mask-image: var(--grain-clear);
+        }
         #home::after {
             content: "";
             position: absolute;
@@ -220,10 +229,16 @@
             /* --robot-dx / --robot-dy 由 hero-robot-track.js 每帧写入（跟着 3D 机器人移动），读不到时为 0 */
             --robot-dx: 0px;
             --robot-dy: 0px;
+            /* --robot-oy：机器人整体上下偏移（手机版上移，见竖屏版面） */
+            --robot-oy: 0px;
             --robot-x: calc(50% + var(--robot-dx));
-            --robot-y: calc(50% + var(--robot-dy));
-            --robot-r: 178px;
-            --robot-hole: 179px;
+            --robot-y: calc(50% + var(--robot-oy) + var(--robot-dy));
+            /* --robot-s：机器人缩放（2026-12-11）。由 hero-robot-track.js 按版面宽度算出并同步给 Spline 相机缩放，
+               这样机器人和标题始终同比例：桌面 1920 宽及以上 = 1（保持原样），更窄的桌面/平板横屏等比缩小；
+               竖屏版面（手机、iPad 竖屏）以 390 宽手机 = 0.75 为基准按版面宽度缩放。挖空、外发光、投影都跟着它走。 */
+            --robot-s: 1;
+            --robot-r: calc(178px * var(--robot-s));
+            --robot-hole: calc(var(--robot-r) + 1px);
             /* 挖空边缘的柔边宽度（往圆内羽化，2026-12-10 用户要一点点柔边） */
             --robot-feather: 1px;
             --robot-core: .88;
@@ -282,8 +297,8 @@
             /* 机器人不再额外压暗（2026-12-10 用户反馈比以前偏紫）：叠色只压背景，机器人只保留旧版那层薰衣草染色。
                圆心跟着 hero-robot-track.js 移动，所以可以贴着球边。 */
             /* 按机器人真实大小（--robot-r）留空，和挖空半径脱钩：挖空调小时球里不会多出一圈边，看起来像两个机器人 */
-            -webkit-mask-image: radial-gradient(circle calc(var(--robot-r) + 4px) at var(--robot-x) var(--robot-y), transparent 97%, #000 100%);
-            mask-image: radial-gradient(circle calc(var(--robot-r) + 4px) at var(--robot-x) var(--robot-y), transparent 97%, #000 100%);
+            -webkit-mask-image: radial-gradient(circle calc(var(--robot-r) * 1.0225) at var(--robot-x) var(--robot-y), transparent 97%, #000 100%);
+            mask-image: radial-gradient(circle calc(var(--robot-r) * 1.0225) at var(--robot-x) var(--robot-y), transparent 97%, #000 100%);
         }
         /* 机器人外发光 #ABA3C3：从球的边缘往外 155px（稿子里，≈ 12.8% 屏高） */
         .hero-robot-glow {
@@ -375,18 +390,41 @@
             border-radius: .05em;
         }
         /* 机器人投影放在标题前面（2026-12-10 用户要求），仍在可点的链接层下面 */
-        #home.hero-v2 .hero-shadow { z-index: 33; }
+        /* 投影用正片叠底：放在容器上（容器有 transform，单独给 img 设的话只和空容器混合，等于没叠） */
+        #home.hero-v2 .hero-shadow { z-index: 33; mix-blend-mode: multiply; }
         .hero-cover-links .hero-headline--chapters > a:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
-        /* 手机竖屏：同样的元素重新按屏宽排，标题围绕屏幕中心（机器人的位置） */
-        @media (max-width: 767px) {
+        /* 平板竖屏等（宽高比 3:5 ~ 1:1）：沿用电脑版式和「字 : 机器人」比例（2026-12-11 用户要求），
+           但版面放大到 1.95 倍屏宽：两侧本来就是空的，裁掉后标题更大。⚠ 和 hero-robot-track.js 的 PORTRAIT_ZOOM 一致 */
+        @media (max-aspect-ratio: 1/1) {
+            /* 2026-12-11 按用户 iPad 参考图再放大：1.6 → 1.95 倍屏宽（PORTFOLIO 约占八成屏宽） */
             .hero-cover__box,
-            .hero-cover-links { width: 100%; height: 100%; aspect-ratio: auto; }
-            /* 手机上 Spline 画布放大到 133% 再缩到 0.75，机器人也是 0.75 倍；舞台往左挪 4.2vw */
-            #home.hero-v2 { --robot-r: 135px; --robot-hole: 136px; }
-            .hero-dateline { top: calc(50% - 72cqw); width: 86cqw; font-size: 2.3cqw; letter-spacing: .1em; }
-            .hero-wordmark { top: calc(50% - 65cqw); width: 84cqw; }
-            .hero-headline--by { top: calc(50% - 45.7cqw); font-size: 8.5cqw; }
-            .hero-headline--chapters { top: calc(50% - 32.6cqw); font-size: 18cqw; }
+            .hero-cover-links { width: min(195vw, calc(100vh * 2392 / 1209)); }
+            /* 日期行贴近导航栏（屏幕顶部往下 88px；版面高 = 50.54cqw），宽度不超过屏宽的 88% */
+            .hero-dateline { top: calc(88px - 50vh + 25.27cqw); width: min(55cqw, 88vw); }
+            /* DESIGNED BY 和 PORTFOLIO 一起上移 1.6cqw，YVONNE 不再被机器人顶部挡住（2026-12-11 用户要求） */
+            .hero-wordmark { top: 4.79cqw; }
+            .hero-headline--by { top: 12.81cqw; }
+            /* 四行章节标题也上移 1.6cqw（≈24px），和 DESIGNED BY 保持原来的间距；机器人仍居中（用户 2026-12-11） */
+            .hero-headline--chapters { top: 17.19cqw; }
+        }
+        /* 竖屏版面（手机，宽高比 ≤ 3:5；iPad 竖屏按用户要求沿用电脑版式和比例）：同样的元素重新按版面宽度排，标题围绕屏幕中心（机器人的位置）。
+           版面宽度最多 60% 屏高，平板竖屏也能整套放进一屏；机器人缩放由 hero-robot-track.js 按同一个宽度算，
+           ⚠ 这里的条件要和 hero-robot-track.js 里的 STACKED 保持一致。 */
+        @media (max-aspect-ratio: 3/5) {
+            .hero-cover__box,
+            .hero-cover-links { width: min(100%, 60vh); height: 100%; aspect-ratio: auto; }
+            /* 2026-12-11 用户：手机机器人缩小（0.75 → 0.6，见 hero-robot-track.js），标题放大；版面宽度上限 50vh → 60vh，iPad 竖屏的字更大 */
+            /* 日期行贴近导航栏（导航高约 57px，2026-12-11 用户要求上移）；DESIGNED BY 下移一点，和 PORTFOLIO 拉开 */
+            .hero-dateline { top: 72px; width: 90cqw; font-size: 2.5cqw; letter-spacing: .1em; }
+            /* 2026-12-11 按用户手机参考图：机器人 0.6 → 0.54、整组（机器人 + 标题）上移（用户第二张参考图后改为 9.5vw ≈ 37px），标题再放大，投影往下 */
+            #home.hero-v2 { --robot-oy: -9.5vw; }
+            .hero-wordmark { top: calc(50% - 9.5vw - 54.6cqw); width: 96cqw; }
+            .hero-headline--by { top: calc(50% - 9.5vw - 32.6cqw); font-size: 11cqw; }
+            .hero-headline--chapters { top: calc(50% - 9.5vw - 21.3cqw); font-size: 22.5cqw; }
+            /* 章节标题放大后，最宽一行的原始宽度（压扁前）超过屏宽，margin:auto 失效会靠左、看起来偏右：改成按中心对齐 */
+            .hero-headline--chapters > span,
+            .hero-cover-links .hero-headline--chapters > a { margin: 0; position: relative; left: 50%; transform: translateX(-50%) scaleX(.86); }
+            #home .hero-shadow__img { margin-top: calc(var(--hero-shadow-k, 250px) * var(--robot-s) + var(--robot-oy)); }
         }
 
         /* The Spline scene renders the robot right of centre; pull it back onto the page axis
@@ -395,10 +433,16 @@
         /* 2026-12-10 实测（5 种窗口比例，含方形）：Spline 里机器人中心固定在画布中心 右 19px、上 5.5px，
            是固定像素、不随窗口变（之前按 vw 挪，方形窗口就对不齐）。手机上画布 ×0.75，偏移也 ×0.75。
            舞台反向挪回去后，机器人在任何窗口都绝对居中（50% / 50%）。 */
-        .hero-spline-stage { transform: translate(-19px, 5.5px); }
-        @media (max-width: 767px) {
-            .hero-spline-stage { transform: translate(-14.25px, 4.1px); }
+        .hero-spline-stage { transform: translate(calc(-19px * var(--robot-s)), calc(5.5px * var(--robot-s))); }
+        /* 机器人上下偏移不用整体平移画布（那样右下角的 Built with Spline 标志也会跟着上去）：
+           把画布顶边往上加长 2 × 偏移，画布中心就上移 1 × 偏移，底边仍贴着屏幕底 */
+        #home.hero-v2 .hero-spline-stage { top: calc(2 * var(--robot-oy)); }
+        /* 手机：左右也用「加长画布」代替平移（左边加长 2×19px×s），上下的 5.5px 校正也改成调画布顶边；Built with Spline 标志离右边和底边一样远（各 20px，用户 2026-12-11） */
+        @media (max-aspect-ratio: 3/5) {
+            #home.hero-v2 .hero-spline-stage { left: calc(-38px * var(--robot-s)); top: calc(2 * var(--robot-oy) + 11px * var(--robot-s)); transform: none; }
         }
+        /* 机器人投影：桌面原值 250px / 320px，随机器人缩放 */
+        .hero-shadow__img { margin-top: calc(250px * var(--robot-s)); width: calc(320px * var(--robot-s)); }
 
         .hero-scroll-cue {
             position: absolute;
@@ -445,15 +489,15 @@
         /* Keep the header glass on a sibling layer so dropdowns can blur the page. */
         #nav-light,
         #backToTop {
-            --nav-glass-bg: rgba(236, 234, 253, .6);
-            --nav-glass-border: rgba(178, 184, 248, .5);
+            --nav-glass-bg: rgba(236, 234, 253, .42);   /* 2026-12-11 用户：已有模糊，底色再通透些（原 .6） */
+            --nav-glass-border: rgba(178, 184, 248, .3);   /* 2026-12-11 分割线减弱（原 .5） */
             --nav-glass-shadow: none;
             --nav-icon-color: #5a5478;
             --nav-icon-hover: var(--c-brand-ink);
         }
         #nav-dark,
         #backToTop[data-theme="dark"] {
-            --nav-glass-bg: rgba(10, 10, 10, .7);
+            --nav-glass-bg: rgba(10, 10, 10, .5);   /* 原 .7，同上 */
             --nav-glass-border: rgba(255, 255, 255, .1);
             --nav-glass-shadow: 0 4px 30px rgba(0, 0, 0, .5);
             --nav-icon-color: #9ca3af;
@@ -464,7 +508,7 @@
         #nav-light { transition: --nav-glass-bg .3s; }
         #nav-light.nav-on-hero {
             --nav-glass-bg: rgba(200, 200, 242, .12);
-            --nav-glass-border: rgba(255, 255, 255, .5);
+            --nav-glass-border: rgba(103, 51, 234, .14);   /* 分割线不用白色（用户），改淡紫（原白 .5） */
         }
         /* 导航文字颜色对比版：?nav=white（和标题同白）/ ?nav=ink（深紫）。默认保持原来的灰紫。只在首屏上生效 */
         #nav-light.nav-on-hero.nav-white nav > a:not([aria-current]),
@@ -478,7 +522,7 @@
         }
         #nav-light nav > a,
         #nav-light .portfolio-nav-trigger {
-            color: #5a5478;
+            color: #4b4a5e;   /* 2026-12-11 加深（原 #5a5478），复用站内正文色 body */
         }
         #nav-light nav > a:hover,
         #nav-light .portfolio-nav-group:hover > .portfolio-nav-trigger {
@@ -507,6 +551,14 @@
             z-index: -1;
             pointer-events: none;
         }
+        /* 2026-12-11 用户：下拉面板保持通透底色，只提高文字识别度；分割线不用白色，改淡紫 */
+        #nav-light .portfolio-nav-panel .border-gray-100 { border-color: rgba(103, 51, 234, .16); }
+        #nav-light .portfolio-nav-panel h4,
+        #nav-light .portfolio-nav-panel .text-gray-500 { color: #4b4a5e; }   /* 正文色 body */
+        #nav-light .portfolio-nav-panel .text-gray-400 { color: #6b6a80; }   /* 次要色 muted */
+        #nav-light .portfolio-nav-panel .text-gray-800,
+        #nav-light .portfolio-nav-panel .text-gray-900 { color: #1f1d2e; }   /* 标题色 ink */
+        #nav-light .portfolio-nav-panel .bg-gray-300 { background-color: #4b4a5e; }   /* 分组圆点和分组名同色（深色菜单也是圆点与文字同色） */
         .site-nav::before,
         .portfolio-nav-panel,
         #backToTop {
@@ -952,6 +1004,17 @@
         .project-compare-frame input[type="range"] {
             touch-action: pan-y;
         }
+        /* 项目 01 白模对比图是竖图（1687×2123）：平板及以上按原图比例显示，不再被拉成宽屏裁掉（2026-12-11）。
+           宽度最多 85% 屏高对应的宽度，整张图一屏能看完；在所在栏里居中 */
+        @media (min-width: 768px) {
+            .project-compare-frame {
+                height: auto !important;
+                min-height: 0 !important;
+                aspect-ratio: 1687 / 2123;
+                width: min(100%, calc(85vh * 1687 / 2123));
+                margin-inline: auto;
+            }
+        }
 
         /* 作品集长页面右下角悬浮快捷目录 */
         .portfolio-floating-toc {
@@ -1268,17 +1331,17 @@
         .veyra-process__pair img { display: block; width: 100%; aspect-ratio: 1440 / 921; object-fit: cover; object-position: top left; border-radius: 8px; border: 1px solid rgba(255,255,255,.1); }
         .veyra-process__pair figcaption { margin-top: 10px; color: #9ca3af; font-size: 13px; line-height: 1.6; }
         .veyra-process__pair figcaption b { color: #fff; margin-right: 8px; }
-        .veyra-process__why { margin: 16px 0 0; padding-left: 14px; border-left: 2px solid #fb6a3c; color: #d1d5db; font-size: 14px; line-height: 1.7; }
-        .veyra-process__why b { color: #fb6a3c; margin-right: 10px; }
+        .veyra-process__why { margin: 16px 0 0; padding-left: 14px; border-left: 2px solid var(--c-brand-soft); color: #d1d5db; font-size: 14px; line-height: 1.7; }
+        .veyra-process__why b { color: var(--c-brand-soft); margin-right: 10px; }
         .veyra-process__sub { color: #d1d5db; font-size: 14px; margin: 0 0 12px; }
         .veyra-process__colors { margin: 0 0 28px; }
         .veyra-process__swatches { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 12px; }
         .veyra-process__swatches figure { margin: 0; }
         .veyra-process__swatches img { display: block; width: 100%; aspect-ratio: 1496 / 642; object-fit: cover; object-position: top left; border-radius: 6px; border: 1px solid rgba(255,255,255,.1); }
-        .veyra-process__swatches .is-chosen img { border-color: #fb6a3c; }
+        .veyra-process__swatches .is-chosen img { border-color: var(--c-brand-soft); }
         .veyra-process__swatches figcaption { margin-top: 8px; color: #9ca3af; font-size: 12px; line-height: 1.5; }
         .veyra-process__swatches figcaption b { color: #fff; margin-right: 6px; }
-        .veyra-process__swatches .is-chosen figcaption { color: #fb6a3c; }
+        .veyra-process__swatches .is-chosen figcaption { color: var(--c-brand-soft); }
         @media (max-width: 767px) {
             .veyra-process__swatches { grid-template-columns: 1fr 1fr; }
             .veyra-process__steps { grid-template-columns: 1fr; gap: 0; border: 1px solid rgba(255,255,255,.1); border-radius: 8px; }
@@ -1793,7 +1856,7 @@
                 data-ripple-refraction="2" data-ripple-rain="0" data-ripple-outline="0" data-ripple-hot-weight="700"
                 data-ripple-color="#ffffff" data-ripple-crest="#ffffff" data-ripple-trough="#9b52ff" data-ripple-outline-color="#3c2896">
                 <div class="hero-spline-stage absolute inset-0 z-10 flex items-center justify-center overflow-hidden">
-                    <div class="w-[133.33vw] h-[133.33vh] transform scale-[0.75] md:w-full md:h-full md:scale-100 transition-all duration-500 origin-center flex-shrink-0">
+                    <div class="w-full h-full flex-shrink-0">
                         <spline-viewer id="heroSpline" url="https://prod.spline.design/H6Meq4gTrZiEzdr5/scene.splinecode" class="w-full h-full"></spline-viewer>
                     </div>
                     <!-- 机器人会吞掉鼠标滚轮，导致鼠标停在首屏时页面滚不动：在滚轮到达机器人之前截住，让页面正常滚动 -->
@@ -1846,7 +1909,7 @@
                 </div>
 
                 <div class="hero-shadow absolute top-1/2 left-1/2 -translate-x-1/2 z-20 pointer-events-none">
-                    <img src="https://res.cloudinary.com/duzkdvaki/image/upload/q_auto/f_auto/v1775996070/shadow_hfjl7k.png" fetchpriority="high" class="mt-[150px] md:mt-[250px] w-64 md:w-[320px] opacity-80 blur-md mix-blend-multiply">
+                    <img src="https://res.cloudinary.com/duzkdvaki/image/upload/q_auto/f_auto/v1775996070/shadow_hfjl7k.png" fetchpriority="high" class="hero-shadow__img opacity-80 blur-md mix-blend-multiply">
                 </div>
 
                 <a href="#work-chapters" class="hero-scroll-cue" aria-label="浏览作品章节目录">
