@@ -416,11 +416,11 @@
             /* 2026-12-11 用户：手机机器人缩小（0.75 → 0.6，见 hero-robot-track.js），标题放大；版面宽度上限 50vh → 60vh，iPad 竖屏的字更大 */
             /* 日期行贴近导航栏（导航高约 57px，2026-12-11 用户要求上移）；DESIGNED BY 下移一点，和 PORTFOLIO 拉开 */
             .hero-dateline { top: 72px; width: 90cqw; font-size: 2.5cqw; letter-spacing: .1em; }
-            /* 2026-12-11 按用户手机参考图：机器人 0.6 → 0.54、整组（机器人 + 标题）上移约 1/6 屏宽，标题再放大，投影往下 */
-            #home.hero-v2 { --robot-oy: -16.7vw; }
-            .hero-wordmark { top: calc(50% - 16.7vw - 54.6cqw); width: 96cqw; }
-            .hero-headline--by { top: calc(50% - 16.7vw - 32.6cqw); font-size: 11cqw; }
-            .hero-headline--chapters { top: calc(50% - 16.7vw - 21.3cqw); font-size: 22.5cqw; }
+            /* 2026-12-11 按用户手机参考图：机器人 0.6 → 0.54、整组（机器人 + 标题）上移（用户第二张参考图后改为 9.5vw ≈ 37px），标题再放大，投影往下 */
+            #home.hero-v2 { --robot-oy: -9.5vw; }
+            .hero-wordmark { top: calc(50% - 9.5vw - 54.6cqw); width: 96cqw; }
+            .hero-headline--by { top: calc(50% - 9.5vw - 32.6cqw); font-size: 11cqw; }
+            .hero-headline--chapters { top: calc(50% - 9.5vw - 21.3cqw); font-size: 22.5cqw; }
             /* 章节标题放大后，最宽一行的原始宽度（压扁前）超过屏宽，margin:auto 失效会靠左、看起来偏右：改成按中心对齐 */
             .hero-headline--chapters > span,
             .hero-cover-links .hero-headline--chapters > a { margin: 0; position: relative; left: 50%; transform: translateX(-50%) scaleX(.86); }
@@ -433,7 +433,10 @@
         /* 2026-12-10 实测（5 种窗口比例，含方形）：Spline 里机器人中心固定在画布中心 右 19px、上 5.5px，
            是固定像素、不随窗口变（之前按 vw 挪，方形窗口就对不齐）。手机上画布 ×0.75，偏移也 ×0.75。
            舞台反向挪回去后，机器人在任何窗口都绝对居中（50% / 50%）。 */
-        .hero-spline-stage { transform: translate(calc(-19px * var(--robot-s)), calc(5.5px * var(--robot-s) + var(--robot-oy))); }
+        .hero-spline-stage { transform: translate(calc(-19px * var(--robot-s)), calc(5.5px * var(--robot-s))); }
+        /* 机器人上下偏移不用整体平移画布（那样右下角的 Built with Spline 标志也会跟着上去）：
+           把画布顶边往上加长 2 × 偏移，画布中心就上移 1 × 偏移，底边仍贴着屏幕底 */
+        #home.hero-v2 .hero-spline-stage { top: calc(2 * var(--robot-oy)); }
         /* 机器人投影：桌面原值 250px / 320px，随机器人缩放 */
         .hero-shadow__img { margin-top: calc(250px * var(--robot-s)); width: calc(320px * var(--robot-s)); }
 
