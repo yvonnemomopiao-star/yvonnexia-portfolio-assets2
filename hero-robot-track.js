@@ -34,7 +34,7 @@
         return null;
     }
     // ⚠ 和 index.html 里竖屏版面的 @media 条件保持一致
-    var STACKED = '(max-aspect-ratio: 4/5)';
+    var STACKED = '(max-aspect-ratio: 3/5)';
     var curS = 1, appliedZoom = null;
     // Spline 场景默认相机缩放约 0.949（setZoom(1) 时外层球半径 187.5px，默认 178px，2026-12-11 实测），
     // 所以 setZoom(ZOOM_BASE × s) 才是「原样 × s」
@@ -46,7 +46,9 @@
         var w = window.innerWidth, h = home.clientHeight || window.innerHeight;
         if (!home.classList.contains('hero-v2')) return window.matchMedia('(max-width: 767px)').matches ? 0.75 : 1;
         if (window.matchMedia(STACKED).matches) return Math.round(0.6 * Math.min(w, h * 0.6) / 390 * 1000) / 1000;
-        return Math.round(Math.min(1, Math.min(w, h * 2392 / 1209) / 1920) * 1000) / 1000;
+        // 平板竖屏（宽高比 ≤ 1:1，但不是手机）：版面放大到 1.6 倍屏宽，和 index.html 里的 @media (max-aspect-ratio: 1/1) 一致
+        var PORTRAIT_ZOOM = window.matchMedia('(max-aspect-ratio: 1/1)').matches ? 1.6 : 1;
+        return Math.round(Math.min(1, Math.min(w * PORTRAIT_ZOOM, h * 2392 / 1209) / 1920) * 1000) / 1000;
     }
     function applyScale() {
         curS = computeScale();

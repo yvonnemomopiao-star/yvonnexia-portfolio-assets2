@@ -390,10 +390,16 @@
         /* 机器人投影放在标题前面（2026-12-10 用户要求），仍在可点的链接层下面 */
         #home.hero-v2 .hero-shadow { z-index: 33; }
         .hero-cover-links .hero-headline--chapters > a:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
-        /* 竖屏版面（手机、iPad 竖屏等，宽高比 ≤ 4:5）：同样的元素重新按版面宽度排，标题围绕屏幕中心（机器人的位置）。
+        /* 平板竖屏等（宽高比 3:5 ~ 1:1）：沿用电脑版式和「字 : 机器人」比例（2026-12-11 用户要求），
+           但版面放大到 1.6 倍屏宽：两侧本来就是空的，裁掉后标题能占满约九成屏宽。⚠ 和 hero-robot-track.js 的 PORTRAIT_ZOOM 一致 */
+        @media (max-aspect-ratio: 1/1) {
+            .hero-cover__box,
+            .hero-cover-links { width: min(160vw, calc(100vh * 2392 / 1209)); }
+        }
+        /* 竖屏版面（手机，宽高比 ≤ 3:5；iPad 竖屏按用户要求沿用电脑版式和比例）：同样的元素重新按版面宽度排，标题围绕屏幕中心（机器人的位置）。
            版面宽度最多 60% 屏高，平板竖屏也能整套放进一屏；机器人缩放由 hero-robot-track.js 按同一个宽度算，
            ⚠ 这里的条件要和 hero-robot-track.js 里的 STACKED 保持一致。 */
-        @media (max-aspect-ratio: 4/5) {
+        @media (max-aspect-ratio: 3/5) {
             .hero-cover__box,
             .hero-cover-links { width: min(100%, 60vh); height: 100%; aspect-ratio: auto; }
             /* 2026-12-11 用户：手机机器人缩小（0.75 → 0.6，见 hero-robot-track.js），标题放大；版面宽度上限 50vh → 60vh，iPad 竖屏的字更大 */
