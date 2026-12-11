@@ -437,6 +437,10 @@
         /* 机器人上下偏移不用整体平移画布（那样右下角的 Built with Spline 标志也会跟着上去）：
            把画布顶边往上加长 2 × 偏移，画布中心就上移 1 × 偏移，底边仍贴着屏幕底 */
         #home.hero-v2 .hero-spline-stage { top: calc(2 * var(--robot-oy)); }
+        /* 手机：左右也用「加长画布」代替平移（左边加长 2×19px×s），上下的 5.5px 校正也改成调画布顶边；Built with Spline 标志离右边和底边一样远（各 20px，用户 2026-12-11） */
+        @media (max-aspect-ratio: 3/5) {
+            #home.hero-v2 .hero-spline-stage { left: calc(-38px * var(--robot-s)); top: calc(2 * var(--robot-oy) + 11px * var(--robot-s)); transform: none; }
+        }
         /* 机器人投影：桌面原值 250px / 320px，随机器人缩放 */
         .hero-shadow__img { margin-top: calc(250px * var(--robot-s)); width: calc(320px * var(--robot-s)); }
 
