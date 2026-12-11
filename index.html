@@ -491,8 +491,6 @@
         #backToTop {
             --nav-glass-bg: rgba(236, 234, 253, .42);   /* 2026-12-11 用户：已有模糊，底色再通透些（原 .6） */
             --nav-glass-border: rgba(178, 184, 248, .3);   /* 2026-12-11 分割线减弱（原 .5） */
-            /* 下拉菜单面板单独用更实的底色：导航条变透明后，面板后面的机器人和大标题会透出来，像残留的字 */
-            --nav-panel-bg: rgba(246, 245, 255, .88);
             --nav-glass-shadow: none;
             --nav-icon-color: #5a5478;
             --nav-icon-hover: var(--c-brand-ink);
@@ -500,7 +498,6 @@
         #nav-dark,
         #backToTop[data-theme="dark"] {
             --nav-glass-bg: rgba(10, 10, 10, .5);   /* 原 .7，同上 */
-            --nav-panel-bg: rgba(14, 14, 18, .9);
             --nav-glass-border: rgba(255, 255, 255, .1);
             --nav-glass-shadow: 0 4px 30px rgba(0, 0, 0, .5);
             --nav-icon-color: #9ca3af;
@@ -511,7 +508,7 @@
         #nav-light { transition: --nav-glass-bg .3s; }
         #nav-light.nav-on-hero {
             --nav-glass-bg: rgba(200, 200, 242, .12);
-            --nav-glass-border: rgba(255, 255, 255, .22);   /* 分割线减弱（原 .5，用户觉得突兀） */
+            --nav-glass-border: rgba(103, 51, 234, .14);   /* 分割线不用白色（用户），改淡紫（原白 .5） */
         }
         /* 导航文字颜色对比版：?nav=white（和标题同白）/ ?nav=ink（深紫）。默认保持原来的灰紫。只在首屏上生效 */
         #nav-light.nav-on-hero.nav-white nav > a:not([aria-current]),
@@ -554,8 +551,13 @@
             z-index: -1;
             pointer-events: none;
         }
-        .portfolio-nav-panel { background: var(--nav-panel-bg, var(--nav-glass-bg)) !important; }
-        #nav-light .portfolio-nav-panel .border-gray-100 { border-color: rgba(103, 51, 234, .12); }   /* 面板变浅后，分组标题下的线用淡紫，不然看不见 */
+        /* 2026-12-11 用户：下拉面板保持通透底色，只提高文字识别度；分割线不用白色，改淡紫 */
+        #nav-light .portfolio-nav-panel .border-gray-100 { border-color: rgba(103, 51, 234, .16); }
+        #nav-light .portfolio-nav-panel h4,
+        #nav-light .portfolio-nav-panel .text-gray-500 { color: #4a4470; }
+        #nav-light .portfolio-nav-panel .text-gray-400 { color: #6a6490; }
+        #nav-light .portfolio-nav-panel .text-gray-800,
+        #nav-light .portfolio-nav-panel .text-gray-900 { color: #1f1b3a; }
         .site-nav::before,
         .portfolio-nav-panel,
         #backToTop {
