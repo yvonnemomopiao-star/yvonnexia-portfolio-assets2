@@ -229,8 +229,10 @@
             /* --robot-dx / --robot-dy 由 hero-robot-track.js 每帧写入（跟着 3D 机器人移动），读不到时为 0 */
             --robot-dx: 0px;
             --robot-dy: 0px;
+            /* --robot-oy：机器人整体上下偏移（手机版上移，见竖屏版面） */
+            --robot-oy: 0px;
             --robot-x: calc(50% + var(--robot-dx));
-            --robot-y: calc(50% + var(--robot-dy));
+            --robot-y: calc(50% + var(--robot-oy) + var(--robot-dy));
             /* --robot-s：机器人缩放（2026-12-11）。由 hero-robot-track.js 按版面宽度算出并同步给 Spline 相机缩放，
                这样机器人和标题始终同比例：桌面 1920 宽及以上 = 1（保持原样），更窄的桌面/平板横屏等比缩小；
                竖屏版面（手机、iPad 竖屏）以 390 宽手机 = 0.75 为基准按版面宽度缩放。挖空、外发光、投影都跟着它走。 */
@@ -413,9 +415,12 @@
             /* 2026-12-11 用户：手机机器人缩小（0.75 → 0.6，见 hero-robot-track.js），标题放大；版面宽度上限 50vh → 60vh，iPad 竖屏的字更大 */
             /* 日期行贴近导航栏（导航高约 57px，2026-12-11 用户要求上移）；DESIGNED BY 下移一点，和 PORTFOLIO 拉开 */
             .hero-dateline { top: 72px; width: 90cqw; font-size: 2.5cqw; letter-spacing: .1em; }
-            .hero-wordmark { top: calc(50% - 63.5cqw); width: 90cqw; }
-            .hero-headline--by { top: calc(50% - 40.5cqw); font-size: 9.5cqw; }
-            .hero-headline--chapters { top: calc(50% - 28cqw); font-size: 21cqw; }
+            /* 2026-12-11 按用户手机参考图：机器人 0.6 → 0.54、整组（机器人 + 标题）上移约 1/6 屏宽，标题再放大，投影往下 */
+            #home.hero-v2 { --robot-oy: -16.7vw; }
+            .hero-wordmark { top: calc(50% - 16.7vw - 54.6cqw); width: 96cqw; }
+            .hero-headline--by { top: calc(50% - 16.7vw - 32.6cqw); font-size: 11cqw; }
+            .hero-headline--chapters { top: calc(50% - 16.7vw - 21.3cqw); font-size: 22.5cqw; }
+            #home .hero-shadow__img { margin-top: calc(var(--hero-shadow-k, 250px) * var(--robot-s) + var(--robot-oy)); }
         }
 
         /* The Spline scene renders the robot right of centre; pull it back onto the page axis
@@ -424,7 +429,7 @@
         /* 2026-12-10 实测（5 种窗口比例，含方形）：Spline 里机器人中心固定在画布中心 右 19px、上 5.5px，
            是固定像素、不随窗口变（之前按 vw 挪，方形窗口就对不齐）。手机上画布 ×0.75，偏移也 ×0.75。
            舞台反向挪回去后，机器人在任何窗口都绝对居中（50% / 50%）。 */
-        .hero-spline-stage { transform: translate(calc(-19px * var(--robot-s)), calc(5.5px * var(--robot-s))); }
+        .hero-spline-stage { transform: translate(calc(-19px * var(--robot-s)), calc(5.5px * var(--robot-s) + var(--robot-oy))); }
         /* 机器人投影：桌面原值 250px / 320px，随机器人缩放 */
         .hero-shadow__img { margin-top: calc(250px * var(--robot-s)); width: calc(320px * var(--robot-s)); }
 
