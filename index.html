@@ -189,6 +189,15 @@
                 mask-image: radial-gradient(ellipse 38% 29% at 50% 54%, transparent 0 80%, #000 100%);
             }
         }
+        /* 新版首页：纸纹留空改成跟着机器人的正圆（2026-12-11）。
+           原来按屏幕百分比画椭圆：桌面 1920×1080 下约是半径 1.85 倍球、圆心比球低 0.24 倍球；
+           手机竖屏同样的百分比变成又窄又高的椭圆，比球还窄，球左右两侧会盖上纸纹，和桌面不一致。
+           现在直接用 --robot-r（手机已是 0.75 倍）和 --robot-x / --robot-y，任何窗口都是同一个比例，还会跟着机器人移动。 */
+        #home.hero-v2::before {
+            --grain-clear: radial-gradient(circle calc(var(--robot-r) * 1.85) at var(--robot-x) calc(var(--robot-y) + var(--robot-r) * .24), transparent 0 80%, #000 100%);
+            -webkit-mask-image: var(--grain-clear);
+            mask-image: var(--grain-clear);
+        }
         #home::after {
             content: "";
             position: absolute;
@@ -222,8 +231,12 @@
             --robot-dy: 0px;
             --robot-x: calc(50% + var(--robot-dx));
             --robot-y: calc(50% + var(--robot-dy));
-            --robot-r: 178px;
-            --robot-hole: 179px;
+            /* --robot-s：机器人缩放（2026-12-11）。由 hero-robot-track.js 按版面宽度算出并同步给 Spline 相机缩放，
+               这样机器人和标题始终同比例：桌面 1920 宽及以上 = 1（保持原样），更窄的桌面/平板横屏等比缩小；
+               竖屏版面（手机、iPad 竖屏）以 390 宽手机 = 0.75 为基准按版面宽度缩放。挖空、外发光、投影都跟着它走。 */
+            --robot-s: 1;
+            --robot-r: calc(178px * var(--robot-s));
+            --robot-hole: calc(var(--robot-r) + 1px);
             /* 挖空边缘的柔边宽度（往圆内羽化，2026-12-10 用户要一点点柔边） */
             --robot-feather: 1px;
             --robot-core: .88;
@@ -282,8 +295,8 @@
             /* 机器人不再额外压暗（2026-12-10 用户反馈比以前偏紫）：叠色只压背景，机器人只保留旧版那层薰衣草染色。
                圆心跟着 hero-robot-track.js 移动，所以可以贴着球边。 */
             /* 按机器人真实大小（--robot-r）留空，和挖空半径脱钩：挖空调小时球里不会多出一圈边，看起来像两个机器人 */
-            -webkit-mask-image: radial-gradient(circle calc(var(--robot-r) + 4px) at var(--robot-x) var(--robot-y), transparent 97%, #000 100%);
-            mask-image: radial-gradient(circle calc(var(--robot-r) + 4px) at var(--robot-x) var(--robot-y), transparent 97%, #000 100%);
+            -webkit-mask-image: radial-gradient(circle calc(var(--robot-r) * 1.0225) at var(--robot-x) var(--robot-y), transparent 97%, #000 100%);
+            mask-image: radial-gradient(circle calc(var(--robot-r) * 1.0225) at var(--robot-x) var(--robot-y), transparent 97%, #000 100%);
         }
         /* 机器人外发光 #ABA3C3：从球的边缘往外 155px（稿子里，≈ 12.8% 屏高） */
         .hero-robot-glow {
@@ -377,12 +390,12 @@
         /* 机器人投影放在标题前面（2026-12-10 用户要求），仍在可点的链接层下面 */
         #home.hero-v2 .hero-shadow { z-index: 33; }
         .hero-cover-links .hero-headline--chapters > a:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
-        /* 手机竖屏：同样的元素重新按屏宽排，标题围绕屏幕中心（机器人的位置） */
-        @media (max-width: 767px) {
+        /* 竖屏版面（手机、iPad 竖屏等，宽高比 ≤ 4:5）：同样的元素重新按版面宽度排，标题围绕屏幕中心（机器人的位置）。
+           版面宽度最多半个屏高，平板竖屏也能整套放进一屏；机器人缩放由 hero-robot-track.js 按同一个宽度算，
+           ⚠ 这里的条件要和 hero-robot-track.js 里的 STACKED 保持一致。 */
+        @media (max-aspect-ratio: 4/5) {
             .hero-cover__box,
-            .hero-cover-links { width: 100%; height: 100%; aspect-ratio: auto; }
-            /* 手机上 Spline 画布放大到 133% 再缩到 0.75，机器人也是 0.75 倍；舞台往左挪 4.2vw */
-            #home.hero-v2 { --robot-r: 135px; --robot-hole: 136px; }
+            .hero-cover-links { width: min(100%, 50vh); height: 100%; aspect-ratio: auto; }
             .hero-dateline { top: calc(50% - 72cqw); width: 86cqw; font-size: 2.3cqw; letter-spacing: .1em; }
             .hero-wordmark { top: calc(50% - 65cqw); width: 84cqw; }
             .hero-headline--by { top: calc(50% - 45.7cqw); font-size: 8.5cqw; }
@@ -395,10 +408,9 @@
         /* 2026-12-10 实测（5 种窗口比例，含方形）：Spline 里机器人中心固定在画布中心 右 19px、上 5.5px，
            是固定像素、不随窗口变（之前按 vw 挪，方形窗口就对不齐）。手机上画布 ×0.75，偏移也 ×0.75。
            舞台反向挪回去后，机器人在任何窗口都绝对居中（50% / 50%）。 */
-        .hero-spline-stage { transform: translate(-19px, 5.5px); }
-        @media (max-width: 767px) {
-            .hero-spline-stage { transform: translate(-14.25px, 4.1px); }
-        }
+        .hero-spline-stage { transform: translate(calc(-19px * var(--robot-s)), calc(5.5px * var(--robot-s))); }
+        /* 机器人投影：桌面原值 250px / 320px，随机器人缩放 */
+        .hero-shadow__img { margin-top: calc(250px * var(--robot-s)); width: calc(320px * var(--robot-s)); }
 
         .hero-scroll-cue {
             position: absolute;
@@ -1793,7 +1805,7 @@
                 data-ripple-refraction="2" data-ripple-rain="0" data-ripple-outline="0" data-ripple-hot-weight="700"
                 data-ripple-color="#ffffff" data-ripple-crest="#ffffff" data-ripple-trough="#9b52ff" data-ripple-outline-color="#3c2896">
                 <div class="hero-spline-stage absolute inset-0 z-10 flex items-center justify-center overflow-hidden">
-                    <div class="w-[133.33vw] h-[133.33vh] transform scale-[0.75] md:w-full md:h-full md:scale-100 transition-all duration-500 origin-center flex-shrink-0">
+                    <div class="w-full h-full flex-shrink-0">
                         <spline-viewer id="heroSpline" url="https://prod.spline.design/H6Meq4gTrZiEzdr5/scene.splinecode" class="w-full h-full"></spline-viewer>
                     </div>
                     <!-- 机器人会吞掉鼠标滚轮，导致鼠标停在首屏时页面滚不动：在滚轮到达机器人之前截住，让页面正常滚动 -->
@@ -1846,7 +1858,7 @@
                 </div>
 
                 <div class="hero-shadow absolute top-1/2 left-1/2 -translate-x-1/2 z-20 pointer-events-none">
-                    <img src="https://res.cloudinary.com/duzkdvaki/image/upload/q_auto/f_auto/v1775996070/shadow_hfjl7k.png" fetchpriority="high" class="mt-[150px] md:mt-[250px] w-64 md:w-[320px] opacity-80 blur-md mix-blend-multiply">
+                    <img src="https://res.cloudinary.com/duzkdvaki/image/upload/q_auto/f_auto/v1775996070/shadow_hfjl7k.png" fetchpriority="high" class="hero-shadow__img opacity-80 blur-md mix-blend-multiply">
                 </div>
 
                 <a href="#work-chapters" class="hero-scroll-cue" aria-label="浏览作品章节目录">

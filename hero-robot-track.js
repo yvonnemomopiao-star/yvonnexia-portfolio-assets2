@@ -1,7 +1,9 @@
 /* 首页机器人动态遮罩：让标题挖空、机器人外发光跟着 3D 机器人走。
    机器人跟随鼠标时，其实是 Spline 里的正交相机在绕着它转，所以屏幕上的位移和相机位置成正比。
    2026-12-10 在 1920×1080 下实测：相机 x 每 +100 → 机器人往左 6.5px；相机 y 每 +100 → 往下 7.2px。
-   每帧读相机位置，写成 --robot-dx / --robot-dy（px）。读不到 Spline 时保持 0，不影响页面。 */
+   每帧读相机位置，写成 --robot-dx / --robot-dy（px）。读不到 Spline 时保持 0，不影响页面。
+   2026-12-11 机器人缩放：Spline 里机器人是固定像素，标题却按版面宽度缩放，窄屏（iPad、小笔记本）上机器人会盖住标题。
+   这里按版面宽度算出缩放 s，写成 --robot-s（挖空、外发光、投影都用它），并用 Spline 的 setZoom(s) 让机器人本身同比例缩放。 */
 (function () {
     var home = document.getElementById('home');
     var viewer = document.getElementById('heroSpline');
@@ -31,12 +33,35 @@
         }
         return null;
     }
-    function scale() { return window.matchMedia('(max-width: 767px)').matches ? 0.75 : 1; }
+    // ⚠ 和 index.html 里竖屏版面的 @media 条件保持一致
+    var STACKED = '(max-aspect-ratio: 4/5)';
+    var curS = 1, appliedZoom = null;
+    // Spline 场景默认相机缩放约 0.949（setZoom(1) 时外层球半径 187.5px，默认 178px，2026-12-11 实测），
+    // 所以 setZoom(ZOOM_BASE × s) 才是「原样 × s」
+    var ZOOM_BASE = 178 / 187.5;
+    // 版面宽度 → 机器人缩放
+    //   横屏版面：版面 = min(屏宽, 屏高 × 2392/1209)，1920 宽 = 1（更宽保持 1，用户在大屏上调好的样子不变）
+    //   竖屏版面：版面 = min(屏宽, 半个屏高)，390 宽手机 = 0.75（原手机版大小）
+    function computeScale() {
+        var w = window.innerWidth, h = home.clientHeight || window.innerHeight;
+        if (!home.classList.contains('hero-v2')) return window.matchMedia('(max-width: 767px)').matches ? 0.75 : 1;
+        if (window.matchMedia(STACKED).matches) return Math.round(0.75 * Math.min(w, h * 0.5) / 390 * 1000) / 1000;
+        return Math.round(Math.min(1, Math.min(w, h * 2392 / 1209) / 1920) * 1000) / 1000;
+    }
+    function applyScale() {
+        curS = computeScale();
+        home.style.setProperty('--robot-s', curS);
+        // 只在场景加载好（找到相机）之后才设缩放，太早设会被场景加载覆盖
+        var app = viewer._spline;
+        if (cam && app && app.setZoom && appliedZoom !== curS) { app.setZoom(ZOOM_BASE * curS); appliedZoom = curS; }
+    }
+    function scale() { return curS; }
 
     function tick() {
         if (!cam) {
             cam = findCamera();
             if (!cam) { if (++tries < 1800) requestAnimationFrame(tick); return; }
+            applyScale();   // Spline 刚加载好：把缩放同步给相机
         }
         if (home.classList.contains('hero-v2') && home.getBoundingClientRect().bottom > 0) {
             var p = cam.position, s = scale();
@@ -49,7 +74,8 @@
         }
         requestAnimationFrame(tick);
     }
+    applyScale();
     publish();
-    window.addEventListener('resize', publish, { passive: true });
+    window.addEventListener('resize', function () { applyScale(); publish(); }, { passive: true });
     requestAnimationFrame(tick);
 })();

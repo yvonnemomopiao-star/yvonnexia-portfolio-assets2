@@ -41,7 +41,7 @@
       function () { return 50; },
       function (v) { home.style.setProperty('--robot-x', 'calc(' + v + '% + var(--robot-dx))'); }],
     ['robotHole', '标题在机器人处挖空的半径（px，发光从这里开始）', 100, 400, 1,
-      function () { return cssNum('--robot-hole', 181); },
+      function () { return window.heroRobot ? window.heroRobot.r : 179; },
       function (v) { home.style.setProperty('--robot-hole', v + 'px'); }],
     ['robotFeather', '挖空边缘柔边（px）', 0, 40, 1,
       function () { return cssNum('--robot-feather', 8); },
