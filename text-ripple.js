@@ -48,7 +48,7 @@
 
   // 默认文字：取自这个作品集自己的项目名和关键词（简历文案，保持不变）
   var TEXT = ds.rippleText ||
-    'XIA YIJING portfolio 2026. AIGC visual architect. Concept design for the music video If the police arrive: ' +
+    'YVONNE XIA portfolio 2026. AIGC visual architect. Concept design for the music video If the police arrive: ' +
     'volumetric moonlight, cyber-noir, human in the loop. Dark Angel, a cinematic fashion study: high-fashion K-pop aesthetic, ' +
     'dark moonlight, ethereal realism. The Stoic Series: emotional resilience in AIGC storytelling. Cyber-ethereal stage visual ' +
     'and android concept: liquid-chrome fluidity, iridescent porcelain, anisotropic metal, inorganic texture, futuristic digital life. ' +
