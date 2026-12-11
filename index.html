@@ -1182,6 +1182,23 @@
             letter-spacing: 0;
             transition: filter .32s ease, opacity .32s ease;
         }
+        /* 2026-12-11 用户：目录大字本身带纸纹（和首屏同一张 paper-grain.png）。
+           三层：底层薰衣草 → 纸纹用 overlay 叠上去（中灰不改色，只出颗粒）→ 顶层半透明薰衣草把颗粒冲淡到 --chapter-grain 的强度。
+           再用 background-clip: text 只留在字形里。 */
+        .chapter-directory__title {
+            --chapter-grain: .3;
+            color: var(--c-lilac);
+            background-image:
+                linear-gradient(rgb(178 184 248 / calc(1 - var(--chapter-grain))), rgb(178 184 248 / calc(1 - var(--chapter-grain)))),
+                url("assets/paper-grain.png"),
+                linear-gradient(var(--c-lilac), var(--c-lilac));
+            background-size: auto, 256px 256px, auto;
+            background-repeat: repeat;
+            background-blend-mode: normal, overlay, normal;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
         .chapter-directory__detail {
             position: absolute;
             inset: 0;
