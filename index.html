@@ -390,7 +390,8 @@
             border-radius: .05em;
         }
         /* 机器人投影放在标题前面（2026-12-10 用户要求），仍在可点的链接层下面 */
-        #home.hero-v2 .hero-shadow { z-index: 33; }
+        /* 投影用正片叠底：放在容器上（容器有 transform，单独给 img 设的话只和空容器混合，等于没叠） */
+        #home.hero-v2 .hero-shadow { z-index: 33; mix-blend-mode: multiply; }
         .hero-cover-links .hero-headline--chapters > a:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
         /* 平板竖屏等（宽高比 3:5 ~ 1:1）：沿用电脑版式和「字 : 机器人」比例（2026-12-11 用户要求），
            但版面放大到 1.95 倍屏宽：两侧本来就是空的，裁掉后标题更大。⚠ 和 hero-robot-track.js 的 PORTRAIT_ZOOM 一致 */
@@ -420,6 +421,9 @@
             .hero-wordmark { top: calc(50% - 16.7vw - 54.6cqw); width: 96cqw; }
             .hero-headline--by { top: calc(50% - 16.7vw - 32.6cqw); font-size: 11cqw; }
             .hero-headline--chapters { top: calc(50% - 16.7vw - 21.3cqw); font-size: 22.5cqw; }
+            /* 章节标题放大后，最宽一行的原始宽度（压扁前）超过屏宽，margin:auto 失效会靠左、看起来偏右：改成按中心对齐 */
+            .hero-headline--chapters > span,
+            .hero-cover-links .hero-headline--chapters > a { margin: 0; position: relative; left: 50%; transform: translateX(-50%) scaleX(.86); }
             #home .hero-shadow__img { margin-top: calc(var(--hero-shadow-k, 250px) * var(--robot-s) + var(--robot-oy)); }
         }
 
@@ -985,6 +989,17 @@
         .project-compare-frame input[type="range"] {
             touch-action: pan-y;
         }
+        /* 项目 01 白模对比图是竖图（1687×2123）：平板及以上按原图比例显示，不再被拉成宽屏裁掉（2026-12-11）。
+           宽度最多 85% 屏高对应的宽度，整张图一屏能看完；在所在栏里居中 */
+        @media (min-width: 768px) {
+            .project-compare-frame {
+                height: auto !important;
+                min-height: 0 !important;
+                aspect-ratio: 1687 / 2123;
+                width: min(100%, calc(85vh * 1687 / 2123));
+                margin-inline: auto;
+            }
+        }
 
         /* 作品集长页面右下角悬浮快捷目录 */
         .portfolio-floating-toc {
@@ -1301,17 +1316,17 @@
         .veyra-process__pair img { display: block; width: 100%; aspect-ratio: 1440 / 921; object-fit: cover; object-position: top left; border-radius: 8px; border: 1px solid rgba(255,255,255,.1); }
         .veyra-process__pair figcaption { margin-top: 10px; color: #9ca3af; font-size: 13px; line-height: 1.6; }
         .veyra-process__pair figcaption b { color: #fff; margin-right: 8px; }
-        .veyra-process__why { margin: 16px 0 0; padding-left: 14px; border-left: 2px solid #fb6a3c; color: #d1d5db; font-size: 14px; line-height: 1.7; }
-        .veyra-process__why b { color: #fb6a3c; margin-right: 10px; }
+        .veyra-process__why { margin: 16px 0 0; padding-left: 14px; border-left: 2px solid var(--c-brand-soft); color: #d1d5db; font-size: 14px; line-height: 1.7; }
+        .veyra-process__why b { color: var(--c-brand-soft); margin-right: 10px; }
         .veyra-process__sub { color: #d1d5db; font-size: 14px; margin: 0 0 12px; }
         .veyra-process__colors { margin: 0 0 28px; }
         .veyra-process__swatches { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 12px; }
         .veyra-process__swatches figure { margin: 0; }
         .veyra-process__swatches img { display: block; width: 100%; aspect-ratio: 1496 / 642; object-fit: cover; object-position: top left; border-radius: 6px; border: 1px solid rgba(255,255,255,.1); }
-        .veyra-process__swatches .is-chosen img { border-color: #fb6a3c; }
+        .veyra-process__swatches .is-chosen img { border-color: var(--c-brand-soft); }
         .veyra-process__swatches figcaption { margin-top: 8px; color: #9ca3af; font-size: 12px; line-height: 1.5; }
         .veyra-process__swatches figcaption b { color: #fff; margin-right: 6px; }
-        .veyra-process__swatches .is-chosen figcaption { color: #fb6a3c; }
+        .veyra-process__swatches .is-chosen figcaption { color: var(--c-brand-soft); }
         @media (max-width: 767px) {
             .veyra-process__swatches { grid-template-columns: 1fr 1fr; }
             .veyra-process__steps { grid-template-columns: 1fr; gap: 0; border: 1px solid rgba(255,255,255,.1); border-radius: 8px; }
