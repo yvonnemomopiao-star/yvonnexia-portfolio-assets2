@@ -489,7 +489,7 @@
         /* Keep the header glass on a sibling layer so dropdowns can blur the page. */
         #nav-light,
         #backToTop {
-            --nav-glass-bg: rgba(236, 234, 253, .6);
+            --nav-glass-bg: rgba(236, 234, 253, .42);   /* 2026-12-11 用户：已有模糊，底色再通透些（原 .6） */
             --nav-glass-border: rgba(178, 184, 248, .5);
             --nav-glass-shadow: none;
             --nav-icon-color: #5a5478;
@@ -497,7 +497,7 @@
         }
         #nav-dark,
         #backToTop[data-theme="dark"] {
-            --nav-glass-bg: rgba(10, 10, 10, .7);
+            --nav-glass-bg: rgba(10, 10, 10, .5);   /* 原 .7，同上 */
             --nav-glass-border: rgba(255, 255, 255, .1);
             --nav-glass-shadow: 0 4px 30px rgba(0, 0, 0, .5);
             --nav-icon-color: #9ca3af;
