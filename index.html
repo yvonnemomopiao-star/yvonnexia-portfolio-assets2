@@ -979,11 +979,12 @@
             background: radial-gradient(closest-side, rgba(103, 51, 234, .32), rgba(245, 158, 11, .08) 60%, transparent);
             filter: blur(40px);
         }
-        /* 2026-12-11：SVG 模糊滤镜不能和渐变文字（background-clip:text）放在同一个元素上，
-           部分 Windows / 显卡上数字会整段消失，只剩 %。滤镜放在外层，动画结束后去掉。 */
+        /* 2026-12-11：数字原来是渐变文字（透明字色 + background-clip:text），用户的 Windows 浏览器上画不出来
+           （选中才看得到字），改成实色 #e5e7eb；模糊滤镜放在外层，动画结束后去掉。 */
         .speeding-lens { display: inline-block; }
         .speeding-metric {
             display: inline-block;
+            color: #e5e7eb;
             min-inline-size: 4ch;
             text-align: right;
             font-variant-numeric: tabular-nums;
@@ -2386,7 +2387,7 @@
                                             <div class="bg-[#151515] p-6 flex flex-col justify-center relative overflow-hidden">
                                                 <p class="text-[10px] text-gray-500 uppercase tracking-[0.2em] mb-2 font-semibold">Click-Through Rate</p>
                                                 <div class="flex items-baseline gap-1 mb-1">
-                                                    <span class="speeding-lens" data-speeding-wrap="ctr" style="filter: url(#speeding-metric-ctr)"><span class="speeding-metric text-4xl md:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-br from-white to-gray-500 tracking-tighter" data-speeding-value="215" data-speeding-prefix="+" data-speeding-filter="ctr" aria-label="+215">+215</span></span>
+                                                    <span class="speeding-lens" data-speeding-wrap="ctr" style="filter: url(#speeding-metric-ctr)"><span class="speeding-metric text-4xl md:text-5xl font-black tracking-tighter" data-speeding-value="215" data-speeding-prefix="+" data-speeding-filter="ctr" aria-label="+215">+215</span></span>
                                                     <span class="text-xl text-gray-600 font-medium">%</span>
                                                 </div>
                                                 <p class="text-[10px] md:text-[11px] text-gray-500 mt-1">点击率高于常规偶像素材</p>
@@ -2394,7 +2395,7 @@
                                             <div class="bg-[#151515] p-6 flex flex-col justify-center relative overflow-hidden">
                                                 <p class="text-[10px] text-gray-500 uppercase tracking-[0.2em] mb-2 font-semibold">5s Skip Rate</p>
                                                 <div class="flex items-baseline gap-1 mb-1">
-                                                    <span class="speeding-lens" data-speeding-wrap="skip" style="filter: url(#speeding-metric-skip)"><span class="speeding-metric text-4xl md:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-br from-white to-gray-500 tracking-tighter" data-speeding-value="35" data-speeding-prefix="-" data-speeding-filter="skip" aria-label="-35">-35</span></span>
+                                                    <span class="speeding-lens" data-speeding-wrap="skip" style="filter: url(#speeding-metric-skip)"><span class="speeding-metric text-4xl md:text-5xl font-black tracking-tighter" data-speeding-value="35" data-speeding-prefix="-" data-speeding-filter="skip" aria-label="-35">-35</span></span>
                                                     <span class="text-xl text-gray-600 font-medium">%</span>
                                                 </div>
                                                 <p class="text-[10px] md:text-[11px] text-gray-500 mt-1">强效视觉 Hook 降低前 5 秒跳过率</p>
