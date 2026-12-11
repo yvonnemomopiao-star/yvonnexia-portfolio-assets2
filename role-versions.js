@@ -24,8 +24,8 @@
 
     var ROLE_VERSIONS = {
         aigc: {
-            pageTitle: 'Yijing Xia · AI Content & Visual Design',
-            signature: 'AI VISUAL BY YIJING XIA',
+            pageTitle: 'Yvonne (Yijing) Xia · AI Content & Visual Design',
+            signature: 'AI VISUAL BY YVONNE XIA',
             summary: [
                 '视觉设计师，做过 K-pop 娱乐、游戏原画和日本动画场景美术，审美把控扎实，能适配多种视觉风格。',
                 '近两年专注把 AI 用进真实的内容生产：从 MV 概念、宣发物料到海外投流广告，用「AI 生成 + 3D（Blender）辅助 + 人工精修」的流程稳定交付商用画面；也训练专属 LoRA 保证风格一致，并用 AI 编程工具自建 AIGC 工作台，把零散的生成步骤整理成可复用的流程。'
@@ -43,8 +43,8 @@
             }
         },
         ui: {
-            pageTitle: 'Yijing Xia · UI / Product Design',
-            signature: 'UI DESIGN BY YIJING XIA',
+            pageTitle: 'Yvonne (Yijing) Xia · UI / Product Design',
+            signature: 'UI DESIGN BY YVONNE XIA',
             summary: [
                 '视觉设计师出身，做过游戏原画、K-pop 视觉和上线 App 的图标设计。现在借助 AI 编程工具独立做产品，从写规格文档、搭框架，到界面精修和设计验收都自己完成。',
                 '我的 UI 流程：先用 vibe coding 搭出可运行的原型并锁定整体框架，再把样式剥成灰稿、导出到 Figma 精修，最后用自己整理的风格提取 skill 把视觉风格还原回代码。正在开发的 Veyra 就是这样做出来的。'
