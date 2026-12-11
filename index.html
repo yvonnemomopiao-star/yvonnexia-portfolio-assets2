@@ -522,7 +522,7 @@
         }
         #nav-light nav > a,
         #nav-light .portfolio-nav-trigger {
-            color: #3d3760;   /* 2026-12-11 加深（原 #5a5478），浅紫底上更好认 */
+            color: #4b4a5e;   /* 2026-12-11 加深（原 #5a5478），复用站内正文色 body */
         }
         #nav-light nav > a:hover,
         #nav-light .portfolio-nav-group:hover > .portfolio-nav-trigger {
@@ -554,10 +554,11 @@
         /* 2026-12-11 用户：下拉面板保持通透底色，只提高文字识别度；分割线不用白色，改淡紫 */
         #nav-light .portfolio-nav-panel .border-gray-100 { border-color: rgba(103, 51, 234, .16); }
         #nav-light .portfolio-nav-panel h4,
-        #nav-light .portfolio-nav-panel .text-gray-500 { color: #4a4470; }
-        #nav-light .portfolio-nav-panel .text-gray-400 { color: #6a6490; }
+        #nav-light .portfolio-nav-panel .text-gray-500 { color: #4b4a5e; }   /* 正文色 body */
+        #nav-light .portfolio-nav-panel .text-gray-400 { color: #6b6a80; }   /* 次要色 muted */
         #nav-light .portfolio-nav-panel .text-gray-800,
-        #nav-light .portfolio-nav-panel .text-gray-900 { color: #1f1b3a; }
+        #nav-light .portfolio-nav-panel .text-gray-900 { color: #1f1d2e; }   /* 标题色 ink */
+        #nav-light .portfolio-nav-panel .bg-gray-300 { background-color: var(--c-brand-soft); }   /* 分组圆点，和 ✦ 标记同色 */
         .site-nav::before,
         .portfolio-nav-panel,
         #backToTop {
