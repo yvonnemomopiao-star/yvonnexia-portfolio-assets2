@@ -1187,21 +1187,22 @@
             transition: filter .32s ease, opacity .32s ease;
         }
         /* 2026-12-11 用户：目录大字本身带纸纹（和首屏同一张 paper-grain.png）。
-           三层：底层薰衣草 → 纸纹用 overlay 叠上去（中灰不改色，只出颗粒）→ 顶层半透明薰衣草把颗粒冲淡到 --chapter-grain 的强度。
-           再用 background-clip: text 只留在字形里。 */
+           字本身是实色薰衣草；纸纹放在 ::after 上，用 overlay 叠到字上，强度 = --chapter-grain。
+           overlay 在近黑的底色上几乎不改色，所以颗粒只在字形里看得到。
+           原来用 background-clip: text 做，用户的 Windows 浏览器画不出来（字整段空白），这样即使纸纹层失效，字也照常显示。 */
         .chapter-directory__title {
             --chapter-grain: .15;
+            position: relative;
             color: var(--c-lilac);
-            background-image:
-                linear-gradient(rgb(178 184 248 / calc(1 - var(--chapter-grain))), rgb(178 184 248 / calc(1 - var(--chapter-grain)))),
-                url("assets/paper-grain.png"),
-                linear-gradient(var(--c-lilac), var(--c-lilac));
-            background-size: auto, 256px 256px, auto;
-            background-repeat: repeat;
-            background-blend-mode: normal, overlay, normal;
-            -webkit-background-clip: text;
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
+        }
+        .chapter-directory__title::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            background: url("assets/paper-grain.png") 0 0 / 256px 256px repeat;
+            mix-blend-mode: overlay;
+            opacity: var(--chapter-grain);
         }
         .chapter-directory__detail {
             position: absolute;
