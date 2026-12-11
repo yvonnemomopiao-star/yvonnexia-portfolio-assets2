@@ -46,8 +46,8 @@
         var w = window.innerWidth, h = home.clientHeight || window.innerHeight;
         if (!home.classList.contains('hero-v2')) return window.matchMedia('(max-width: 767px)').matches ? 0.75 : 1;
         if (window.matchMedia(STACKED).matches) return Math.round(0.6 * Math.min(w, h * 0.6) / 390 * 1000) / 1000;
-        // 平板竖屏（宽高比 ≤ 1:1，但不是手机）：版面放大到 1.6 倍屏宽，和 index.html 里的 @media (max-aspect-ratio: 1/1) 一致
-        var PORTRAIT_ZOOM = window.matchMedia('(max-aspect-ratio: 1/1)').matches ? 1.6 : 1;
+        // 平板竖屏（宽高比 ≤ 1:1，但不是手机）：版面放大到 1.95 倍屏宽，和 index.html 里的 @media (max-aspect-ratio: 1/1) 一致
+        var PORTRAIT_ZOOM = window.matchMedia('(max-aspect-ratio: 1/1)').matches ? 1.95 : 1;
         return Math.round(Math.min(1, Math.min(w * PORTRAIT_ZOOM, h * 2392 / 1209) / 1920) * 1000) / 1000;
     }
     function applyScale() {

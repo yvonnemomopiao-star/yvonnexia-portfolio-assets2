@@ -391,10 +391,13 @@
         #home.hero-v2 .hero-shadow { z-index: 33; }
         .hero-cover-links .hero-headline--chapters > a:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
         /* 平板竖屏等（宽高比 3:5 ~ 1:1）：沿用电脑版式和「字 : 机器人」比例（2026-12-11 用户要求），
-           但版面放大到 1.6 倍屏宽：两侧本来就是空的，裁掉后标题能占满约九成屏宽。⚠ 和 hero-robot-track.js 的 PORTRAIT_ZOOM 一致 */
+           但版面放大到 1.95 倍屏宽：两侧本来就是空的，裁掉后标题更大。⚠ 和 hero-robot-track.js 的 PORTRAIT_ZOOM 一致 */
         @media (max-aspect-ratio: 1/1) {
+            /* 2026-12-11 按用户 iPad 参考图再放大：1.6 → 1.95 倍屏宽（PORTFOLIO 约占八成屏宽） */
             .hero-cover__box,
-            .hero-cover-links { width: min(160vw, calc(100vh * 2392 / 1209)); }
+            .hero-cover-links { width: min(195vw, calc(100vh * 2392 / 1209)); }
+            /* 日期行贴近导航栏（屏幕顶部往下 88px；版面高 = 50.54cqw），宽度不超过屏宽的 88% */
+            .hero-dateline { top: calc(88px - 50vh + 25.27cqw); width: min(55cqw, 88vw); }
         }
         /* 竖屏版面（手机，宽高比 ≤ 3:5；iPad 竖屏按用户要求沿用电脑版式和比例）：同样的元素重新按版面宽度排，标题围绕屏幕中心（机器人的位置）。
            版面宽度最多 60% 屏高，平板竖屏也能整套放进一屏；机器人缩放由 hero-robot-track.js 按同一个宽度算，
@@ -403,9 +406,10 @@
             .hero-cover__box,
             .hero-cover-links { width: min(100%, 60vh); height: 100%; aspect-ratio: auto; }
             /* 2026-12-11 用户：手机机器人缩小（0.75 → 0.6，见 hero-robot-track.js），标题放大；版面宽度上限 50vh → 60vh，iPad 竖屏的字更大 */
-            .hero-dateline { top: calc(50% - 70.5cqw); width: 90cqw; font-size: 2.5cqw; letter-spacing: .1em; }
+            /* 日期行贴近导航栏（导航高约 57px，2026-12-11 用户要求上移）；DESIGNED BY 下移一点，和 PORTFOLIO 拉开 */
+            .hero-dateline { top: 72px; width: 90cqw; font-size: 2.5cqw; letter-spacing: .1em; }
             .hero-wordmark { top: calc(50% - 63.5cqw); width: 90cqw; }
-            .hero-headline--by { top: calc(50% - 43cqw); font-size: 9.5cqw; }
+            .hero-headline--by { top: calc(50% - 40.5cqw); font-size: 9.5cqw; }
             .hero-headline--chapters { top: calc(50% - 28cqw); font-size: 21cqw; }
         }
 
