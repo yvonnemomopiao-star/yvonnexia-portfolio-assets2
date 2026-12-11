@@ -41,11 +41,11 @@
     var ZOOM_BASE = 178 / 187.5;
     // 版面宽度 → 机器人缩放
     //   横屏版面：版面 = min(屏宽, 屏高 × 2392/1209)，1920 宽 = 1（更宽保持 1，用户在大屏上调好的样子不变）
-    //   竖屏版面：版面 = min(屏宽, 半个屏高)，390 宽手机 = 0.75（原手机版大小）
+    //   竖屏版面：版面 = min(屏宽, 0.6 × 屏高)，390 宽手机 = 0.6（2026-12-11 用户要手机机器人小一点；原来 0.75）
     function computeScale() {
         var w = window.innerWidth, h = home.clientHeight || window.innerHeight;
         if (!home.classList.contains('hero-v2')) return window.matchMedia('(max-width: 767px)').matches ? 0.75 : 1;
-        if (window.matchMedia(STACKED).matches) return Math.round(0.75 * Math.min(w, h * 0.5) / 390 * 1000) / 1000;
+        if (window.matchMedia(STACKED).matches) return Math.round(0.6 * Math.min(w, h * 0.6) / 390 * 1000) / 1000;
         return Math.round(Math.min(1, Math.min(w, h * 2392 / 1209) / 1920) * 1000) / 1000;
     }
     function applyScale() {

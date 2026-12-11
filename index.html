@@ -391,15 +391,16 @@
         #home.hero-v2 .hero-shadow { z-index: 33; }
         .hero-cover-links .hero-headline--chapters > a:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
         /* 竖屏版面（手机、iPad 竖屏等，宽高比 ≤ 4:5）：同样的元素重新按版面宽度排，标题围绕屏幕中心（机器人的位置）。
-           版面宽度最多半个屏高，平板竖屏也能整套放进一屏；机器人缩放由 hero-robot-track.js 按同一个宽度算，
+           版面宽度最多 60% 屏高，平板竖屏也能整套放进一屏；机器人缩放由 hero-robot-track.js 按同一个宽度算，
            ⚠ 这里的条件要和 hero-robot-track.js 里的 STACKED 保持一致。 */
         @media (max-aspect-ratio: 4/5) {
             .hero-cover__box,
-            .hero-cover-links { width: min(100%, 50vh); height: 100%; aspect-ratio: auto; }
-            .hero-dateline { top: calc(50% - 72cqw); width: 86cqw; font-size: 2.3cqw; letter-spacing: .1em; }
-            .hero-wordmark { top: calc(50% - 65cqw); width: 84cqw; }
-            .hero-headline--by { top: calc(50% - 45.7cqw); font-size: 8.5cqw; }
-            .hero-headline--chapters { top: calc(50% - 32.6cqw); font-size: 18cqw; }
+            .hero-cover-links { width: min(100%, 60vh); height: 100%; aspect-ratio: auto; }
+            /* 2026-12-11 用户：手机机器人缩小（0.75 → 0.6，见 hero-robot-track.js），标题放大；版面宽度上限 50vh → 60vh，iPad 竖屏的字更大 */
+            .hero-dateline { top: calc(50% - 70.5cqw); width: 90cqw; font-size: 2.5cqw; letter-spacing: .1em; }
+            .hero-wordmark { top: calc(50% - 63.5cqw); width: 90cqw; }
+            .hero-headline--by { top: calc(50% - 43cqw); font-size: 9.5cqw; }
+            .hero-headline--chapters { top: calc(50% - 28cqw); font-size: 21cqw; }
         }
 
         /* The Spline scene renders the robot right of centre; pull it back onto the page axis
