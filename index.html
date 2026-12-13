@@ -505,7 +505,6 @@
         }
         /* 新版首页：导航压在首屏上时不再叠一层浅色，直接透出（模糊后的）首屏背景，颜色和 BG 同步；
            滚出首屏后恢复原来的浅色玻璃。class 由下面的脚本按滚动位置切换。 */
-        #nav-light { transition: --nav-glass-bg .3s; }
         #nav-light.nav-on-hero {
             --nav-glass-bg: rgba(200, 200, 242, .12);
             --nav-glass-border: rgba(103, 51, 234, .14);   /* 分割线不用白色（用户），改淡紫（原白 .5） */
@@ -618,12 +617,12 @@
             box-shadow: none;
         }
         #nav-light .portfolio-nav-menu a:focus-visible {
-            background-color: #f3f4f6;
+            background-color: rgba(103, 51, 234, .08);
             box-shadow: 0 0 0 2px var(--c-brand);
         }
         #nav-light .portfolio-nav-menu a:focus-visible > div:first-child,
         #nav-light .portfolio-nav-menu a:focus-visible > div:last-child > div:first-child {
-            color: #111827;
+            color: #1f1d2e;
         }
         #nav-dark .portfolio-nav-menu a:focus-visible {
             color: #fff;
@@ -841,18 +840,6 @@
             margin-right: auto;
             color: var(--c-brand);
         }
-        .project-meta-preview {
-            color: var(--c-lilac);
-        }
-        .project-meta-preview > span {
-            transition: color .2s ease;
-        }
-        .project-meta-preview > span:hover {
-            color: var(--c-lilac-200);
-        }
-        .project-meta-preview .project-meta-separator {
-            color: rgba(255, 255, 255, .28);
-        }
         @supports ((-webkit-background-clip: text) or (background-clip: text)) {
             .portfolio-section-gradient {
                 color: transparent !important;
@@ -999,10 +986,6 @@
         }
         .view-active { animation: fadeIn 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) forwards; }
 
-        .vertical-text {
-            writing-mode: vertical-rl;
-            text-orientation: mixed;
-        }
         /* 对比滑块：允许移动端纵向滑屏 */
         .project-compare-frame,
         .project-compare-frame input[type="range"] {
@@ -1020,40 +1003,6 @@
             }
         }
 
-        /* 作品集长页面右下角悬浮快捷目录 */
-        .portfolio-floating-toc {
-            position: fixed;
-            right: 20px;
-            bottom: 30px;
-            z-index: 80;
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-            padding: 8px;
-            background: rgba(17, 17, 17, 0.85);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            border-radius: 16px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-            transition: all 0.3s ease;
-        }
-        .portfolio-floating-toc a {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            padding: 6px 12px;
-            font-size: 11px;
-            font-weight: 600;
-            color: #9ca3af;
-            border-radius: 8px;
-            transition: all 0.2s ease;
-            white-space: nowrap;
-        }
-        .portfolio-floating-toc a:hover {
-            color: #ffffff;
-            background: rgba(103, 51, 234, 0.3);
-        }
         /* Static, monochrome grain sits below content and preserves the base hue. */
         .paper-grain {
             --paper-grain-opacity: .14;
@@ -1128,13 +1077,6 @@
             .about-card__col { display: contents; }
             .about-card #skills { order: -1; }   /* 手机上 AI 技能紧跟在个人总结后面 */
             .skill-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-        }
-        .about-glass-panel {
-            background: rgba(250, 250, 253, .7);
-            -webkit-backdrop-filter: blur(24px) saturate(1.08);
-            backdrop-filter: blur(24px) saturate(1.08);
-            border: 1px solid rgba(229, 231, 235, .5);
-            box-shadow: 0 4px 30px rgba(0, 0, 0, .03);
         }
 
         /* Oversized chapter type recedes behind the sharp hover detail. */
@@ -3371,6 +3313,8 @@
                 }
             }
             window.syncNavigationTheme?.();
+            window.updateNavOnHero?.();
+            requestAnimationFrame(() => window.updateNavOnHero?.());
         }
 
         function throttle(func, limit) {
@@ -3885,6 +3829,8 @@
             }
             window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
             window.addEventListener('resize', update, { passive: true });
+            // 切换首页 / 作品集时页面可能没有滚动（已经在顶部），scroll 事件不会触发，导航会停在上一种底色（2026-12-13 修）
+            window.updateNavOnHero = update;
             update();
         })();
     </script>
