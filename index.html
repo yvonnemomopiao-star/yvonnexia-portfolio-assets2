@@ -1186,23 +1186,19 @@
             letter-spacing: 0;
             transition: filter .32s ease, opacity .32s ease;
         }
-        /* 2026-12-11 用户：目录大字本身带纸纹（和首屏同一张 paper-grain.png）。
-           字本身是实色薰衣草；纸纹放在 ::after 上，用 overlay 叠到字上，强度 = --chapter-grain。
-           overlay 在近黑的底色上几乎不改色，所以颗粒只在字形里看得到。
-           原来用 background-clip: text 做，用户的 Windows 浏览器画不出来（字整段空白），这样即使纸纹层失效，字也照常显示。 */
+        /* 目录大字的纸纹（2026-12-11 用户要，强度约 15%，「只是点缀」）。
+           2026-12-13 改用遮罩：assets/paper-grain-mask.png 是同一张纸纹做成的透明度图（不透明度 86%–100%），
+           用 mask-image 叠在字上，只有字形本身会出颗粒，字外面什么都不画。
+           之前的 background-clip:text 和 mix-blend 两种做法在用户的 Windows 浏览器上分别是「字空白」和「整行灰框」。
+           遮罩不支持时就是干净的实色字。 */
         .chapter-directory__title {
-            --chapter-grain: .15;
-            position: relative;
             color: var(--c-lilac);
-        }
-        .chapter-directory__title::after {
-            content: "";
-            position: absolute;
-            inset: 0;
-            pointer-events: none;
-            background: url("assets/paper-grain.png") 0 0 / 256px 256px repeat;
-            mix-blend-mode: overlay;
-            opacity: var(--chapter-grain);
+            -webkit-mask-image: url("assets/paper-grain-mask.png");
+            mask-image: url("assets/paper-grain-mask.png");
+            -webkit-mask-size: 256px 256px;
+            mask-size: 256px 256px;
+            -webkit-mask-repeat: repeat;
+            mask-repeat: repeat;
         }
         .chapter-directory__detail {
             position: absolute;
