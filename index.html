@@ -493,6 +493,15 @@
             --nav-glass-bg: rgba(200, 200, 242, .12);
             --nav-glass-border: rgba(103, 51, 234, .14);   /* 分割线不用白色（用户），改淡紫（原白 .5） */
         }
+        /* 2026-12-14 用户：导航压在首屏上时文字用接近白色，按设计系统取首屏标题/日期行同一个白 #fff；
+           选中态沿用线上实心紫，分割线粗细和颜色不变（设计系统：线用品牌紫，不用白） */
+        #nav-light.nav-on-hero nav > a:not([aria-current]),
+        #nav-light.nav-on-hero .portfolio-nav-trigger:not([aria-current]) { color: #fff; }
+        #nav-light.nav-on-hero nav > a:not([aria-current]):hover,
+        #nav-light.nav-on-hero .portfolio-nav-group:hover > .portfolio-nav-trigger:not([aria-current]) {
+            color: #fff;
+            background-color: rgba(103, 51, 234, .14);
+        }
         /* Lavender-tinted light navigation: ink and accent come from the brand purple, not neutral grey. */
         #nav-light {
             border-bottom-color: var(--nav-glass-border);
