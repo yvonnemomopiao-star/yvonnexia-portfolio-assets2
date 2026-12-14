@@ -18,11 +18,11 @@
   bar.appendChild(thumb);
   document.body.appendChild(bar);
 
-  var MIN = 48, idleTimer = 0, dragging = false, startY = 0, startScroll = 0, raf = 0;
+  var MIN = 40, MAX = 72, idleTimer = 0, dragging = false, startY = 0, startScroll = 0, raf = 0;
 
   function metrics() {
     var view = window.innerHeight, full = root.scrollHeight, track = bar.clientHeight;
-    var th = Math.max(MIN, Math.round(track * view / full));
+    var th = Math.min(MAX, Math.max(MIN, Math.round(track * view / full)));   // 滑块短一点（参考图），40–72px
     return { view: view, max: full - view, track: track, th: th, room: track - th };
   }
   function update() {

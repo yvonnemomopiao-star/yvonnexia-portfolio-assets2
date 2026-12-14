@@ -704,9 +704,10 @@
             --nav-glass-border: rgba(178, 184, 248, .3);
             --sb-thumb: linear-gradient(90deg, #6b6a80, #4b4a5e 50%, #6b6a80);
             position: fixed;
-            top: 8px;
-            right: 4px;
-            bottom: 8px;
+            /* 不撑满整屏（用户参考图）：顶部让开导航栏，底部和右侧留空 */
+            top: 88px;
+            right: 12px;
+            bottom: 40px;
             z-index: 120;   /* 导航是 z-100 */
             width: 12px;
             border-radius: 999px;
