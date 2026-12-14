@@ -118,6 +118,7 @@
       m = 'radial-gradient(circle ' + Math.round(H * cfg.hole) + 'px at 50% 49%, transparent 0, transparent ' + inner + '%, rgba(0,0,0,.5) ' + mid + '%, #000 100%)';
     }
     canvas.style.webkitMaskImage = m; canvas.style.maskImage = m;
+    canvas.style.setProperty('--ripple-mask', m || 'linear-gradient(#000 0 0)');   // 首页 CSS 在这层遮罩上再挖 Spline 标志的洞
   }
   if (getComputedStyle(host).position === 'static') host.style.position = 'relative';
   host.appendChild(canvas);

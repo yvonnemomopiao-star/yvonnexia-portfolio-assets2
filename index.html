@@ -297,6 +297,37 @@
                 rgba(171, 163, 195, var(--hero-robot-glow-a)) calc(max(var(--robot-hole), var(--robot-r)) + 1px),
                 rgba(171, 163, 195, 0) calc(max(var(--robot-hole), var(--robot-r)) + 12.8vh));
         }
+        /* 2026-12-14 用户：右下角 Built with Spline 标志被纸纹、叠色、水波小字叠在上面，看着脏。
+           免费版标志不能去掉，只在这几层上挖一个和标志同形状（137×36、圆角 12px）的洞，标志按 Spline 原样显示。
+           位置由 hero-robot-track.js 量出写进 --badge-x/y/w/h；读不到标志时宽高为 0，等于不挖。
+           做法：第 1 层＝标志形状，第 2 层＝整块，第 3 层＝这一层原来的遮罩；先「整块 ∩ 原遮罩」，再和标志形状「异或」挖掉。 */
+        #home.hero-v2 {
+            --badge-x: 0px; --badge-y: 0px; --badge-w: 0px; --badge-h: 0px;
+            --badge-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 137 36' preserveAspectRatio='none'%3E%3Crect x='.5' y='.5' width='136' height='35' rx='11.5'/%3E%3C/svg%3E");
+        }
+        #home.hero-v2 .hero-bg-ps,
+        #home.hero-v2::before,
+        #home.hero-v2 .hero-robot-glow,
+        #home.hero-v2 canvas.text-ripple {
+            --own-mask: linear-gradient(#000 0 0);
+            -webkit-mask-image: var(--badge-shape), linear-gradient(#000 0 0), var(--own-mask);
+            mask-image: var(--badge-shape), linear-gradient(#000 0 0), var(--own-mask);
+            -webkit-mask-size: var(--badge-w) var(--badge-h), 100% 100%, 100% 100%;
+            mask-size: var(--badge-w) var(--badge-h), 100% 100%, 100% 100%;
+            -webkit-mask-position: var(--badge-x) var(--badge-y), 0 0, 0 0;
+            mask-position: var(--badge-x) var(--badge-y), 0 0, 0 0;
+            -webkit-mask-repeat: no-repeat;
+            mask-repeat: no-repeat;
+            -webkit-mask-composite: xor, source-in, source-over;
+            mask-composite: exclude, intersect, add;
+        }
+        #home.hero-v2 .hero-bg-ps { --own-mask: radial-gradient(circle calc(var(--robot-r) * 1.0225) at var(--robot-x) var(--robot-y), transparent 97%, #000 100%); }
+        #home.hero-v2::before { --own-mask: var(--grain-clear); }
+        /* 水波画布的遮罩由 text-ripple.js 写在行内样式上，这里要用 !important 才能叠上标志的洞 */
+        #home.hero-v2 canvas.text-ripple {
+            -webkit-mask-image: var(--badge-shape), linear-gradient(#000 0 0), var(--ripple-mask, linear-gradient(#000 0 0)) !important;
+            mask-image: var(--badge-shape), linear-gradient(#000 0 0), var(--ripple-mask, linear-gradient(#000 0 0)) !important;
+        }
         .hero-cover {
             position: absolute;
             inset: 0;
