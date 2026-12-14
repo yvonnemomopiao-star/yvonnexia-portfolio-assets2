@@ -64,6 +64,7 @@
             cam = findCamera();
             if (!cam) { if (++tries < 1800) requestAnimationFrame(tick); return; }
             applyScale();   // Spline 刚加载好：把缩放同步给相机
+            if (!onScreen && viewer._spline && viewer._spline.stop) viewer._spline.stop();
         }
         if (home.classList.contains('hero-v2') && home.getBoundingClientRect().bottom > 0) {
             var p = cam.position, s = scale();
@@ -74,7 +75,19 @@
             if (dy !== lastY) { home.style.setProperty('--robot-dy', dy + 'px'); lastY = dy; }
             if (changed || !window.heroRobot || ++idle > 30) { publish(); idle = 0; }
         }
-        requestAnimationFrame(tick);
+        if (onScreen) requestAnimationFrame(tick); else ticking = false;
+    }
+
+    // 首屏滚出视口（或切到作品集页）后暂停 Spline 渲染和本循环，回来再继续：
+    // 否则 3D 机器人在看不见的时候也一直占着显卡，页面越往下越卡（用户 2026-12-14 反馈滚到底部会卡）。
+    var onScreen = true, ticking = true;
+    if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (entries) {
+            onScreen = entries[entries.length - 1].isIntersecting;
+            var app = viewer._spline;
+            if (app && app.stop && app.play && cam) { if (onScreen) app.play(); else app.stop(); }
+            if (onScreen && !ticking) { ticking = true; requestAnimationFrame(tick); }
+        }, { rootMargin: '100px 0px' }).observe(home);
     }
     applyScale();
     publish();
