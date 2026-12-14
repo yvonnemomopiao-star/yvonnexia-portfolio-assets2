@@ -42,13 +42,18 @@
     // 版面宽度 → 机器人缩放
     //   横屏版面：版面 = min(屏宽, 屏高 × 2392/1209)，1920 宽 = 1（更宽保持 1，用户在大屏上调好的样子不变）
     //   竖屏版面：版面 = min(屏宽, 0.6 × 屏高)，390 宽手机 = 0.54（2026-12-11 按用户参考图；原来 0.75）
+    var DESKTOP_CURVE = 0.6;   // 1 = 和文字同比例缩放；越小，机器人在窄窗口下保留得越大
     function computeScale() {
         var w = window.innerWidth, h = home.clientHeight || window.innerHeight;
         if (!home.classList.contains('hero-v2')) return window.matchMedia('(max-width: 767px)').matches ? 0.75 : 1;
         if (window.matchMedia(STACKED).matches) return Math.round(0.54 * Math.min(w, h * 0.6) / 390 * 1000) / 1000;
         // 平板竖屏（宽高比 ≤ 1:1，但不是手机）：版面放大到 1.95 倍屏宽，和 index.html 里的 @media (max-aspect-ratio: 1/1) 一致
         var PORTRAIT_ZOOM = window.matchMedia('(max-aspect-ratio: 1/1)').matches ? 1.95 : 1;
-        return Math.round(Math.min(1, Math.min(w * PORTRAIT_ZOOM, h * 2392 / 1209) / 1920) * 1000) / 1000;
+        var lin = Math.min(1, Math.min(w * PORTRAIT_ZOOM, h * 2392 / 1209) / 1920);
+        // 桌面窄窗口：文字按宽度线性缩小，机器人缩得慢一些（幂曲线），否则窗口一缩机器人就显得过小（用户 2026-12-14）。
+        // 1920 及以上不变；平板竖屏保持线性，不动已调好的 iPad 构图。
+        if (PORTRAIT_ZOOM === 1) lin = Math.pow(lin, DESKTOP_CURVE);
+        return Math.round(lin * 1000) / 1000;
     }
     function applyScale() {
         curS = computeScale();
