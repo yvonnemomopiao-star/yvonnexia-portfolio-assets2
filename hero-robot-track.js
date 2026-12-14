@@ -46,9 +46,10 @@
         var w = window.innerWidth, h = home.clientHeight || window.innerHeight;
         if (!home.classList.contains('hero-v2')) return window.matchMedia('(max-width: 767px)').matches ? 0.75 : 1;
         if (window.matchMedia(STACKED).matches) return Math.round(0.54 * Math.min(w, h * 0.6) / 390 * 1000) / 1000;
-        // 平板竖屏（宽高比 ≤ 1:1，但不是手机）：版面放大到 1.95 倍屏宽，和 index.html 里的 @media (max-aspect-ratio: 1/1) 一致
-        var PORTRAIT_ZOOM = window.matchMedia('(max-aspect-ratio: 1/1)').matches ? 1.95 : 1;
-        return Math.round(Math.min(1, Math.min(w * PORTRAIT_ZOOM, h * 2392 / 1209) / 1920) * 1000) / 1000;
+        // 版面宽 = min(1920, 1.95 倍屏宽)，再受屏高限制（扣掉 80px 给导航和日期行；和 index.html 里 .hero-cover__box 的 width 一致）。
+        // 窗口变窄时先裁掉两侧（版面不缩），屏宽不到 1920/1.95 ≈ 985px 或屏幕太矮时才整体缩小；机器人和文字始终同比例（用户 2026-12-14）。
+        // 横竖屏用同一条公式，所以窗口从竖拉到横时机器人不会突然变小。
+        return Math.round(Math.min(1, Math.min(w * 1.95, (h - 80) * 2392 / 1209) / 1920) * 1000) / 1000;
     }
     function applyScale() {
         curS = computeScale();

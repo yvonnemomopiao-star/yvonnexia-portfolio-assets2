@@ -313,7 +313,9 @@
             position: absolute;
             left: 50%;
             top: 50%;
-            width: min(100%, calc(100vh * 2392 / 1209));
+            /* 窗口变窄时先裁两侧：版面保持 1920 宽，直到 1.95 倍屏宽也不够（≈985px 以下）或被屏高限制才缩小（用户 2026-12-14）。
+               ⚠ 和 hero-robot-track.js 的 computeScale 一致 */
+            width: min(max(100%, min(1920px, 195vw)), calc((100vh - 80px) * 2392 / 1209));   /* 屏高扣 80px：矮屏时日期行不钻到导航下面 */
             aspect-ratio: 2392 / 1209;
             transform: translate(-50%, -50%);
             container-type: inline-size;
@@ -323,7 +325,7 @@
             position: absolute;
             left: 50%;
             top: 3.49cqw;
-            width: 55cqw;
+            width: min(55cqw, 88vw);   /* 版面比屏幕宽时，日期行不超出屏幕 */
             transform: translateX(-50%);
             display: flex;
             justify-content: space-between;
@@ -384,7 +386,7 @@
         @media (max-aspect-ratio: 1/1) {
             /* 2026-12-11 按用户 iPad 参考图再放大：1.6 → 1.95 倍屏宽（PORTFOLIO 约占八成屏宽） */
             .hero-cover__box,
-            .hero-cover-links { width: min(195vw, calc(100vh * 2392 / 1209)); }
+            .hero-cover-links { width: min(195vw, calc((100vh - 80px) * 2392 / 1209)); }
             /* 日期行贴近导航栏（屏幕顶部往下 88px；版面高 = 50.54cqw），宽度不超过屏宽的 88% */
             .hero-dateline { top: calc(88px - 50vh + 25.27cqw); width: min(55cqw, 88vw); }
             /* DESIGNED BY 和 PORTFOLIO 一起上移 1.6cqw，YVONNE 不再被机器人顶部挡住（2026-12-11 用户要求） */
