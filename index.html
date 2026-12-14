@@ -407,10 +407,17 @@
         }
         .hero-tagline__small { margin-top: .75cqw !important; font: 600 .78cqw/1.4 var(--font-mono); letter-spacing: .2em; text-transform: uppercase; }
         .hero-tagline__small > span { display: inline-block; }
+        .hero-tagline--small .hero-tagline__big { font-size: 1.6cqw; letter-spacing: .04em; }
+        .hero-tagline--line { top: 43.6cqw; }
+        .hero-tagline--line .hero-tagline__small { font-size: .9cqw; font-weight: 500; }
+        .hero-tagline--line b { font-weight: 700; }
         @media (max-aspect-ratio: 3/5) {
             .hero-tagline { top: calc(50% - 9.5vw + 44.5cqw); }
             .hero-tagline__big { font-size: 8.4cqw; }
             .hero-tagline--statement .hero-tagline__big { font-size: 8.4cqw; }
+            .hero-tagline--small .hero-tagline__big { font-size: 5cqw; }
+            .hero-tagline--line { top: calc(50% - 9.5vw + 46cqw); }
+            .hero-tagline--line .hero-tagline__small { font-size: 2.8cqw; }
             .hero-tagline p { white-space: normal; }
             .hero-tagline__small { margin-top: 1.8cqw !important; font-size: 2.5cqw; letter-spacing: .1em; padding: 0 6cqw; }
         }
@@ -1843,6 +1850,14 @@
                         <p class="hero-tagline__big"><span data-ripple-clear>AI VISUAL DESIGNER</span></p>
                         <p class="hero-tagline__small"><span data-ripple-clear>From concept art to production-ready AI pipelines</span></p>
                     </div>
+                    <!-- 1a：AI VISUAL DESIGNER 缩小一半；1b：并成一行小字，岗位名加粗提亮 -->
+                    <div class="hero-tagline hero-tagline--small" data-tagline="1a" hidden>
+                        <p class="hero-tagline__big"><span data-ripple-clear>AI VISUAL DESIGNER</span></p>
+                        <p class="hero-tagline__small"><span data-ripple-clear>From concept art to production-ready AI pipelines</span></p>
+                    </div>
+                    <div class="hero-tagline hero-tagline--line" data-tagline="1b" hidden>
+                        <p class="hero-tagline__small"><span data-ripple-clear><b>AI Visual Designer</b> — from concept art to production-ready AI pipelines</span></p>
+                    </div>
                     <div class="hero-tagline hero-tagline--statement" data-tagline="3" hidden>
                         <p class="hero-tagline__big"><span data-ripple-clear>I DESIGN WITH AI, NOT JUST PROMPT IT.</span></p>
                         <p class="hero-tagline__small"><span data-ripple-clear>AI Visual Designer · Concept art to AI pipelines</span></p>
@@ -1850,7 +1865,7 @@
                     <script>
                         (function () {
                             var t = new URLSearchParams(location.search).get('tagline');
-                            var el = t && document.querySelector('.hero-tagline[data-tagline="' + t.replace(/[^0-9]/g, '') + '"]');
+                            var el = t && document.querySelector('.hero-tagline[data-tagline="' + t.replace(/[^0-9a-z]/g, '') + '"]');
                             if (el) el.hidden = false;
                         })();
                     </script>
