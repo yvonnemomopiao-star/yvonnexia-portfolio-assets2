@@ -3806,8 +3806,16 @@
                             const point = track.getPointAtLength(at);
                             spark.setAttribute('cx', point.x); spark.setAttribute('cy', point.y);
                         });
-                        requestAnimationFrame(loop);
+                        if (sparkOn) requestAnimationFrame(loop); else sparkRunning = false;
                     };
+                    // 图表不在屏幕上（或切走页面）时停掉光点循环，回来再继续（2026-12-14 页面卡顿排查）
+                    let sparkOn = true, sparkRunning = true;
+                    if ('IntersectionObserver' in window) {
+                        new IntersectionObserver(entries => {
+                            sparkOn = entries[entries.length - 1].isIntersecting;
+                            if (sparkOn && !sparkRunning) { sparkRunning = true; requestAnimationFrame(loop); }
+                        }).observe(svg);
+                    }
                     requestAnimationFrame(loop);
                 };
                 if (reduceMotion) {
