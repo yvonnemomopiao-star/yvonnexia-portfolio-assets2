@@ -13,6 +13,7 @@
   var bar = document.createElement('div');
   bar.className = 'overlay-scrollbar';
   bar.setAttribute('aria-hidden', 'true');
+  bar.dataset.style = 'rule';   // 'rule' = 细线 + 方块滑块（报纸分栏线）；删掉这行 = 直角玻璃条
   var thumb = document.createElement('div');
   thumb.className = 'overlay-scrollbar__thumb';
   bar.appendChild(thumb);

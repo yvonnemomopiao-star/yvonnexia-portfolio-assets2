@@ -710,7 +710,7 @@
             bottom: 40px;
             z-index: 120;   /* 导航是 z-100 */
             width: 12px;
-            border-radius: 999px;
+            border-radius: 0;   /* 直角：胶囊不搭报纸风（用户 2026-12-14） */
             background: var(--nav-glass-bg);
             box-shadow: inset 0 0 0 1px var(--nav-glass-border);
             -webkit-backdrop-filter: blur(24px) saturate(1.08);
@@ -724,6 +724,27 @@
             --nav-glass-border: rgba(255, 255, 255, .1);
             --sb-thumb: linear-gradient(90deg, #b9b9c6, #ededf2 45%, #b9b9c6);
         }
+        /* 直角版（用户 2026-12-14：胶囊不搭报纸风） */
+        /* B 版：细线轨道 + 方块滑块（像报纸的分栏线） */
+        .overlay-scrollbar[data-style="rule"] {
+            width: 12px;
+            background: none;
+            box-shadow: none;
+            -webkit-backdrop-filter: none;
+            backdrop-filter: none;
+        }
+        .overlay-scrollbar[data-style="rule"]::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            width: 1px;
+            background: var(--nav-glass-border);
+        }
+        .overlay-scrollbar[data-style="rule"] .overlay-scrollbar__thumb { width: 3px; margin-left: -1.5px; }
+        .overlay-scrollbar[data-style="rule"]:hover .overlay-scrollbar__thumb,
+        .overlay-scrollbar[data-style="rule"].is-dragging .overlay-scrollbar__thumb { width: 5px; margin-left: -2.5px; }
         .overlay-scrollbar.is-active,
         .overlay-scrollbar:hover,
         .overlay-scrollbar.is-dragging { opacity: 1; }
@@ -734,7 +755,7 @@
             left: 50%;
             width: 5px;
             margin-left: -2.5px;
-            border-radius: 999px;
+            border-radius: 0;   /* 直角：胶囊不搭报纸风（用户 2026-12-14） */
             background: var(--sb-thumb);
             cursor: grab;
             transition: width .2s ease, margin-left .2s ease;
