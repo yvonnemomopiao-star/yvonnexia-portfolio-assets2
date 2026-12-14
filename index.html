@@ -1033,6 +1033,15 @@
             -webkit-mask-repeat: repeat;
             mask-repeat: repeat;
         }
+        /* 报纸式分栏线（用户 2026-12-14 参考图）：每行之间一条粗实线，首尾各一条；字重同步调细 900 → 700 */
+        .chapter-directory nav {
+            --chapter-rule: 3px solid rgb(178 184 248 / .45);   /* --c-lilac 45% */
+            max-width: 1400px;
+            margin: 0 auto;
+            border-top: var(--chapter-rule);
+        }
+        .chapter-directory__link { border-bottom: var(--chapter-rule); padding-block: clamp(14px, 1.6vw, 28px); }
+        .chapter-directory__title { font-weight: 700; }
         .chapter-directory__detail {
             position: absolute;
             inset: 0;
