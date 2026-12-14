@@ -36,7 +36,6 @@
     <meta property="og:type" content="website">
     
     <!-- 🌟 核心提速 2：预加载最大内容绘制资产 (LCP Preload) -->
-    <link rel="preload" as="image" href="https://res.cloudinary.com/duzkdvaki/image/upload/q_auto/f_auto/v1790580554/title_etqh9l.png">
     
     
     <!-- 🌟 核心提速 3：提前建立与服务器的握手连接 -->
@@ -53,13 +52,6 @@
     <script src="https://unpkg.com/@lottiefiles/lottie-player@2.0.12/dist/lottie-player.js"></script>
     
     <style>
-        @font-face {
-            font-family: "QEHADEX";
-            src: url("fonts/QEHADEX.ttf") format("truetype");
-            font-style: normal;
-            font-weight: 400;
-            font-display: swap;
-        }
 
         html.site-loading,
         html.site-loading body { overflow: hidden !important; }
@@ -211,7 +203,7 @@
             mix-blend-mode: multiply;
         }
 
-        /* ===== 首页「报纸感」新版（2026-12-09，按用户的 PS 稿实现；地址加 ?hero=old 看旧版） =====
+        /* ===== 首页「报纸感」新版（2026-12-09，按用户的 PS 稿实现；旧版首页已于 2026-12-13 删除） =====
            用户的 PS 做法：截图复制一层正片叠底，再叠 26% 线性加深的 #CBCBEF；这里用算好的最终颜色。
            默认（Spline 场景已关掉 BG Color，画布透明，2026-12-09）：
              薰衣草叠色层 #home::after（z5，PS 后的颜色）→ 标题 .hero-cover（z8）→ 机器人外发光（z9）
@@ -244,7 +236,6 @@
             --robot-core: .88;
             --robot-core-color: #F4F4FE;
         }
-        #home.hero-v2 .hero-title-lockup { display: none; }
         /* ---- 默认：透明的 Spline 画布 ---- */
         #home.hero-v2:not(.hero-robot-hole)::after {
             z-index: 5;
@@ -269,7 +260,6 @@
                 var(--robot-core-color) 97%, transparent 100%);
         }
         #home.hero-robot-hole .hero-robot-core,
-        #home:not(.hero-v2) .hero-robot-core { display: none; }
         #home.hero-v2:not(.hero-robot-hole) .hero-bg-ps { display: none; }
         #home.hero-v2:not(.hero-robot-hole) .hero-cover { z-index: 8; -webkit-mask-image: none; mask-image: none; }
         #home.hero-v2:not(.hero-robot-hole) .hero-robot-glow {
@@ -278,10 +268,6 @@
                 rgba(171, 163, 195, var(--hero-robot-glow-a)) var(--robot-r),
                 rgba(171, 163, 195, 0) calc(var(--robot-r) + 12.8vh));
         }
-        #home:not(.hero-v2) .hero-bg-ps,
-        #home:not(.hero-v2) .hero-robot-glow,
-        #home:not(.hero-v2) .hero-cover,
-        #home:not(.hero-v2) .hero-cover-links { display: none; }
         .hero-bg-ps {
             position: absolute;
             inset: 0;
@@ -500,21 +486,15 @@
             --nav-glass-bg: rgba(10, 10, 10, .5);   /* 原 .7，同上 */
             --nav-glass-border: rgba(255, 255, 255, .1);
             --nav-glass-shadow: 0 4px 30px rgba(0, 0, 0, .5);
-            --nav-icon-color: #9ca3af;
+            --nav-icon-color: #b9b9c6;   /* Style Guide 深色区正文 --wr-body（原 Tailwind gray-400） */
             --nav-icon-hover: var(--c-brand-soft);
         }
         /* 新版首页：导航压在首屏上时不再叠一层浅色，直接透出（模糊后的）首屏背景，颜色和 BG 同步；
            滚出首屏后恢复原来的浅色玻璃。class 由下面的脚本按滚动位置切换。 */
-        #nav-light { transition: --nav-glass-bg .3s; }
         #nav-light.nav-on-hero {
             --nav-glass-bg: rgba(200, 200, 242, .12);
             --nav-glass-border: rgba(103, 51, 234, .14);   /* 分割线不用白色（用户），改淡紫（原白 .5） */
         }
-        /* 导航文字颜色对比版：?nav=white（和标题同白）/ ?nav=ink（深紫）。默认保持原来的灰紫。只在首屏上生效 */
-        #nav-light.nav-on-hero.nav-white nav > a:not([aria-current]),
-        #nav-light.nav-on-hero.nav-white .portfolio-nav-trigger:not([aria-current]) { color: #fff; }
-        #nav-light.nav-on-hero.nav-ink nav > a:not([aria-current]),
-        #nav-light.nav-on-hero.nav-ink .portfolio-nav-trigger:not([aria-current]) { color: var(--c-brand-ink); }
         /* Lavender-tinted light navigation: ink and accent come from the brand purple, not neutral grey. */
         #nav-light {
             border-bottom-color: var(--nav-glass-border);
@@ -618,12 +598,12 @@
             box-shadow: none;
         }
         #nav-light .portfolio-nav-menu a:focus-visible {
-            background-color: #f3f4f6;
+            background-color: rgba(103, 51, 234, .08);
             box-shadow: 0 0 0 2px var(--c-brand);
         }
         #nav-light .portfolio-nav-menu a:focus-visible > div:first-child,
         #nav-light .portfolio-nav-menu a:focus-visible > div:last-child > div:first-child {
-            color: #111827;
+            color: #1f1d2e;
         }
         #nav-dark .portfolio-nav-menu a:focus-visible {
             color: #fff;
@@ -713,96 +693,6 @@
             .hero-scroll-cue__content { animation: none; opacity: .85; }
         }
 
-        .hero-title-lockup {
-            container-type: inline-size;
-        }
-        .hero-title-lockup__image {
-            display: block;
-            width: 100%;
-            height: auto;
-            /* Hide the baked-in signature without covering the hero background. */
-            clip-path: polygon(0 0, 100% 0, 100% 100%, 89.6% 100%, 89.6% 90.8%, 55.9% 90.8%, 55.9% 100%, 0 100%);
-        }
-        .hero-signature {
-            position: absolute;
-            left: 56.38%;
-            top: 90%;
-            z-index: 1;
-            display: block;
-            margin: 0;
-            color: #a4a7bf;
-            font-family: "QEHADEX", sans-serif;
-            font-size: clamp(8.5px, 1.2vw, 17px);
-            font-size: calc(2.35cqw + 3px);
-            font-style: oblique 12deg;
-            font-weight: 400;
-            line-height: 1.08;
-            white-space: nowrap;
-            transform: skewX(-16deg);
-            transform-origin: left bottom;
-            pointer-events: auto;
-            cursor: default;
-            perspective: 1000px;
-            -webkit-font-smoothing: antialiased;
-            -moz-osx-font-smoothing: grayscale;
-        }
-        .letter-3d-swap-word {
-            display: inline-block;
-            transform-style: preserve-3d;
-            -webkit-font-smoothing: antialiased;
-            -moz-osx-font-smoothing: grayscale;
-        }
-        .letter-3d-swap-char-box-item {
-            display: inline-block;
-            position: relative;
-            transform-style: preserve-3d;
-            transform: translateZ(-0.5lh);
-            transform-origin: center center;
-            will-change: transform;
-            -webkit-font-smoothing: antialiased;
-            -moz-osx-font-smoothing: grayscale;
-        }
-        .letter-3d-swap-front-face,
-        .letter-3d-swap-back-face {
-            height: 1lh;
-            display: inline-block;
-            letter-spacing: .01em;
-            backface-visibility: hidden;
-            -webkit-backface-visibility: hidden;
-            -webkit-font-smoothing: antialiased;
-            -moz-osx-font-smoothing: grayscale;
-            color: #a4a7bf;
-        }
-        .letter-3d-swap-front-face {
-            position: relative;
-            transform: translateZ(0.5lh);
-            opacity: 1;
-            filter: blur(0);
-        }
-        .letter-3d-swap-back-face {
-            position: absolute;
-            top: 0;
-            left: 0;
-            transform: rotateX(-90deg) translateZ(0.5lh);
-            opacity: 0;
-            filter: blur(0);
-        }
-        .letter-3d-swap-space {
-            display: inline-block;
-            width: .28em;
-            min-width: .28em;
-        }
-        .hero-signature__sr-only {
-            position: absolute;
-            width: 1px;
-            height: 1px;
-            padding: 0;
-            margin: -1px;
-            overflow: hidden;
-            clip: rect(0, 0, 0, 0);
-            white-space: nowrap;
-            border: 0;
-        }
 
         .no-scrollbar::-webkit-scrollbar { display: none; }
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
@@ -840,18 +730,6 @@
             margin-left: auto;
             margin-right: auto;
             color: var(--c-brand);
-        }
-        .project-meta-preview {
-            color: var(--c-lilac);
-        }
-        .project-meta-preview > span {
-            transition: color .2s ease;
-        }
-        .project-meta-preview > span:hover {
-            color: var(--c-lilac-200);
-        }
-        .project-meta-preview .project-meta-separator {
-            color: rgba(255, 255, 255, .28);
         }
         @supports ((-webkit-background-clip: text) or (background-clip: text)) {
             .portfolio-section-gradient {
@@ -898,7 +776,7 @@
             margin-top: 8px;
             font-size: 9px;
             letter-spacing: .14em;
-            color: #9ca3af;
+            color: var(--wr-body, #b9b9c6);
             opacity: 0;
             transition: opacity .6s ease 2.6s;
         }
@@ -925,7 +803,7 @@
         .ab-chart__grid line { stroke: rgba(255, 255, 255, .06); }
         .ab-chart__grid .ab-zero { stroke: rgba(255, 255, 255, .3); }
         .ab-chart__grid line, .ab-line, .ab-cross line { vector-effect: non-scaling-stroke; }
-        .ab-chart__grid text { fill: #6b7280; font-size: var(--ab-font, 12px); }
+        .ab-chart__grid text { fill: var(--wr-muted, #9a9aa8); font-size: var(--ab-font, 12px); }
         .ab-line { fill: none; stroke-linecap: round; stroke-linejoin: round; }
         .ab-line--c { stroke: var(--c-brand-soft); stroke-width: 3; }
         .ab-line--o { stroke: rgba(255, 255, 255, .55); stroke-width: 1.6; }
@@ -947,7 +825,7 @@
             backdrop-filter: blur(8px);
             font-size: 12px;
             line-height: 1.6;
-            color: #9ca3af;
+            color: var(--wr-body, #b9b9c6);
             pointer-events: none;
             transform: translate(calc(-100% - 14px), 0);
         }
@@ -999,10 +877,6 @@
         }
         .view-active { animation: fadeIn 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) forwards; }
 
-        .vertical-text {
-            writing-mode: vertical-rl;
-            text-orientation: mixed;
-        }
         /* 对比滑块：允许移动端纵向滑屏 */
         .project-compare-frame,
         .project-compare-frame input[type="range"] {
@@ -1020,40 +894,6 @@
             }
         }
 
-        /* 作品集长页面右下角悬浮快捷目录 */
-        .portfolio-floating-toc {
-            position: fixed;
-            right: 20px;
-            bottom: 30px;
-            z-index: 80;
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-            padding: 8px;
-            background: rgba(17, 17, 17, 0.85);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            border-radius: 16px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-            transition: all 0.3s ease;
-        }
-        .portfolio-floating-toc a {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            padding: 6px 12px;
-            font-size: 11px;
-            font-weight: 600;
-            color: #9ca3af;
-            border-radius: 8px;
-            transition: all 0.2s ease;
-            white-space: nowrap;
-        }
-        .portfolio-floating-toc a:hover {
-            color: #ffffff;
-            background: rgba(103, 51, 234, 0.3);
-        }
         /* Static, monochrome grain sits below content and preserves the base hue. */
         .paper-grain {
             --paper-grain-opacity: .14;
@@ -1128,13 +968,6 @@
             .about-card__col { display: contents; }
             .about-card #skills { order: -1; }   /* 手机上 AI 技能紧跟在个人总结后面 */
             .skill-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-        }
-        .about-glass-panel {
-            background: rgba(250, 250, 253, .7);
-            -webkit-backdrop-filter: blur(24px) saturate(1.08);
-            backdrop-filter: blur(24px) saturate(1.08);
-            border: 1px solid rgba(229, 231, 235, .5);
-            box-shadow: 0 4px 30px rgba(0, 0, 0, .03);
         }
 
         /* Oversized chapter type recedes behind the sharp hover detail. */
@@ -1230,11 +1063,12 @@
         #view-portfolio .wr-pair figure { margin: 0 0 16px; }
         #view-portfolio .wr-pair__text { margin-bottom: 16px; }
         /* ===== 作品区可读性：字号、对比度、行宽（只作用于 #view-portfolio，覆盖 Tailwind 小字号） ===== */
-        #view-portfolio { --wr-body: #b9b9c6; --wr-muted: #9a9aa8; --wr-faint: #8a8a98; }
+        /* 深色区（作品区 + 深色导航）共用同一套灰（Style Guide「作品区：纯黑系」，2026-12-13 导航也统一） */
+        #view-portfolio, #nav-dark { --wr-body: #b9b9c6; --wr-muted: #9a9aa8; --wr-faint: #8a8a98; }
         /* 灰色文字整体提亮 */
-        #view-portfolio .text-gray-400 { color: var(--wr-body); }
-        #view-portfolio .text-gray-500 { color: var(--wr-muted); }
-        #view-portfolio .text-gray-600 { color: var(--wr-faint); }
+        #view-portfolio .text-gray-400, #nav-dark .text-gray-400 { color: var(--wr-body); }
+        #view-portfolio .text-gray-500, #nav-dark .text-gray-500 { color: var(--wr-muted); }
+        #view-portfolio .text-gray-600, #nav-dark .text-gray-600 { color: var(--wr-faint); }
         #view-portfolio p strong.text-gray-400, #view-portfolio p strong.text-gray-300 { color: #ededf2; }
         /* 标签类小字：最小 12px */
         #view-portfolio .text-\[8px\] { font-size: 11px; }
@@ -1339,15 +1173,15 @@
         /* Veyra 设计流程 */
         .veyra-process { margin: 0 0 56px; padding-top: 32px; border-top: 1px solid rgba(255,255,255,.1); }
         .veyra-process__title { color: #fff; font-weight: 700; font-size: 18px; margin: 0 0 8px; }
-        .veyra-process__title span { font-size: 12px; color: #6b7280; font-weight: 400; text-transform: uppercase; letter-spacing: .1em; margin-left: 8px; }
-        .veyra-process__lead { color: #9ca3af; font-size: 14px; line-height: 1.7; margin: 0 0 20px; }
+        .veyra-process__title span { font-size: 12px; color: var(--wr-muted, #9a9aa8); font-weight: 400; text-transform: uppercase; letter-spacing: .1em; margin-left: 8px; }
+        .veyra-process__lead { color: var(--wr-body, #b9b9c6); font-size: 14px; line-height: 1.7; margin: 0 0 20px; }
         .veyra-process__steps { list-style: none; padding: 0; margin: 0 0 28px; display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 12px; }
         .veyra-process__steps li { border: 1px solid rgba(255,255,255,.1); border-radius: 8px; padding: 12px 14px; color: #d1d5db; font-size: 13px; line-height: 1.5; }
         .veyra-process__steps b { display: block; color: var(--c-brand-soft); font-size: 12px; letter-spacing: .1em; margin-bottom: 4px; }
         .veyra-process__pair { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
         .veyra-process__pair figure { margin: 0; }
         .veyra-process__pair img { display: block; width: 100%; aspect-ratio: 1440 / 921; object-fit: cover; object-position: top left; border-radius: 8px; border: 1px solid rgba(255,255,255,.1); }
-        .veyra-process__pair figcaption { margin-top: 10px; color: #9ca3af; font-size: 13px; line-height: 1.6; }
+        .veyra-process__pair figcaption { margin-top: 10px; color: var(--wr-body, #b9b9c6); font-size: 13px; line-height: 1.6; }
         .veyra-process__pair figcaption b { color: #fff; margin-right: 8px; }
         .veyra-process__why { margin: 16px 0 0; padding-left: 14px; border-left: 2px solid var(--c-brand-soft); color: #d1d5db; font-size: 14px; line-height: 1.7; }
         .veyra-process__why b { color: var(--c-brand-soft); margin-right: 10px; }
@@ -1357,7 +1191,7 @@
         .veyra-process__swatches figure { margin: 0; }
         .veyra-process__swatches img { display: block; width: 100%; aspect-ratio: 1496 / 642; object-fit: cover; object-position: top left; border-radius: 6px; border: 1px solid rgba(255,255,255,.1); }
         .veyra-process__swatches .is-chosen img { border-color: var(--c-brand-soft); }
-        .veyra-process__swatches figcaption { margin-top: 8px; color: #9ca3af; font-size: 12px; line-height: 1.5; }
+        .veyra-process__swatches figcaption { margin-top: 8px; color: var(--wr-body, #b9b9c6); font-size: 12px; line-height: 1.5; }
         .veyra-process__swatches figcaption b { color: #fff; margin-right: 6px; }
         .veyra-process__swatches .is-chosen figcaption { color: var(--c-brand-soft); }
         @media (max-width: 767px) {
@@ -1454,12 +1288,10 @@
             const fontReady = document.fonts
                 ? Promise.all([
                     document.fonts.load('400 32px "IBM Plex Mono"').catch(() => undefined),
-                    document.fonts.load('italic 700 32px "Alumni Sans"').catch(() => undefined),
-                    document.fonts.load('400 20px QEHADEX').catch(() => undefined)
+                    document.fonts.load('italic 700 32px "Alumni Sans"').catch(() => undefined)
                 ])
                 : Promise.resolve();
             const resources = [
-                preloadImage('https://res.cloudinary.com/duzkdvaki/image/upload/q_auto/f_auto/v1790580554/title_etqh9l.png'),
                 preloadImage('https://res.cloudinary.com/duzkdvaki/image/upload/q_auto/f_auto/v1775996070/shadow_hfjl7k.png'),
                 fontReady,
                 waitForSpline
@@ -1886,13 +1718,6 @@
                     </script>
                 </div>
 
-                <div class="hero-title-lockup absolute top-1/2 left-1/2 z-50 w-[360px] md:w-[700px] -translate-x-1/2 -translate-y-1/2 -mt-[32vh] md:-mt-[30vh] lg:-mt-[32vh] pointer-events-none select-none">
-                    <img src="https://res.cloudinary.com/duzkdvaki/image/upload/q_auto/f_auto/v1790580554/title_etqh9l.png"
-                         alt="Yvonne Xia Portfolio 2026"
-                         fetchpriority="high"
-                         class="hero-title-lockup__image object-contain opacity-100">
-                    <p class="hero-signature" id="heroSignature" aria-label="ARTWORK BY YVONNE XIA">ARTWORK BY YVONNE XIA</p>
-                </div>
 
                 <!-- 新版首页：画面层（在机器人后面）。PORTFOLIO 花体是从用户 PS 稿里抠的占位图，之后换成用户自己画的 SVG -->
                 <div class="hero-bg-ps" aria-hidden="true"></div>
@@ -3368,6 +3193,8 @@
                 }
             }
             window.syncNavigationTheme?.();
+            window.updateNavOnHero?.();
+            requestAnimationFrame(() => window.updateNavOnHero?.());
         }
 
         function throttle(func, limit) {
@@ -3541,159 +3368,8 @@
             lazyImages.forEach(img => imagePreloadObserver.observe(img));
         }
     </script>
-    <!-- 按岗位版本：?role=aigc / ?role=ui。要在署名动画之前运行 -->
+    <!-- 按岗位版本：?role=aigc / ?role=ui -->
     <script src="role-versions.js"></script>
-    <script>
-        (() => {
-            const signature = document.getElementById('heroSignature');
-            if (!signature) return;
-
-            const text = signature.textContent.trim();
-            const words = text.split(/\s+/);
-            const fragment = document.createDocumentFragment();
-            const glyphs = [];
-
-            const screenReaderText = document.createElement('span');
-            screenReaderText.className = 'hero-signature__sr-only';
-            screenReaderText.textContent = text;
-            fragment.appendChild(screenReaderText);
-
-            const splitCharacters = value => {
-                if (typeof Intl !== 'undefined' && 'Segmenter' in Intl) {
-                    const segmenter = new Intl.Segmenter('en', { granularity: 'grapheme' });
-                    return Array.from(segmenter.segment(value), part => part.segment);
-                }
-                return Array.from(value);
-            };
-
-            words.forEach((word, wordIndex) => {
-                const wordElement = document.createElement('span');
-                wordElement.className = 'letter-3d-swap-word';
-                wordElement.setAttribute('aria-hidden', 'true');
-
-                splitCharacters(word).forEach(character => {
-                    const item = document.createElement('span');
-                    item.className = 'letter-3d-swap-char-box-item';
-
-                    const frontFace = document.createElement('span');
-                    frontFace.className = 'letter-3d-swap-front-face';
-                    frontFace.textContent = character;
-
-                    const backFace = document.createElement('span');
-                    backFace.className = 'letter-3d-swap-back-face';
-                    backFace.textContent = character;
-
-                    item.append(frontFace, backFace);
-                    wordElement.appendChild(item);
-                    glyphs.push({ item, frontFace, backFace });
-                });
-
-                fragment.appendChild(wordElement);
-                if (wordIndex !== words.length - 1) {
-                    const space = document.createElement('span');
-                    space.className = 'letter-3d-swap-space';
-                    space.setAttribute('aria-hidden', 'true');
-                    space.textContent = ' ';
-                    fragment.appendChild(space);
-                }
-            });
-
-            signature.replaceChildren(fragment);
-
-            const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-            const staggerInterval = 0.05;
-            const replayDelay = 4200;
-            const mainDuration = 600;
-            const blurAmount = 4;
-            const blurOutDuration = 200;
-            const blurInDuration = 100;
-            const blurInDelay = Math.min(mainDuration * 0.1, 150);
-            let isAnimating = false;
-            let replayTimer = null;
-
-            const waitForAnimation = animation => animation.finished.catch(() => undefined);
-
-            const scheduleNext = () => {
-                window.clearTimeout(replayTimer);
-                if (reduceMotion) return;
-                replayTimer = window.setTimeout(() => {
-                    if (document.visibilityState === 'visible') play();
-                    else scheduleNext();
-                }, replayDelay);
-            };
-
-            const play = async () => {
-                if (reduceMotion || isAnimating) return;
-
-                isAnimating = true;
-                window.clearTimeout(replayTimer);
-
-                const animations = glyphs.flatMap(({ item, frontFace, backFace }, index) => {
-                    const delay = index * staggerInterval * 1000;
-                    const rotation = item.animate(
-                        [
-                            { transform: 'translateZ(-0.5lh) rotateX(0deg)' },
-                            { transform: 'rotateX(90deg)' }
-                        ],
-                        {
-                            duration: mainDuration,
-                            easing: 'cubic-bezier(0.16, 1, 0.3, 1)',
-                            delay,
-                            fill: 'forwards'
-                        }
-                    );
-                    const frontBlur = frontFace.animate(
-                        [
-                            { filter: 'blur(0px)', opacity: 1 },
-                            { filter: `blur(${blurAmount}px)`, opacity: 0 }
-                        ],
-                        {
-                            duration: blurOutDuration,
-                            easing: 'cubic-bezier(0.16, 1, 0.3, 1)',
-                            delay,
-                            fill: 'forwards'
-                        }
-                    );
-                    const backReveal = backFace.animate(
-                        [
-                            { filter: 'blur(0px)', opacity: 0 },
-                            { filter: 'blur(0px)', opacity: 1 }
-                        ],
-                        {
-                            duration: blurInDuration,
-                            easing: 'cubic-bezier(0.4, 0, 1, 1)',
-                            delay: delay + blurInDelay,
-                            fill: 'forwards'
-                        }
-                    );
-                    return [rotation, frontBlur, backReveal];
-                });
-
-                await Promise.all(animations.map(waitForAnimation));
-
-                glyphs.forEach(({ item, frontFace, backFace }) => {
-                    item.getAnimations().forEach(animation => animation.cancel());
-                    frontFace.getAnimations().forEach(animation => animation.cancel());
-                    backFace.getAnimations().forEach(animation => animation.cancel());
-                    Object.assign(item.style, { transform: 'rotateX(0deg)' });
-                    Object.assign(frontFace.style, { filter: 'blur(0px)', opacity: '1' });
-                    Object.assign(backFace.style, { filter: 'blur(0px)', opacity: '0' });
-                });
-
-                isAnimating = false;
-                scheduleNext();
-            };
-
-            window.addEventListener('site:ready', play, { once: true });
-            if (!document.documentElement.classList.contains('site-loading')) {
-                requestAnimationFrame(play);
-            }
-
-            if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-                signature.addEventListener('mouseenter', play);
-            }
-        })();
-    </script>
     <script>
         (() => {
             const metrics = Array.from(document.querySelectorAll('[data-speeding-value]'));
@@ -3856,8 +3532,6 @@
     </script>
     <!-- 首屏文字水面：鼠标划过会荡出波纹 -->
     <script>
-        // ?hero=old 回到旧版首页（Portfolio 2026 标题图 + 署名动画），方便对比
-        if (/[?&]hero=old\b/.test(location.search)) document.getElementById('home').classList.remove('hero-v2');
         // ?robot=hole：Spline 画布不透明时的备用方案（标题在机器人位置挖空）
         if (/[?&]robot=hole\b/.test(location.search)) document.getElementById('home').classList.add('hero-robot-hole');
         // ?robot=raw：机器人不加染色滤镜（排查用）
@@ -3871,8 +3545,6 @@
         (function () {
             var home = document.getElementById('home'), nav = document.getElementById('nav-light');
             if (!home || !nav) return;
-            var m = /[?&]nav=(white|ink)\b/.exec(location.search);
-            if (m) nav.classList.add('nav-' + m[1]);
             var ticking = false;
             function update() {
                 ticking = false;
@@ -3882,6 +3554,8 @@
             }
             window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
             window.addEventListener('resize', update, { passive: true });
+            // 切换首页 / 作品集时页面可能没有滚动（已经在顶部），scroll 事件不会触发，导航会停在上一种底色（2026-12-13 修）
+            window.updateNavOnHero = update;
             update();
         })();
     </script>

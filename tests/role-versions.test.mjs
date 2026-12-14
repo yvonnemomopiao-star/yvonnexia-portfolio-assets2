@@ -18,14 +18,12 @@ for (const [key, role] of Object.entries(versions)) {
     for (const id of role.projects) {
         assert.ok(html.includes(`id="${id}"`), `${key} 版本里的作品 ${id} 在 index.html 里找不到`);
     }
-    assert.ok(role.signature && role.signature.length <= 23, `${key} 版本的首屏署名太长，手机上会超出屏幕`);
     const shortLink = readFileSync(new URL(`../${key}/index.html`, import.meta.url), 'utf8');
     assert.ok(shortLink.includes(`?role=${key}`), `${key}/index.html 短链接没有指向 ?role=${key}`);
 }
 
 const scriptAt = html.indexOf('<script src="role-versions.js"></script>');
-const signatureAt = html.indexOf("const signature = document.getElementById('heroSignature');");
-assert.ok(scriptAt > 0 && scriptAt < signatureAt, 'role-versions.js 必须在署名动画脚本之前加载');
+assert.ok(scriptAt > 0, 'index.html 没有加载 role-versions.js');
 assert.ok(html.includes('[data-role-hidden] { display: none !important; }'), '缺少隐藏规则');
 
 console.log(`PASS: ${Object.keys(versions).join(', ')} 版本配置有效`);
