@@ -324,7 +324,7 @@
         .hero-dateline {
             position: absolute;
             left: 50%;
-            top: 3.49cqw;
+            top: 1.89cqw;   /* 2026-12-14 用户：跟标题组一起上移 1.6cqw（原 3.49） */
             width: min(55cqw, 88vw);   /* 版面比屏幕宽时，日期行不超出屏幕 */
             transform: translateX(-50%);
             display: flex;
@@ -339,7 +339,7 @@
         .hero-wordmark {
             position: absolute;
             left: 50%;
-            top: 6.39cqw;
+            top: 4.79cqw;   /* 2026-12-14 用户要求：整组上移 1.6cqw（原 6.39），机器人只盖住名字底边一点；和 iPad 竖屏一致 */
             width: 42cqw;
             height: auto;
             transform: translateX(-50%);
@@ -364,8 +364,8 @@
                 0 0 calc(var(--hero-glow-size) * 1cqw) rgba(255, 255, 238, var(--hero-glow-a));
         }
         /* 字形大写字母高 = 0.6em；top 已经扣掉行框到大写字母顶的距离 */
-        .hero-headline--by { top: 14.41cqw; font-size: 4.25cqw; line-height: 1; font-weight: var(--hero-by-weight, 750); }   /* 署名比 900 的章节标题细，拉开层级（2026-12-10 用户定 750；?hero-tune 可调） */
-        .hero-headline--chapters { top: 18.79cqw; font-size: 8.37cqw; line-height: .669; }
+        .hero-headline--by { top: 12.81cqw; font-size: 4.25cqw; line-height: 1; font-weight: var(--hero-by-weight, 750); }   /* 署名比 900 的章节标题细，拉开层级（2026-12-10 用户定 750；?hero-tune 可调） */
+        .hero-headline--chapters { top: 17.19cqw; font-size: 8.37cqw; line-height: .669; }
         .hero-headline--chapters > span { display: block; width: max-content; margin: 0 auto; }
         .hero-cover-links .hero-headline--chapters > a {
             display: block;
@@ -389,11 +389,7 @@
             .hero-cover-links { width: min(195vw, calc((100vh - 80px) * 2392 / 1209)); }
             /* 日期行贴近导航栏（屏幕顶部往下 88px；版面高 = 50.54cqw），宽度不超过屏宽的 88% */
             .hero-dateline { top: calc(88px - 50vh + 25.27cqw); width: min(55cqw, 88vw); }
-            /* DESIGNED BY 和 PORTFOLIO 一起上移 1.6cqw，YVONNE 不再被机器人顶部挡住（2026-12-11 用户要求） */
-            .hero-wordmark { top: 4.79cqw; }
-            .hero-headline--by { top: 12.81cqw; }
-            /* 四行章节标题也上移 1.6cqw（≈24px），和 DESIGNED BY 保持原来的间距；机器人仍居中（用户 2026-12-11） */
-            .hero-headline--chapters { top: 17.19cqw; }
+            /* 标题组上移 1.6cqw 原先只在这里做（2026-12-11），2026-12-14 起电脑版也一样，已并进基础样式 */
         }
         /* 竖屏版面（手机，宽高比 ≤ 3:5；iPad 竖屏按用户要求沿用电脑版式和比例）：同样的元素重新按版面宽度排，标题围绕屏幕中心（机器人的位置）。
            版面宽度最多 60% 屏高，平板竖屏也能整套放进一屏；机器人缩放由 hero-robot-track.js 按同一个宽度算，
@@ -496,6 +492,15 @@
         #nav-light.nav-on-hero {
             --nav-glass-bg: rgba(200, 200, 242, .12);
             --nav-glass-border: rgba(103, 51, 234, .14);   /* 分割线不用白色（用户），改淡紫（原白 .5） */
+        }
+        /* 2026-12-14 用户：导航压在首屏上时文字用接近白色，按设计系统取首屏标题/日期行同一个白 #fff；
+           选中态沿用线上实心紫，分割线粗细和颜色不变（设计系统：线用品牌紫，不用白） */
+        #nav-light.nav-on-hero nav > a:not([aria-current]),
+        #nav-light.nav-on-hero .portfolio-nav-trigger:not([aria-current]) { color: #fff; }
+        #nav-light.nav-on-hero nav > a:not([aria-current]):hover,
+        #nav-light.nav-on-hero .portfolio-nav-group:hover > .portfolio-nav-trigger:not([aria-current]) {
+            color: #fff;
+            background-color: rgba(103, 51, 234, .14);
         }
         /* Lavender-tinted light navigation: ink and accent come from the brand purple, not neutral grey. */
         #nav-light {
