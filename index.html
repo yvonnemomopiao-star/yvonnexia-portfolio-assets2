@@ -1033,6 +1033,16 @@
             -webkit-mask-repeat: repeat;
             mask-repeat: repeat;
         }
+        /* 报纸式分栏线（用户 2026-12-14 参考图）：只在行与行之间（最上面不加），线和文字块一样宽（取最宽那行），粗细跟字号走（约字号的 4%）；字重 900 → 700 */
+        .chapter-directory nav {
+            --chapter-rule: calc(clamp(34px, 11vw, 190px) * .04) solid rgb(178 184 248 / .55);   /* --c-lilac 55% */
+            width: fit-content;
+            max-width: 100%;
+            margin: 0 auto;
+        }
+        .chapter-directory__link { padding-block: clamp(14px, 1.6vw, 28px); }
+        .chapter-directory__link + .chapter-directory__link { border-top: var(--chapter-rule); }
+        .chapter-directory__title { font-weight: 700; }
         .chapter-directory__detail {
             position: absolute;
             inset: 0;
