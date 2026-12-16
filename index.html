@@ -1287,6 +1287,11 @@
         .chapter-intro { max-width: 36rem; margin-top: clamp(36px, 4.5vw, 64px); }
         .chapter-intro > p { text-wrap: balance; line-height: 1.85; }
         .chapter-intro > p > strong { text-wrap: balance; line-height: 1.55; margin-bottom: 0; }
+        /* 2026-12-16 用户：电脑上引言不要折行（灰色说明段已删，不再需要 36 字的版心）；手机仍自动两行等长 */
+        @media (min-width: 1024px) {
+            .chapter-intro { max-width: none; }
+            .chapter-intro > p > strong { white-space: nowrap; }
+        }
         /* 2026-12-16 用户：导语下面的灰色说明段删掉，只留一句引言（标题 → 紫色标签 → 引言，三层） */
         .display-h2--sm { font-size: clamp(40px, 6vw, 92px); }   /* WORK EXPERIENCE：比 PROJECT EXPERIENCE 小一档 */
         .proj-title { font-family: var(--font-display); font-weight: 700; font-size: clamp(28px, 2.9vw, 42px); line-height: 1.18; letter-spacing: .01em; text-wrap: balance; }
