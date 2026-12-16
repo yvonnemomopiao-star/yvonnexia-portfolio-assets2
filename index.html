@@ -422,13 +422,11 @@
             .hero-dateline { top: calc(88px - 50vh + 25.27cqw); width: min(55cqw, 88vw); }
             /* 标题组上移 1.6cqw 原先只在这里做（2026-12-11），2026-12-14 起电脑版也一样，已并进基础样式 */
         }
-        /* 一句定位（试稿）：在 VISUAL ART 和 SCROLL TO EXPLORE 之间。大字沿用标题的 Alumni Sans + 压扁 86% + 同款柔光，
+        /* 一句定位（2026-12-16 用户定 1a）：在 VISUAL ART 和 SCROLL TO EXPLORE 之间。大字沿用标题的 Alumni Sans + 压扁 86% + 同款柔光，
            小字沿用日期行的 IBM Plex Mono 大写字距；颜色都是标题同一个白 */
         .hero-tagline { position: absolute; left: 0; right: 0; top: 42.4cqw; margin: 0; text-align: center; color: #fff; }
-        .hero-tagline[hidden] { display: none; }
         .hero-tagline p { margin: 0; white-space: nowrap; }
-        .hero-tagline__big { font: 800 2.9cqw/1 var(--font-display); }
-        .hero-tagline--statement .hero-tagline__big { font-size: 3.4cqw; }
+        .hero-tagline__big { font: 800 1.6cqw/1 var(--font-display); letter-spacing: .04em; }
         .hero-tagline__big > span {
             display: inline-block;
             transform: scaleX(.86);
@@ -438,17 +436,9 @@
         }
         .hero-tagline__small { margin-top: .75cqw !important; font: 600 .78cqw/1.4 var(--font-mono); letter-spacing: .2em; text-transform: uppercase; }
         .hero-tagline__small > span { display: inline-block; }
-        .hero-tagline--small .hero-tagline__big { font-size: 1.6cqw; letter-spacing: .04em; }
-        .hero-tagline--line { top: 43.6cqw; }
-        .hero-tagline--line .hero-tagline__small { font-size: .9cqw; font-weight: 500; }
-        .hero-tagline--line b { font-weight: 700; }
         @media (max-aspect-ratio: 3/5) {
             .hero-tagline { top: calc(50% - 9.5vw + 44.5cqw); }
-            .hero-tagline__big { font-size: 8.4cqw; }
-            .hero-tagline--statement .hero-tagline__big { font-size: 8.4cqw; }
-            .hero-tagline--small .hero-tagline__big { font-size: 5cqw; }
-            .hero-tagline--line { top: calc(50% - 9.5vw + 46cqw); }
-            .hero-tagline--line .hero-tagline__small { font-size: 2.8cqw; }
+            .hero-tagline__big { font-size: 5cqw; }
             .hero-tagline p { white-space: normal; }
             .hero-tagline__small { margin-top: 1.8cqw !important; font-size: 2.5cqw; letter-spacing: .1em; padding: 0 6cqw; }
         }
@@ -1876,30 +1866,11 @@
                         <span data-ripple-clear>UI / PRODUCT</span>
                         <span data-ripple-clear>VISUAL ART</span>
                     </p>
-                    <!-- 一句定位（2026-12-14 试稿）：?tagline=1 / ?tagline=3 切换，不带参数不显示 -->
-                    <div class="hero-tagline" data-tagline="1" hidden>
+                    <!-- 一句定位（2026-12-16 用户定 1a）：岗位名用标题字体缩小，下面一行等宽小字 -->
+                    <div class="hero-tagline">
                         <p class="hero-tagline__big"><span data-ripple-clear>AI VISUAL DESIGNER</span></p>
                         <p class="hero-tagline__small"><span data-ripple-clear>From concept art to production-ready AI pipelines</span></p>
                     </div>
-                    <!-- 1a：AI VISUAL DESIGNER 缩小一半；1b：并成一行小字，岗位名加粗提亮 -->
-                    <div class="hero-tagline hero-tagline--small" data-tagline="1a" hidden>
-                        <p class="hero-tagline__big"><span data-ripple-clear>AI VISUAL DESIGNER</span></p>
-                        <p class="hero-tagline__small"><span data-ripple-clear>From concept art to production-ready AI pipelines</span></p>
-                    </div>
-                    <div class="hero-tagline hero-tagline--line" data-tagline="1b" hidden>
-                        <p class="hero-tagline__small"><span data-ripple-clear><b>AI Visual Designer</b> — from concept art to production-ready AI pipelines</span></p>
-                    </div>
-                    <div class="hero-tagline hero-tagline--statement" data-tagline="3" hidden>
-                        <p class="hero-tagline__big"><span data-ripple-clear>I DESIGN WITH AI, NOT JUST PROMPT IT.</span></p>
-                        <p class="hero-tagline__small"><span data-ripple-clear>AI Visual Designer · Concept art to AI pipelines</span></p>
-                    </div>
-                    <script>
-                        (function () {
-                            var t = new URLSearchParams(location.search).get('tagline');
-                            var el = t && document.querySelector('.hero-tagline[data-tagline="' + t.replace(/[^0-9a-z]/g, '') + '"]');
-                            if (el) el.hidden = false;
-                        })();
-                    </script>
                 </div></div>
                 <!-- 同一组章节标题的可点击层：透明文字盖在最上面（机器人会吃掉鼠标事件） -->
                 <div class="hero-cover-links">
