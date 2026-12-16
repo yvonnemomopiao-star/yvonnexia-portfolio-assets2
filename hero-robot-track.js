@@ -16,7 +16,25 @@
     probe.setAttribute('aria-hidden', 'true');
     probe.style.cssText = 'position:absolute;left:var(--robot-x);top:var(--robot-y);width:var(--robot-hole);height:var(--robot-feather);pointer-events:none;visibility:hidden';
     home.appendChild(probe);
+    // 右下角 Built with Spline 标志（免费版必须保留）：量出它在首屏里的位置，写成 --badge-x/y/w/h，
+    // CSS 用它在纸纹、叠色、水波小字这几层上挖一个同形状的洞，标志就不会被叠脏（用户 2026-12-14）。
+    var badgeKey = '';
+    function syncBadge() {
+        var L = viewer.shadowRoot && viewer.shadowRoot.querySelector('#logo');
+        var r = L && L.getBoundingClientRect(), x = 0, y = 0, w = 0, h = 0;
+        if (r && r.width && getComputedStyle(L).display !== 'none') {
+            var hr = home.getBoundingClientRect();
+            x = Math.round(r.left - hr.left); y = Math.round(r.top - hr.top);
+            w = Math.round(r.width); h = Math.round(r.height);
+        }
+        var key = x + ',' + y + ',' + w + ',' + h;
+        if (key === badgeKey) return;
+        badgeKey = key;
+        home.style.setProperty('--badge-x', x + 'px'); home.style.setProperty('--badge-y', y + 'px');
+        home.style.setProperty('--badge-w', w + 'px'); home.style.setProperty('--badge-h', h + 'px');
+    }
     function publish() {
+        syncBadge();
         var o = { x: probe.offsetLeft, y: probe.offsetTop, r: probe.offsetWidth, f: probe.offsetHeight };
         var p = window.heroRobot;
         if (p && p.x === o.x && p.y === o.y && p.r === o.r && p.f === o.f) return;
