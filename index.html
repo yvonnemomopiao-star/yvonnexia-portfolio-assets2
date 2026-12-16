@@ -1277,12 +1277,14 @@
         .display-h2 { font-family: var(--font-display); font-weight: 800; font-size: clamp(44px, 6.8vw, 104px); line-height: 1.06; letter-spacing: .02em; text-wrap: balance; }
         /* 2026-12-16 用户：大标题和副标题的间距电脑/手机不成比例（固定 16px：电脑 104px 字显得贴、手机 44px 字显得散）。
            改成跟着字号走：约 0.12em，最小 6px、最大 14px；副标题折行时两行等长 */
-        h2.display-h2 { margin-bottom: clamp(6px, .12em, 14px); }
-        h2.display-h2 + p { text-wrap: balance; }
+        /* 2026-12-16 再调（用户：三层字间距差不多，看不出分组）：紫色标签贴住大标题（大写字没有下伸，行框底下本来就留了空），
+           引言和标签拉开约 4 倍，形成「标题+标签」一组、引言另一组 */
+        h2.display-h2 { margin-bottom: 0; }
+        h2.display-h2 + p { text-wrap: balance; margin-bottom: 0; }
         /* 章节导语（引言 + 说明，2026-12-16 用户要求按 Impeccable typeset 规则整理）：
            中文正文一行控制在约 36 字（原 800px 一行近 50 字，居中多行难读）；短的居中段落两行等长，避免最后一行只剩几个字；
            深色底上的浅色字行距略加大；标签到引言的距离从 80px 收到约 48px，引言和说明仍是一组 */
-        .chapter-intro { max-width: 36rem; margin-top: clamp(24px, 2.5vw, 40px); }
+        .chapter-intro { max-width: 36rem; margin-top: clamp(36px, 4.5vw, 64px); }
         .chapter-intro > p { text-wrap: balance; line-height: 1.85; }
         .chapter-intro > p > strong { text-wrap: balance; line-height: 1.55; margin-bottom: 0; }
         /* 2026-12-16 用户：导语下面的灰色说明段删掉，只留一句引言（标题 → 紫色标签 → 引言，三层） */
