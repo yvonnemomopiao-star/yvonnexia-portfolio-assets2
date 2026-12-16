@@ -104,7 +104,7 @@
             overflow: hidden;
             transform: translateX(-50%);
             border: 3px solid #ffffffce;
-            border-radius: 14px;
+            border-radius: 0;
             background: #ffffff08;
             box-shadow: 0 0 5px #fffa, 0 0 15px #fff5, inset 0 0 8px #fff4;
         }
@@ -113,7 +113,7 @@
             width: 0;
             height: 100%;
             overflow: hidden;
-            border-radius: 8px;
+            border-radius: 0;
             will-change: width;
         }
         .site-preloader__stripes {
@@ -137,7 +137,7 @@
             50% { opacity: .68; }
         }
         @media (max-width: 480px) {
-            .site-preloader__track { height: 34px; border-radius: 11px; }
+            .site-preloader__track { height: 34px; border-radius: 0; }
         }
         @media (prefers-reduced-motion: reduce) {
             .site-preloader, .site-preloader__fill { transition: none; }
@@ -498,7 +498,7 @@
         .hero-scroll-cue:focus-visible {
             outline: 2px solid var(--c-brand);
             outline-offset: 6px;
-            border-radius: 999px;
+            border-radius: 0;
         }
 
         /* Keep the header glass on a sibling layer so dropdowns can blur the page. */
@@ -805,8 +805,8 @@
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
         .custom-scrollbar::-webkit-scrollbar { height: 6px; }
-        .custom-scrollbar::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.1); border-radius: 8px; }
-        .custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(229, 231, 235, 0.5); border-radius: 8px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.1); border-radius: 0; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(229, 231, 235, 0.5); border-radius: 0; }
         .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: rgba(229, 231, 235, 0.85); }
         .custom-scrollbar { scrollbar-width: thin; scrollbar-color: rgba(229, 231, 235, 0.5) rgba(255, 255, 255, 0.1); }
 
@@ -926,7 +926,7 @@
             z-index: 5;
             min-width: 210px;
             padding: 12px 14px;
-            border-radius: 10px;
+            border-radius: 0;
             border: 1px solid rgba(255, 255, 255, .14);
             background: rgba(12, 12, 16, .92);
             backdrop-filter: blur(8px);
@@ -1045,7 +1045,7 @@
         .about-hello__avatar img { width: 100%; height: 100%; object-fit: contain; transition: transform .5s; }
         .about-hello:hover .about-hello__avatar img { transform: scale(1.03); }
         .about-hello__lottie { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); width: 100%; aspect-ratio: 1348 / 442; pointer-events: none; z-index: 2; }
-        .about-card__panel { background: rgba(255,255,255,.82); border: 1px solid rgba(178, 184, 248, .45); border-radius: 22px; padding: clamp(28px, 5vw, 64px) clamp(20px, 6vw, 76px); box-shadow: 0 10px 40px rgba(103,51,234,.05); }
+        .about-card__panel { background: rgba(255,255,255,.82); border: 1px solid rgba(178, 184, 248, .45); border-radius: 0; padding: clamp(28px, 5vw, 64px) clamp(20px, 6vw, 76px); box-shadow: 0 10px 40px rgba(103,51,234,.05); }
         .about-card__title { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: clamp(24px, 2.5vw, 32px); letter-spacing: .02em; color: #2a2840; text-transform: uppercase; font-family: var(--font-display); padding-bottom: 10px; border-bottom: 1px solid #e4e3f3; margin-bottom: 18px; }
         .about-card__title--center { justify-content: center; border: 0; gap: 24px; margin-bottom: 28px; font-family: var(--font-display); font-weight: 800; letter-spacing: .02em; font-size: clamp(40px, 4.6vw, 64px); color: #1f1d2e; }
         /* ✦ 和大写字母同高（Alumni Sans 大写高 ≈ .6em，✦ 字形 ≈ .95em → .63em），两者都坐在基线上，所以上下居中 */
@@ -1059,10 +1059,10 @@
         .about-list li > span[aria-hidden] { color: var(--c-brand-soft); font-size: 11px; flex-shrink: 0; }
         .about-link { color: inherit; text-decoration: underline; text-decoration-color: var(--c-lilac); text-underline-offset: 3px; }
         .about-link:hover { color: var(--c-brand-ink); }
-        .about-qr { margin-left: 8px; font: 600 10px/1 'Inter', sans-serif; padding: 4px 6px; border-radius: 6px; background: var(--c-brand-tint); color: var(--c-brand-ink); cursor: pointer; }
+        .about-qr { margin-left: 8px; font: 600 10px/1 'Inter', sans-serif; padding: 4px 6px; border-radius: 0; background: var(--c-brand-tint); color: var(--c-brand-ink); cursor: pointer; }
         .about-qr:hover { background: var(--c-brand-soft); color: #fff; }
         .about-tags { display: flex; flex-wrap: wrap; gap: 10px; }
-        .about-tags li { padding: 6px 16px; border: 1.5px solid #8b88a8; border-radius: 999px; font-size: 14px; color: #3d3b52; }
+        .about-tags li { padding: 6px 16px; border: 1.5px solid #8b88a8; border-radius: 0; font-size: 14px; color: #3d3b52; }
         .skill-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 72px)); gap: 16px 14px; }
         .skill-chip { display: grid; justify-items: center; gap: 6px; }
         .skill-chip__icon { width: 56px; height: 56px; border-radius: 12px; overflow: hidden; background: #fff; border: 1px solid #e4e4ea; display: grid; place-items: center; transition: border-color .2s, box-shadow .2s, transform .2s; }
@@ -1222,7 +1222,7 @@
             align-items: center;
             gap: 22px;
             padding: 10px 24px;
-            border-radius: 999px;
+            border-radius: 0;
             background: var(--c-brand);
             color: #fff;
             font: 600 13px/1 var(--font-mono);
@@ -1283,11 +1283,11 @@
         .veyra-process__title span { font-size: 12px; color: var(--wr-muted, #9a9aa8); font-weight: 400; text-transform: uppercase; letter-spacing: .1em; margin-left: 8px; }
         .veyra-process__lead { color: var(--wr-body, #b9b9c6); font-size: 14px; line-height: 1.7; margin: 0 0 20px; }
         .veyra-process__steps { list-style: none; padding: 0; margin: 0 0 28px; display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 12px; }
-        .veyra-process__steps li { border: 1px solid rgba(255,255,255,.1); border-radius: 8px; padding: 12px 14px; color: #d1d5db; font-size: 13px; line-height: 1.5; }
+        .veyra-process__steps li { border: 1px solid rgba(255,255,255,.1); border-radius: 0; padding: 12px 14px; color: #d1d5db; font-size: 13px; line-height: 1.5; }
         .veyra-process__steps b { display: block; color: var(--c-brand-soft); font-size: 12px; letter-spacing: .1em; margin-bottom: 4px; }
         .veyra-process__pair { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
         .veyra-process__pair figure { margin: 0; }
-        .veyra-process__pair img { display: block; width: 100%; aspect-ratio: 1440 / 921; object-fit: cover; object-position: top left; border-radius: 8px; border: 1px solid rgba(255,255,255,.1); }
+        .veyra-process__pair img { display: block; width: 100%; aspect-ratio: 1440 / 921; object-fit: cover; object-position: top left; border-radius: 0; border: 1px solid rgba(255,255,255,.1); }
         .veyra-process__pair figcaption { margin-top: 10px; color: var(--wr-body, #b9b9c6); font-size: 13px; line-height: 1.6; }
         .veyra-process__pair figcaption b { color: #fff; margin-right: 8px; }
         .veyra-process__why { margin: 16px 0 0; padding-left: 14px; border-left: 2px solid var(--c-brand-soft); color: #d1d5db; font-size: 14px; line-height: 1.7; }
@@ -1296,14 +1296,14 @@
         .veyra-process__colors { margin: 0 0 28px; }
         .veyra-process__swatches { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 12px; }
         .veyra-process__swatches figure { margin: 0; }
-        .veyra-process__swatches img { display: block; width: 100%; aspect-ratio: 1496 / 642; object-fit: cover; object-position: top left; border-radius: 6px; border: 1px solid rgba(255,255,255,.1); }
+        .veyra-process__swatches img { display: block; width: 100%; aspect-ratio: 1496 / 642; object-fit: cover; object-position: top left; border-radius: 0; border: 1px solid rgba(255,255,255,.1); }
         .veyra-process__swatches .is-chosen img { border-color: var(--c-brand-soft); }
         .veyra-process__swatches figcaption { margin-top: 8px; color: var(--wr-body, #b9b9c6); font-size: 12px; line-height: 1.5; }
         .veyra-process__swatches figcaption b { color: #fff; margin-right: 6px; }
         .veyra-process__swatches .is-chosen figcaption { color: var(--c-brand-soft); }
         @media (max-width: 767px) {
             .veyra-process__swatches { grid-template-columns: 1fr 1fr; }
-            .veyra-process__steps { grid-template-columns: 1fr; gap: 0; border: 1px solid rgba(255,255,255,.1); border-radius: 8px; }
+            .veyra-process__steps { grid-template-columns: 1fr; gap: 0; border: 1px solid rgba(255,255,255,.1); border-radius: 0; }
             .veyra-process__steps li { border: 0; border-radius: 0; padding: 10px 14px; display: flex; gap: 12px; }
             .veyra-process__steps li + li { border-top: 1px solid rgba(255,255,255,.06); }
             .veyra-process__steps b { display: inline; margin: 0; }
@@ -1470,15 +1470,15 @@
     <header id="nav-light" class="site-nav fixed top-0 left-0 w-full z-[100] border-b border-gray-200/50 shadow-[0_4px_30px_rgba(0,0,0,0.03)]">
         <div class="max-w-[1440px] mx-auto px-4 md:px-8 lg:px-12 h-14 md:h-16 flex items-center justify-center overflow-visible">
             <nav class="flex items-center gap-1 sm:gap-2 md:gap-4 lg:gap-6 overflow-x-auto md:overflow-visible no-scrollbar mx-4">
-                <a href="#home" data-page="home" class="px-3 py-1.5 md:px-4 md:py-2 text-[11px] md:text-xs lg:text-sm font-bold text-gray-800 bg-gray-200/50 hover:text-purple-700 hover:bg-purple-50 rounded-lg transition-all whitespace-nowrap cursor-pointer">首页</a>
+                <a href="#home" data-page="home" class="px-3 py-1.5 md:px-4 md:py-2 text-[11px] md:text-xs lg:text-sm font-bold text-gray-800 bg-gray-200/50 hover:text-purple-700 hover:bg-purple-50 transition-all whitespace-nowrap cursor-pointer">首页</a>
                 
                 <div class="portfolio-nav-group relative group">
-                    <a href="#portfolio" data-page="portfolio" class="portfolio-nav-trigger px-3 py-1.5 md:px-4 md:py-2 text-[11px] md:text-xs lg:text-sm font-bold text-gray-600 group-hover:text-purple-700 group-hover:bg-purple-50 rounded-lg transition-all whitespace-nowrap cursor-pointer flex items-center gap-1">
+                    <a href="#portfolio" data-page="portfolio" class="portfolio-nav-trigger px-3 py-1.5 md:px-4 md:py-2 text-[11px] md:text-xs lg:text-sm font-bold text-gray-600 group-hover:text-purple-700 group-hover:bg-purple-50 transition-all whitespace-nowrap cursor-pointer flex items-center gap-1">
                         作品集
                         <svg class="w-3 h-3 opacity-50 group-hover:rotate-180 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
                     </a>
                     <div class="portfolio-nav-menu absolute top-full left-1/2 -translate-x-1/2 pt-4 invisible group-hover:visible pointer-events-none group-hover:pointer-events-auto w-[680px] hidden md:block">
-                        <div class="portfolio-nav-panel border rounded-2xl shadow-xl p-6 grid grid-cols-2 gap-8 text-left font-inter">
+                        <div class="portfolio-nav-panel border shadow-xl p-6 grid grid-cols-2 gap-8 text-left font-inter">
                             <div>
                                 <h4 class="text-[10px] text-gray-500 font-bold uppercase tracking-widest mb-4 flex items-center gap-2 border-b border-gray-100 pb-2">
                                     <span class="w-1.5 h-1.5 bg-gray-300 rounded-full"></span>AIGC 工业化管线与商业交付
@@ -1489,21 +1489,21 @@
                                     <div class="text-[10px] text-gray-400 font-bold tracking-widest mt-1 mb-1 px-2 flex items-center">
                                         <span class="opacity-40 mr-1">— ✦</span> 企划 I：PAPARAZZI MV 全案 <span class="opacity-40 ml-1">—</span>
                                     </div>
-                                    <a href="#proj-01" data-page="portfolio" data-target="proj-01" class="flex items-center gap-3 p-2 -mx-2 rounded-xl hover:bg-gray-100 transition-colors cursor-pointer group/item">
+                                    <a href="#proj-01" data-page="portfolio" data-target="proj-01" class="flex items-center gap-3 p-2 -mx-2 hover:bg-gray-100 transition-colors cursor-pointer group/item">
                                         <div class="w-8 h-8 flex items-center justify-center shrink-0 text-gray-400 group-hover/item:text-gray-900 font-black text-sm md:text-base transition-colors">01</div>
                                         <div class="flex flex-col justify-center">
                                             <div class="text-xs font-bold text-gray-800 group-hover/item:text-gray-900 leading-tight mb-0.5">MV场景概念设计</div>
                                             <div class="text-[10px] text-gray-500 leading-tight">If the police arrive</div>
                                         </div>
                                     </a>
-                                    <a href="#proj-02" data-page="portfolio" data-target="proj-02" class="flex items-center gap-3 p-2 -mx-2 rounded-xl hover:bg-gray-100 transition-colors cursor-pointer group/item">
+                                    <a href="#proj-02" data-page="portfolio" data-target="proj-02" class="flex items-center gap-3 p-2 -mx-2 hover:bg-gray-100 transition-colors cursor-pointer group/item">
                                         <div class="w-8 h-8 flex items-center justify-center shrink-0 text-gray-400 group-hover/item:text-gray-900 font-black text-sm md:text-base transition-colors">02</div>
                                         <div class="flex flex-col justify-center">
                                             <div class="text-xs font-bold text-gray-800 group-hover/item:text-gray-900 leading-tight mb-0.5">K-POP AIMV 宣发</div>
                                             <div class="text-[10px] text-gray-500 leading-tight">暗黑天使电影时尚研究</div>
                                         </div>
                                     </a>
-                                    <a href="#proj-03" data-page="portfolio" data-target="proj-03" class="flex items-center gap-3 p-2 -mx-2 rounded-xl hover:bg-gray-100 transition-colors cursor-pointer group/item">
+                                    <a href="#proj-03" data-page="portfolio" data-target="proj-03" class="flex items-center gap-3 p-2 -mx-2 hover:bg-gray-100 transition-colors cursor-pointer group/item">
                                         <div class="w-8 h-8 flex items-center justify-center shrink-0 text-gray-400 group-hover/item:text-gray-900 font-black text-sm md:text-base transition-colors">03</div>
                                         <div class="flex flex-col justify-center">
                                             <div class="text-xs font-bold text-gray-800 group-hover/item:text-gray-900 leading-tight mb-0.5">MV海外预热贴片广告</div>
@@ -1515,14 +1515,14 @@
                                     <div class="text-[10px] text-gray-400 font-bold tracking-widest mt-3 mb-1 px-2 flex items-center">
                                         <span class="opacity-40 mr-1">— ✦</span> 企划 II：ADAM 音乐节视觉 <span class="opacity-40 ml-1">—</span>
                                     </div>
-                                    <a href="#proj-04" data-page="portfolio" data-target="proj-04" class="flex items-center gap-3 p-2 -mx-2 rounded-xl hover:bg-gray-100 transition-colors cursor-pointer group/item">
+                                    <a href="#proj-04" data-page="portfolio" data-target="proj-04" class="flex items-center gap-3 p-2 -mx-2 hover:bg-gray-100 transition-colors cursor-pointer group/item">
                                         <div class="w-8 h-8 flex items-center justify-center shrink-0 text-gray-400 group-hover/item:text-gray-900 font-black text-sm md:text-base transition-colors">04</div>
                                         <div class="flex flex-col justify-center">
                                             <div class="text-xs font-bold text-gray-800 group-hover/item:text-gray-900 leading-tight mb-0.5">K-Pop 舞台视效设计</div>
                                             <div class="text-[10px] text-gray-500 leading-tight">仿生人概念设计</div>
                                         </div>
                                     </a>
-                                    <a href="#proj-05" data-page="portfolio" data-target="proj-05" class="flex items-center gap-3 p-2 -mx-2 rounded-xl hover:bg-gray-100 transition-colors cursor-pointer group/item">
+                                    <a href="#proj-05" data-page="portfolio" data-target="proj-05" class="flex items-center gap-3 p-2 -mx-2 hover:bg-gray-100 transition-colors cursor-pointer group/item">
                                         <div class="w-8 h-8 flex items-center justify-center shrink-0 text-gray-400 group-hover/item:text-gray-900 font-black text-sm md:text-base transition-colors">05</div>
                                         <div class="flex flex-col justify-center">
                                             <div class="text-xs font-bold text-gray-800 group-hover/item:text-gray-900 leading-tight mb-0.5">音乐节海报：数字生命</div>
@@ -1534,7 +1534,7 @@
                                     <div class="text-[10px] text-gray-400 font-bold tracking-widest mt-3 mb-1 px-2 flex items-center">
                                         <span class="opacity-40 mr-1">— ✦</span> 企划 III：BOSS 手办开发 <span class="opacity-40 ml-1">—</span>
                                     </div>
-                                    <a href="#proj-06" data-page="portfolio" data-target="proj-06" class="flex items-center gap-3 p-2 -mx-2 rounded-xl hover:bg-gray-100 transition-colors cursor-pointer group/item">
+                                    <a href="#proj-06" data-page="portfolio" data-target="proj-06" class="flex items-center gap-3 p-2 -mx-2 hover:bg-gray-100 transition-colors cursor-pointer group/item">
                                         <div class="w-8 h-8 flex items-center justify-center shrink-0 text-gray-400 group-hover/item:text-gray-900 font-black text-sm md:text-base transition-colors">06</div>
                                         <div class="flex flex-col justify-center">
                                             <div class="text-xs font-bold text-gray-800 group-hover/item:text-gray-900 leading-tight mb-0.5">Q版手办概念设计</div>
@@ -1550,14 +1550,14 @@
                                         <span class="w-1.5 h-1.5 bg-gray-300 rounded-full"></span>AI 模型探索
                                     </h4>
                                     <div class="flex flex-col gap-1">
-                                        <a href="#proj-07" data-page="portfolio" data-target="proj-07" class="flex items-center gap-3 p-2 -mx-2 rounded-xl hover:bg-gray-100 transition-colors cursor-pointer group/item">
+                                        <a href="#proj-07" data-page="portfolio" data-target="proj-07" class="flex items-center gap-3 p-2 -mx-2 hover:bg-gray-100 transition-colors cursor-pointer group/item">
                                             <div class="w-8 h-8 flex items-center justify-center shrink-0 text-gray-400 group-hover/item:text-gray-900 font-black text-sm md:text-base transition-colors">07</div>
                                             <div class="flex flex-col justify-center">
                                                 <div class="text-xs font-bold text-gray-800 group-hover/item:text-gray-900 leading-tight mb-0.5">专属 LoRA 模型炼制</div>
                                                 <div class="text-[10px] text-gray-500 leading-tight">底层控制与风格克隆</div>
                                             </div>
                                         </a>
-                                        <a href="#proj-08" data-page="portfolio" data-target="proj-08" class="flex items-center gap-3 p-2 -mx-2 rounded-xl hover:bg-gray-100 transition-colors cursor-pointer group/item">
+                                        <a href="#proj-08" data-page="portfolio" data-target="proj-08" class="flex items-center gap-3 p-2 -mx-2 hover:bg-gray-100 transition-colors cursor-pointer group/item">
                                             <div class="w-8 h-8 flex items-center justify-center shrink-0 text-gray-400 group-hover/item:text-gray-900 font-black text-sm md:text-base transition-colors">08</div>
                                             <div class="flex flex-col justify-center">
                                                 <div class="text-xs font-bold text-gray-800 group-hover/item:text-gray-900 leading-tight mb-0.5">互动粒子视觉实验</div>
@@ -1571,21 +1571,21 @@
                                         <span class="w-1.5 h-1.5 bg-gray-300 rounded-full"></span>UI / Product
                                     </h4>
                                     <div class="flex flex-col gap-1">
-                                        <a href="#proj-ui-01" data-page="portfolio" data-target="proj-ui-01" class="flex items-center gap-3 p-2 -mx-2 rounded-xl hover:bg-gray-100 transition-colors cursor-pointer group/item">
+                                        <a href="#proj-ui-01" data-page="portfolio" data-target="proj-ui-01" class="flex items-center gap-3 p-2 -mx-2 hover:bg-gray-100 transition-colors cursor-pointer group/item">
                                             <div class="w-8 h-8 flex items-center justify-center shrink-0 text-gray-400 group-hover/item:text-gray-900 font-black text-sm md:text-base transition-colors">09</div>
                                             <div class="flex flex-col justify-center">
                                                 <div class="text-xs font-bold text-gray-800 group-hover/item:text-gray-900 leading-tight mb-0.5">短剧 App 图标 A/B 测试</div>
                                                 <div class="text-[10px] text-gray-500 leading-tight">上线图标与数据验证</div>
                                             </div>
                                         </a>
-                                        <a href="#proj-ui-02" data-page="portfolio" data-target="proj-ui-02" class="flex items-center gap-3 p-2 -mx-2 rounded-xl hover:bg-gray-100 transition-colors cursor-pointer group/item">
+                                        <a href="#proj-ui-02" data-page="portfolio" data-target="proj-ui-02" class="flex items-center gap-3 p-2 -mx-2 hover:bg-gray-100 transition-colors cursor-pointer group/item">
                                             <div class="w-8 h-8 flex items-center justify-center shrink-0 text-gray-400 group-hover/item:text-gray-900 font-black text-sm md:text-base transition-colors">10</div>
                                             <div class="flex flex-col justify-center">
                                                 <div class="text-xs font-bold text-gray-800 group-hover/item:text-gray-900 leading-tight mb-0.5">Veyra 股票研究应用</div>
                                                 <div class="text-[10px] text-gray-500 leading-tight">桌面产品设计 · 开发中</div>
                                             </div>
                                         </a>
-                                        <a href="#proj-ui-03" data-page="portfolio" data-target="proj-ui-03" class="flex items-center gap-3 p-2 -mx-2 rounded-xl hover:bg-gray-100 transition-colors cursor-pointer group/item">
+                                        <a href="#proj-ui-03" data-page="portfolio" data-target="proj-ui-03" class="flex items-center gap-3 p-2 -mx-2 hover:bg-gray-100 transition-colors cursor-pointer group/item">
                                             <div class="w-8 h-8 flex items-center justify-center shrink-0 text-gray-400 group-hover/item:text-gray-900 font-black text-sm md:text-base transition-colors">11</div>
                                             <div class="flex flex-col justify-center">
                                                 <div class="text-xs font-bold text-gray-800 group-hover/item:text-gray-900 leading-tight mb-0.5">Lumina AIGC 工作台</div>
@@ -1599,21 +1599,21 @@
                                         <span class="w-1.5 h-1.5 bg-gray-300 rounded-full"></span>传统美学落地
                                     </h4>
                                     <div class="flex flex-col gap-1">
-                                        <a href="#proj-09" data-page="portfolio" data-target="proj-09" class="flex items-center gap-3 p-2 -mx-2 rounded-xl hover:bg-gray-100 transition-colors cursor-pointer group/item">
+                                        <a href="#proj-09" data-page="portfolio" data-target="proj-09" class="flex items-center gap-3 p-2 -mx-2 hover:bg-gray-100 transition-colors cursor-pointer group/item">
                                             <div class="w-8 h-8 flex items-center justify-center shrink-0 text-gray-400 group-hover/item:text-gray-900 font-black text-sm md:text-base transition-colors">12</div>
                                             <div class="flex flex-col justify-center">
                                                 <div class="text-xs font-bold text-gray-800 group-hover/item:text-gray-900 leading-tight mb-0.5">游戏：欧美卡通风格 RPG</div>
                                                 <div class="text-[10px] text-gray-500 leading-tight">游戏地图关卡及建筑设计</div>
                                             </div>
                                         </a>
-                                        <a href="#proj-10" data-page="portfolio" data-target="proj-10" class="flex items-center gap-3 p-2 -mx-2 rounded-xl hover:bg-gray-100 transition-colors cursor-pointer group/item">
+                                        <a href="#proj-10" data-page="portfolio" data-target="proj-10" class="flex items-center gap-3 p-2 -mx-2 hover:bg-gray-100 transition-colors cursor-pointer group/item">
                                             <div class="w-8 h-8 flex items-center justify-center shrink-0 text-gray-400 group-hover/item:text-gray-900 font-black text-sm md:text-base transition-colors">13</div>
                                             <div class="flex flex-col justify-center">
                                                 <div class="text-xs font-bold text-gray-800 group-hover/item:text-gray-900 leading-tight mb-0.5">游戏：女性向恋爱换装</div>
                                                 <div class="text-[10px] text-gray-500 leading-tight">游戏场景及loading图绘制</div>
                                             </div>
                                         </a>
-                                        <a href="#proj-11" data-page="portfolio" data-target="proj-11" class="flex items-center gap-3 p-2 -mx-2 rounded-xl hover:bg-gray-100 transition-colors cursor-pointer group/item">
+                                        <a href="#proj-11" data-page="portfolio" data-target="proj-11" class="flex items-center gap-3 p-2 -mx-2 hover:bg-gray-100 transition-colors cursor-pointer group/item">
                                             <div class="w-8 h-8 flex items-center justify-center shrink-0 text-gray-400 group-hover/item:text-gray-900 font-black text-sm md:text-base transition-colors">14</div>
                                             <div class="flex flex-col justify-center">
                                                 <div class="text-xs font-bold text-gray-800 group-hover/item:text-gray-900 leading-tight mb-0.5">日本动画场景美术</div>
@@ -1627,9 +1627,9 @@
                     </div>
                 </div>
 
-                <a href="#about" data-page="about" class="px-3 py-1.5 md:px-4 md:py-2 text-[11px] md:text-xs lg:text-sm font-bold text-gray-600 hover:text-purple-700 hover:bg-purple-50 rounded-lg transition-all whitespace-nowrap cursor-pointer">关于我</a>
-                <a href="#experience" data-page="experience" class="px-3 py-1.5 md:px-4 md:py-2 text-[11px] md:text-xs lg:text-sm font-bold text-gray-600 hover:text-purple-700 hover:bg-purple-50 rounded-lg transition-all whitespace-nowrap cursor-pointer">职业经历</a>
-                <a href="#contact" data-page="contact" class="px-3 py-1.5 md:px-4 md:py-2 text-[11px] md:text-xs lg:text-sm font-bold text-gray-600 hover:text-purple-700 hover:bg-purple-50 rounded-lg transition-all whitespace-nowrap cursor-pointer">联系我</a>
+                <a href="#about" data-page="about" class="px-3 py-1.5 md:px-4 md:py-2 text-[11px] md:text-xs lg:text-sm font-bold text-gray-600 hover:text-purple-700 hover:bg-purple-50 transition-all whitespace-nowrap cursor-pointer">关于我</a>
+                <a href="#experience" data-page="experience" class="px-3 py-1.5 md:px-4 md:py-2 text-[11px] md:text-xs lg:text-sm font-bold text-gray-600 hover:text-purple-700 hover:bg-purple-50 transition-all whitespace-nowrap cursor-pointer">职业经历</a>
+                <a href="#contact" data-page="contact" class="px-3 py-1.5 md:px-4 md:py-2 text-[11px] md:text-xs lg:text-sm font-bold text-gray-600 hover:text-purple-700 hover:bg-purple-50 transition-all whitespace-nowrap cursor-pointer">联系我</a>
             </nav>
         </div>
     </header>
@@ -1637,15 +1637,15 @@
     <header id="nav-dark" class="site-nav fixed top-0 left-0 w-full z-[100] border-b border-white/10 shadow-[0_4px_30px_rgba(0,0,0,0.5)] hidden">
         <div class="max-w-[1440px] mx-auto px-4 md:px-8 lg:px-12 h-14 md:h-16 flex items-center justify-center overflow-visible">
             <nav class="flex items-center gap-1 sm:gap-2 md:gap-4 lg:gap-6 overflow-x-auto md:overflow-visible no-scrollbar mx-4">
-                <a href="#home" data-page="home" class="px-3 py-1.5 md:px-4 md:py-2 text-[11px] md:text-xs lg:text-sm font-bold text-gray-400 hover:text-purple-400 hover:bg-purple-500/20 rounded-lg transition-all whitespace-nowrap cursor-pointer">首页</a>
+                <a href="#home" data-page="home" class="px-3 py-1.5 md:px-4 md:py-2 text-[11px] md:text-xs lg:text-sm font-bold text-gray-400 hover:text-purple-400 hover:bg-purple-500/20 transition-all whitespace-nowrap cursor-pointer">首页</a>
                 
                 <div class="portfolio-nav-group relative group">
-                    <a href="#portfolio" data-page="portfolio" class="portfolio-nav-trigger px-3 py-1.5 md:px-4 md:py-2 text-[11px] md:text-xs lg:text-sm font-bold text-white bg-white/10 group-hover:text-[#f3f3fc] group-hover:bg-purple-500/20 rounded-lg transition-all whitespace-nowrap cursor-pointer flex items-center gap-1">
+                    <a href="#portfolio" data-page="portfolio" class="portfolio-nav-trigger px-3 py-1.5 md:px-4 md:py-2 text-[11px] md:text-xs lg:text-sm font-bold text-white bg-white/10 group-hover:text-[#f3f3fc] group-hover:bg-purple-500/20 transition-all whitespace-nowrap cursor-pointer flex items-center gap-1">
                         作品集
                         <svg class="w-3 h-3 opacity-80 group-hover:rotate-180 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
                     </a>
                     <div class="portfolio-nav-menu absolute top-full left-1/2 -translate-x-1/2 pt-4 invisible group-hover:visible pointer-events-none group-hover:pointer-events-auto w-[680px] hidden md:block">
-                        <div class="portfolio-nav-panel border rounded-2xl shadow-[0_20px_60px_rgba(0,0,0,0.8)] p-6 grid grid-cols-2 gap-8 text-left font-inter">
+                        <div class="portfolio-nav-panel border shadow-[0_20px_60px_rgba(0,0,0,0.8)] p-6 grid grid-cols-2 gap-8 text-left font-inter">
                             <div>
                                 <h4 class="text-[10px] text-gray-500 font-bold uppercase tracking-widest mb-4 flex items-center gap-2 border-b border-white/10 pb-2">
                                     <span class="w-1.5 h-1.5 bg-gray-500 rounded-full"></span>AIGC 工业化管线与商业交付
@@ -1656,21 +1656,21 @@
                                     <div class="text-[10px] text-gray-500 font-bold tracking-widest mt-1 mb-1 px-2 flex items-center">
                                         <span class="opacity-40 mr-1">— ✦</span> 企划 I：PAPARAZZI MV 全案 <span class="opacity-40 ml-1">—</span>
                                     </div>
-                                    <a href="#proj-01" data-page="portfolio" data-target="proj-01" class="flex items-center gap-3 p-2 -mx-2 rounded-xl hover:bg-white/5 transition-colors cursor-pointer group/item">
+                                    <a href="#proj-01" data-page="portfolio" data-target="proj-01" class="flex items-center gap-3 p-2 -mx-2 hover:bg-white/5 transition-colors cursor-pointer group/item">
                                         <div class="w-8 h-8 flex items-center justify-center shrink-0 text-gray-500 group-hover/item:text-white font-black text-sm md:text-base transition-colors">01</div>
                                         <div class="flex flex-col justify-center">
                                             <div class="text-xs font-bold text-gray-200 group-hover/item:text-white leading-tight mb-0.5">MV场景概念设计</div>
                                             <div class="text-[10px] text-gray-500 leading-tight">If the police arrive</div>
                                         </div>
                                     </a>
-                                    <a href="#proj-02" data-page="portfolio" data-target="proj-02" class="flex items-center gap-3 p-2 -mx-2 rounded-xl hover:bg-white/5 transition-colors cursor-pointer group/item">
+                                    <a href="#proj-02" data-page="portfolio" data-target="proj-02" class="flex items-center gap-3 p-2 -mx-2 hover:bg-white/5 transition-colors cursor-pointer group/item">
                                         <div class="w-8 h-8 flex items-center justify-center shrink-0 text-gray-500 group-hover/item:text-white font-black text-sm md:text-base transition-colors">02</div>
                                         <div class="flex flex-col justify-center">
                                             <div class="text-xs font-bold text-gray-200 group-hover/item:text-white leading-tight mb-0.5">K-POP AIMV 宣发</div>
                                             <div class="text-[10px] text-gray-500 leading-tight">暗黑天使电影时尚研究</div>
                                         </div>
                                     </a>
-                                    <a href="#proj-03" data-page="portfolio" data-target="proj-03" class="flex items-center gap-3 p-2 -mx-2 rounded-xl hover:bg-white/5 transition-colors cursor-pointer group/item">
+                                    <a href="#proj-03" data-page="portfolio" data-target="proj-03" class="flex items-center gap-3 p-2 -mx-2 hover:bg-white/5 transition-colors cursor-pointer group/item">
                                         <div class="w-8 h-8 flex items-center justify-center shrink-0 text-gray-500 group-hover/item:text-white font-black text-sm md:text-base transition-colors">03</div>
                                         <div class="flex flex-col justify-center">
                                             <div class="text-xs font-bold text-gray-200 group-hover/item:text-white leading-tight mb-0.5">MV海外预热贴片广告</div>
@@ -1682,14 +1682,14 @@
                                     <div class="text-[10px] text-gray-500 font-bold tracking-widest mt-3 mb-1 px-2 flex items-center">
                                         <span class="opacity-40 mr-1">— ✦</span> 企划 II：ADAM 音乐节视觉 <span class="opacity-40 ml-1">—</span>
                                     </div>
-                                    <a href="#proj-04" data-page="portfolio" data-target="proj-04" class="flex items-center gap-3 p-2 -mx-2 rounded-xl hover:bg-white/5 transition-colors cursor-pointer group/item">
+                                    <a href="#proj-04" data-page="portfolio" data-target="proj-04" class="flex items-center gap-3 p-2 -mx-2 hover:bg-white/5 transition-colors cursor-pointer group/item">
                                         <div class="w-8 h-8 flex items-center justify-center shrink-0 text-gray-500 group-hover/item:text-white font-black text-sm md:text-base transition-colors">04</div>
                                         <div class="flex flex-col justify-center">
                                             <div class="text-xs font-bold text-gray-200 group-hover/item:text-white leading-tight mb-0.5">K-Pop 舞台视效设计</div>
                                             <div class="text-[10px] text-gray-500 leading-tight">仿生人概念设计</div>
                                         </div>
                                     </a>
-                                    <a href="#proj-05" data-page="portfolio" data-target="proj-05" class="flex items-center gap-3 p-2 -mx-2 rounded-xl hover:bg-white/5 transition-colors cursor-pointer group/item">
+                                    <a href="#proj-05" data-page="portfolio" data-target="proj-05" class="flex items-center gap-3 p-2 -mx-2 hover:bg-white/5 transition-colors cursor-pointer group/item">
                                         <div class="w-8 h-8 flex items-center justify-center shrink-0 text-gray-500 group-hover/item:text-white font-black text-sm md:text-base transition-colors">05</div>
                                         <div class="flex flex-col justify-center">
                                             <div class="text-xs font-bold text-gray-200 group-hover/item:text-white leading-tight mb-0.5">音乐节海报：数字生命</div>
@@ -1701,7 +1701,7 @@
                                     <div class="text-[10px] text-gray-500 font-bold tracking-widest mt-3 mb-1 px-2 flex items-center">
                                         <span class="opacity-40 mr-1">— ✦</span> 企划 III：BOSS 手办开发 <span class="opacity-40 ml-1">—</span>
                                     </div>
-                                    <a href="#proj-06" data-page="portfolio" data-target="proj-06" class="flex items-center gap-3 p-2 -mx-2 rounded-xl hover:bg-white/5 transition-colors cursor-pointer group/item">
+                                    <a href="#proj-06" data-page="portfolio" data-target="proj-06" class="flex items-center gap-3 p-2 -mx-2 hover:bg-white/5 transition-colors cursor-pointer group/item">
                                         <div class="w-8 h-8 flex items-center justify-center shrink-0 text-gray-500 group-hover/item:text-white font-black text-sm md:text-base transition-colors">06</div>
                                         <div class="flex flex-col justify-center">
                                             <div class="text-xs font-bold text-gray-200 group-hover/item:text-white leading-tight mb-0.5">Q版手办概念设计</div>
@@ -1717,14 +1717,14 @@
                                         <span class="w-1.5 h-1.5 bg-gray-500 rounded-full"></span>AI 模型探索
                                     </h4>
                                     <div class="flex flex-col gap-1">
-                                        <a href="#proj-07" data-page="portfolio" data-target="proj-07" class="flex items-center gap-3 p-2 -mx-2 rounded-xl hover:bg-white/5 transition-colors cursor-pointer group/item">
+                                        <a href="#proj-07" data-page="portfolio" data-target="proj-07" class="flex items-center gap-3 p-2 -mx-2 hover:bg-white/5 transition-colors cursor-pointer group/item">
                                             <div class="w-8 h-8 flex items-center justify-center shrink-0 text-gray-500 group-hover/item:text-white font-black text-sm md:text-base transition-colors">07</div>
                                             <div class="flex flex-col justify-center">
                                                 <div class="text-xs font-bold text-gray-200 group-hover/item:text-white leading-tight mb-0.5">专属 LoRA 模型炼制</div>
                                                 <div class="text-[10px] text-gray-500 leading-tight">底层控制与风格克隆</div>
                                             </div>
                                         </a>
-                                        <a href="#proj-08" data-page="portfolio" data-target="proj-08" class="flex items-center gap-3 p-2 -mx-2 rounded-xl hover:bg-white/5 transition-colors cursor-pointer group/item">
+                                        <a href="#proj-08" data-page="portfolio" data-target="proj-08" class="flex items-center gap-3 p-2 -mx-2 hover:bg-white/5 transition-colors cursor-pointer group/item">
                                             <div class="w-8 h-8 flex items-center justify-center shrink-0 text-gray-500 group-hover/item:text-white font-black text-sm md:text-base transition-colors">08</div>
                                             <div class="flex flex-col justify-center">
                                                 <div class="text-xs font-bold text-gray-200 group-hover/item:text-white leading-tight mb-0.5">互动粒子视觉实验</div>
@@ -1738,21 +1738,21 @@
                                         <span class="w-1.5 h-1.5 bg-gray-500 rounded-full"></span>UI / Product
                                     </h4>
                                     <div class="flex flex-col gap-1">
-                                        <a href="#proj-ui-01" data-page="portfolio" data-target="proj-ui-01" class="flex items-center gap-3 p-2 -mx-2 rounded-xl hover:bg-white/5 transition-colors cursor-pointer group/item">
+                                        <a href="#proj-ui-01" data-page="portfolio" data-target="proj-ui-01" class="flex items-center gap-3 p-2 -mx-2 hover:bg-white/5 transition-colors cursor-pointer group/item">
                                             <div class="w-8 h-8 flex items-center justify-center shrink-0 text-gray-500 group-hover/item:text-white font-black text-sm md:text-base transition-colors">09</div>
                                             <div class="flex flex-col justify-center">
                                                 <div class="text-xs font-bold text-gray-200 group-hover/item:text-white leading-tight mb-0.5">短剧 App 图标 A/B 测试</div>
                                                 <div class="text-[10px] text-gray-500 leading-tight">上线图标与数据验证</div>
                                             </div>
                                         </a>
-                                        <a href="#proj-ui-02" data-page="portfolio" data-target="proj-ui-02" class="flex items-center gap-3 p-2 -mx-2 rounded-xl hover:bg-white/5 transition-colors cursor-pointer group/item">
+                                        <a href="#proj-ui-02" data-page="portfolio" data-target="proj-ui-02" class="flex items-center gap-3 p-2 -mx-2 hover:bg-white/5 transition-colors cursor-pointer group/item">
                                             <div class="w-8 h-8 flex items-center justify-center shrink-0 text-gray-500 group-hover/item:text-white font-black text-sm md:text-base transition-colors">10</div>
                                             <div class="flex flex-col justify-center">
                                                 <div class="text-xs font-bold text-gray-200 group-hover/item:text-white leading-tight mb-0.5">Veyra 股票研究应用</div>
                                                 <div class="text-[10px] text-gray-500 leading-tight">桌面产品设计 · 开发中</div>
                                             </div>
                                         </a>
-                                        <a href="#proj-ui-03" data-page="portfolio" data-target="proj-ui-03" class="flex items-center gap-3 p-2 -mx-2 rounded-xl hover:bg-white/5 transition-colors cursor-pointer group/item">
+                                        <a href="#proj-ui-03" data-page="portfolio" data-target="proj-ui-03" class="flex items-center gap-3 p-2 -mx-2 hover:bg-white/5 transition-colors cursor-pointer group/item">
                                             <div class="w-8 h-8 flex items-center justify-center shrink-0 text-gray-500 group-hover/item:text-white font-black text-sm md:text-base transition-colors">11</div>
                                             <div class="flex flex-col justify-center">
                                                 <div class="text-xs font-bold text-gray-200 group-hover/item:text-white leading-tight mb-0.5">Lumina AIGC 工作台</div>
@@ -1766,21 +1766,21 @@
                                         <span class="w-1.5 h-1.5 bg-gray-500 rounded-full"></span>传统美学落地
                                     </h4>
                                     <div class="flex flex-col gap-1">
-                                        <a href="#proj-09" data-page="portfolio" data-target="proj-09" class="flex items-center gap-3 p-2 -mx-2 rounded-xl hover:bg-white/5 transition-colors cursor-pointer group/item">
+                                        <a href="#proj-09" data-page="portfolio" data-target="proj-09" class="flex items-center gap-3 p-2 -mx-2 hover:bg-white/5 transition-colors cursor-pointer group/item">
                                             <div class="w-8 h-8 flex items-center justify-center shrink-0 text-gray-500 group-hover/item:text-white font-black text-sm md:text-base transition-colors">12</div>
                                             <div class="flex flex-col justify-center">
                                                 <div class="text-xs font-bold text-gray-200 group-hover/item:text-white leading-tight mb-0.5">游戏：欧美卡通风格 RPG</div>
                                                 <div class="text-[10px] text-gray-500 leading-tight">游戏地图关卡及建筑设计</div>
                                             </div>
                                         </a>
-                                        <a href="#proj-10" data-page="portfolio" data-target="proj-10" class="flex items-center gap-3 p-2 -mx-2 rounded-xl hover:bg-white/5 transition-colors cursor-pointer group/item">
+                                        <a href="#proj-10" data-page="portfolio" data-target="proj-10" class="flex items-center gap-3 p-2 -mx-2 hover:bg-white/5 transition-colors cursor-pointer group/item">
                                             <div class="w-8 h-8 flex items-center justify-center shrink-0 text-gray-500 group-hover/item:text-white font-black text-sm md:text-base transition-colors">13</div>
                                             <div class="flex flex-col justify-center">
                                                 <div class="text-xs font-bold text-gray-200 group-hover/item:text-white leading-tight mb-0.5">游戏：女性向恋爱换装</div>
                                                 <div class="text-[10px] text-gray-500 leading-tight">游戏场景及loading图绘制</div>
                                             </div>
                                         </a>
-                                        <a href="#proj-11" data-page="portfolio" data-target="proj-11" class="flex items-center gap-3 p-2 -mx-2 rounded-xl hover:bg-white/5 transition-colors cursor-pointer group/item">
+                                        <a href="#proj-11" data-page="portfolio" data-target="proj-11" class="flex items-center gap-3 p-2 -mx-2 hover:bg-white/5 transition-colors cursor-pointer group/item">
                                             <div class="w-8 h-8 flex items-center justify-center shrink-0 text-gray-500 group-hover/item:text-white font-black text-sm md:text-base transition-colors">14</div>
                                             <div class="flex flex-col justify-center">
                                                 <div class="text-xs font-bold text-gray-200 group-hover/item:text-white leading-tight mb-0.5">日本动画场景美术</div>
@@ -1794,9 +1794,9 @@
                     </div>
                 </div>
 
-                <a href="#about" data-page="about" class="px-3 py-1.5 md:px-4 md:py-2 text-[11px] md:text-xs lg:text-sm font-bold text-gray-400 hover:text-purple-400 hover:bg-purple-500/20 rounded-lg transition-all whitespace-nowrap cursor-pointer">关于我</a>
-                <a href="#experience" data-page="experience" class="px-3 py-1.5 md:px-4 md:py-2 text-[11px] md:text-xs lg:text-sm font-bold text-gray-400 hover:text-purple-400 hover:bg-purple-500/20 rounded-lg transition-all whitespace-nowrap cursor-pointer">职业经历</a>
-                <a href="#contact" data-page="contact" class="px-3 py-1.5 md:px-4 md:py-2 text-[11px] md:text-xs lg:text-sm font-bold text-gray-400 hover:text-purple-400 hover:bg-purple-500/20 rounded-lg transition-all whitespace-nowrap cursor-pointer">联系我</a>
+                <a href="#about" data-page="about" class="px-3 py-1.5 md:px-4 md:py-2 text-[11px] md:text-xs lg:text-sm font-bold text-gray-400 hover:text-purple-400 hover:bg-purple-500/20 transition-all whitespace-nowrap cursor-pointer">关于我</a>
+                <a href="#experience" data-page="experience" class="px-3 py-1.5 md:px-4 md:py-2 text-[11px] md:text-xs lg:text-sm font-bold text-gray-400 hover:text-purple-400 hover:bg-purple-500/20 transition-all whitespace-nowrap cursor-pointer">职业经历</a>
+                <a href="#contact" data-page="contact" class="px-3 py-1.5 md:px-4 md:py-2 text-[11px] md:text-xs lg:text-sm font-bold text-gray-400 hover:text-purple-400 hover:bg-purple-500/20 transition-all whitespace-nowrap cursor-pointer">联系我</a>
             </nav>
         </div>
     </header>
@@ -2064,7 +2064,7 @@
                     </div>
                     <div class="grid grid-cols-1 lg:grid-cols-12 lg:grid-rows-[auto_1fr] gap-6 lg:gap-x-10 lg:gap-y-8 relative z-10">
                         <div class="lg:col-span-7 lg:row-span-2">
-                            <div class="project-compare-frame relative w-full md:h-[450px] lg:h-full md:min-h-[400px] lg:min-h-[800px] rounded-md border border-white/10 overflow-hidden group select-none">
+                            <div class="project-compare-frame relative w-full md:h-[450px] lg:h-full md:min-h-[400px] lg:min-h-[800px] border border-white/10 overflow-hidden group select-none">
                                 <img src="https://res.cloudinary.com/duzkdvaki/image/upload/f_auto,q_auto/v1775982370/building_tto7yk.jpg" loading="lazy" fetchpriority="high" alt="修改后的主视觉" class="relative md:absolute md:inset-0 w-full h-auto md:h-full object-cover pointer-events-none">
                                 <img id="project01CompareImage" src="https://res.cloudinary.com/duzkdvaki/image/upload/f_auto,q_auto/v1775982365/buildingbase_cvy9lz.jpg" loading="lazy" fetchpriority="high" alt="修改前的主视觉" class="absolute inset-0 w-full h-full object-cover pointer-events-none bg-[#111]" style="clip-path: polygon(0 0, 50% 0, 50% 100%, 0 100%);">
                                 <div id="project01CompareHandle" class="project-compare-divider absolute top-0 bottom-0 w-[2px] left-[50%] pointer-events-none z-10 flex items-center justify-center -translate-x-1/2 transition-opacity duration-300">
@@ -2074,28 +2074,28 @@
                                             <div class="w-[2px] h-4 bg-white/80 rounded-full"></div>
                                         </div>
                                     </div>
-                                    <span class="absolute top-8 left-6 bg-black/60 backdrop-blur-md text-white text-[10px] tracking-widest px-3 py-1.5 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap shadow-lg border border-white/5">AFTER (最终)</span>
-                                    <span class="absolute top-8 right-6 bg-black/60 backdrop-blur-md text-white text-[10px] tracking-widest px-3 py-1.5 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap shadow-lg border border-white/5">BEFORE (白模)</span>
+                                    <span class="absolute top-8 left-6 bg-black/60 backdrop-blur-md text-white text-[10px] tracking-widest px-3 py-1.5 opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap shadow-lg border border-white/5">AFTER (最终)</span>
+                                    <span class="absolute top-8 right-6 bg-black/60 backdrop-blur-md text-white text-[10px] tracking-widest px-3 py-1.5 opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap shadow-lg border border-white/5">BEFORE (白模)</span>
                                 </div>
                                 <input type="range" min="0" max="100" value="50" id="project01CompareSlider" aria-label="调整修改前与修改后主视觉的对比范围" aria-valuetext="修改后画面显示 50%" class="absolute inset-0 w-full h-full opacity-0 cursor-ew-resize z-20 m-0 p-0 appearance-none">
                             </div>
                         </div>
                         <div class="flex gap-3 overflow-x-auto snap-x snap-mandatory no-scrollbar -mx-6 px-6 md:mx-0 md:px-0 md:grid md:grid-cols-4 md:overflow-visible lg:order-3 lg:col-span-5 lg:grid-cols-2 lg:gap-4 lg:self-end" aria-label="顶视图与三个候选方案">
-                            <figure class="relative m-0 w-[72%] shrink-0 snap-start md:w-auto aspect-[4/3] rounded-md border border-white/10 overflow-hidden hover:border-purple-500/50 transition-colors">
+                            <figure class="relative m-0 w-[72%] shrink-0 snap-start md:w-auto aspect-[4/3] border border-white/10 overflow-hidden hover:border-purple-500/50 transition-colors">
                                 <img src="https://res.cloudinary.com/duzkdvaki/image/upload/q_auto/f_auto/v1775982368/topview_k3kduk.jpg" loading="lazy" alt="顶视图功能分区" class="absolute inset-0 w-full h-full object-cover">
-                                <figcaption class="absolute left-2 bottom-2 bg-black/60 backdrop-blur-md text-white text-[10px] tracking-widest px-2 py-1 rounded border border-white/5">TOP VIEW</figcaption>
+                                <figcaption class="absolute left-2 bottom-2 bg-black/60 backdrop-blur-md text-white text-[10px] tracking-widest px-2 py-1 border border-white/5">TOP VIEW</figcaption>
                             </figure>
-                            <figure class="relative m-0 w-[72%] shrink-0 snap-start md:w-auto aspect-[4/3] rounded-md border border-white/10 overflow-hidden hover:border-purple-500/50 transition-colors">
+                            <figure class="relative m-0 w-[72%] shrink-0 snap-start md:w-auto aspect-[4/3] border border-white/10 overflow-hidden hover:border-purple-500/50 transition-colors">
                                 <img src="https://res.cloudinary.com/duzkdvaki/image/upload/q_auto/f_auto/v1775982370/planA_v9fhoe.jpg" loading="lazy" alt="候选方案 A" class="absolute inset-0 w-full h-full object-cover">
-                                <figcaption class="absolute left-2 bottom-2 bg-black/60 backdrop-blur-md text-white text-[10px] tracking-widest px-2 py-1 rounded border border-white/5">PLAN A</figcaption>
+                                <figcaption class="absolute left-2 bottom-2 bg-black/60 backdrop-blur-md text-white text-[10px] tracking-widest px-2 py-1 border border-white/5">PLAN A</figcaption>
                             </figure>
-                            <figure class="relative m-0 w-[72%] shrink-0 snap-start md:w-auto aspect-[4/3] rounded-md border border-white/10 overflow-hidden hover:border-purple-500/50 transition-colors">
+                            <figure class="relative m-0 w-[72%] shrink-0 snap-start md:w-auto aspect-[4/3] border border-white/10 overflow-hidden hover:border-purple-500/50 transition-colors">
                                 <img src="https://res.cloudinary.com/duzkdvaki/image/upload/q_auto/f_auto/v1775982368/planB_idwrep.jpg" loading="lazy" alt="候选方案 B" class="absolute inset-0 w-full h-full object-cover">
-                                <figcaption class="absolute left-2 bottom-2 bg-black/60 backdrop-blur-md text-white text-[10px] tracking-widest px-2 py-1 rounded border border-white/5">PLAN B</figcaption>
+                                <figcaption class="absolute left-2 bottom-2 bg-black/60 backdrop-blur-md text-white text-[10px] tracking-widest px-2 py-1 border border-white/5">PLAN B</figcaption>
                             </figure>
-                            <figure class="relative m-0 w-[72%] shrink-0 snap-start md:w-auto aspect-[4/3] rounded-md border border-white/10 overflow-hidden hover:border-purple-500/50 transition-colors">
+                            <figure class="relative m-0 w-[72%] shrink-0 snap-start md:w-auto aspect-[4/3] border border-white/10 overflow-hidden hover:border-purple-500/50 transition-colors">
                                 <img src="https://res.cloudinary.com/duzkdvaki/image/upload/q_auto/f_auto/v1775982370/planC_q1shh5.jpg" loading="lazy" alt="候选方案 C" class="absolute inset-0 w-full h-full object-cover">
-                                <figcaption class="absolute left-2 bottom-2 bg-black/60 backdrop-blur-md text-white text-[10px] tracking-widest px-2 py-1 rounded border border-white/5">PLAN C</figcaption>
+                                <figcaption class="absolute left-2 bottom-2 bg-black/60 backdrop-blur-md text-white text-[10px] tracking-widest px-2 py-1 border border-white/5">PLAN C</figcaption>
                             </figure>
                         </div>
                         <div class="lg:order-2 lg:col-span-5 pt-4 lg:pt-0">
@@ -2131,9 +2131,9 @@
 
                         <div class="mb-20">
                             <h4 class="text-sm font-bold text-gray-500 mb-6 uppercase tracking-widest border-b border-white/10 pb-4">Part 1: Cinematic Video Showcase</h4>
-                            <div class="relative w-full aspect-video rounded-lg border border-white/10 shadow-2xl overflow-hidden group hover:border-purple-500/50 transition-colors">
+                            <div class="relative w-full aspect-video border border-white/10 shadow-2xl overflow-hidden group hover:border-purple-500/50 transition-colors">
                                 <div class="absolute top-4 right-4 z-30 opacity-60 hover:opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity duration-300">
-                                    <select id="videoQuality" class="bg-black/70 backdrop-blur-md text-white text-xs px-3 py-1.5 rounded-full border border-white/20 outline-none cursor-pointer hover:border-purple-500 transition-colors appearance-none text-center shadow-lg">
+                                    <select id="videoQuality" class="bg-black/70 backdrop-blur-md text-white text-xs px-3 py-1.5 border border-white/20 outline-none cursor-pointer hover:border-purple-500 transition-colors appearance-none text-center shadow-lg">
                                         <option value="source">1080p (原画)</option>
                                         <option value="720p">720p (高清)</option>
                                         <option value="480p">480p (流畅)</option>
@@ -2162,23 +2162,23 @@
                             <div class="grid grid-cols-3 gap-2 md:gap-6 lg:gap-8 items-stretch">
                                 <div class="flex flex-col h-full">
                                     <div class="flex-1 relative w-full">
-                                        <img src="https://res.cloudinary.com/duzkdvaki/image/upload/q_auto/f_auto/v1775988229/aicomfyui05_pyco30.jpg" loading="lazy" decoding="async" alt="comfyui换脸" class="absolute inset-0 w-full h-full object-cover rounded-lg border border-white/10 cursor-zoom-in" data-lightbox-current>
+                                        <img src="https://res.cloudinary.com/duzkdvaki/image/upload/q_auto/f_auto/v1775988229/aicomfyui05_pyco30.jpg" loading="lazy" decoding="async" alt="comfyui换脸" class="absolute inset-0 w-full h-full object-cover border border-white/10 cursor-zoom-in" data-lightbox-current>
                                     </div>
                                     <div class="h-8 md:h-10 mt-2 md:mt-3 flex items-start justify-center"><p class="text-center text-[8px] md:text-xs text-gray-400 font-bold tracking-widest leading-tight">MIDJOURNEY 原图</p></div>
                                 </div>
                                 <div class="flex flex-col h-full justify-between">
                                     <div class="flex flex-col">
-                                        <img src="https://res.cloudinary.com/duzkdvaki/image/upload/q_auto/f_auto/v1775988226/aicomfyui02_kvlftd.jpg" loading="lazy" decoding="async" alt="IDOL单人MV预告截图" class="w-full h-[56px] sm:h-[76px] md:h-[135px] lg:h-[220px] object-cover rounded-lg border border-white/10 cursor-zoom-in" data-lightbox-current>
+                                        <img src="https://res.cloudinary.com/duzkdvaki/image/upload/q_auto/f_auto/v1775988226/aicomfyui02_kvlftd.jpg" loading="lazy" decoding="async" alt="IDOL单人MV预告截图" class="w-full h-[56px] sm:h-[76px] md:h-[135px] lg:h-[220px] object-cover border border-white/10 cursor-zoom-in" data-lightbox-current>
                                         <div class="mt-2 md:mt-3 flex items-start justify-center"><p class="text-center text-[8px] md:text-xs text-gray-400 font-bold tracking-widest leading-tight">IDOL单人MV截图</p></div>
                                     </div>
                                     <div class="flex flex-col mt-auto pt-2 md:pt-4">
-                                        <img src="https://res.cloudinary.com/duzkdvaki/image/upload/q_auto/f_auto/v1775988225/aicomfyui06_qenena.jpg" loading="lazy" decoding="async" alt="LoRA换脸" class="w-full h-[56px] sm:h-[76px] md:h-[135px] lg:h-[220px] object-cover rounded-lg border border-white/10 cursor-zoom-in" data-lightbox-current>
+                                        <img src="https://res.cloudinary.com/duzkdvaki/image/upload/q_auto/f_auto/v1775988225/aicomfyui06_qenena.jpg" loading="lazy" decoding="async" alt="LoRA换脸" class="w-full h-[56px] sm:h-[76px] md:h-[135px] lg:h-[220px] object-cover border border-white/10 cursor-zoom-in" data-lightbox-current>
                                         <div class="h-8 md:h-10 mt-2 md:mt-3 flex items-start justify-center"><p class="text-center text-[8px] md:text-xs text-gray-400 font-bold tracking-widest">COMFYUI</p></div>
                                     </div>
                                 </div>
                                 <div class="flex flex-col h-full">
                                     <div class="flex-1 relative w-full">
-                                        <img src="https://res.cloudinary.com/duzkdvaki/image/upload/q_auto/f_auto/v1775988227/aicomfyui_fs0wa4.jpg" loading="lazy" decoding="async" alt="AI换脸后" class="absolute inset-0 w-full h-full object-cover rounded-lg border border-white/10 cursor-zoom-in" data-lightbox-current>
+                                        <img src="https://res.cloudinary.com/duzkdvaki/image/upload/q_auto/f_auto/v1775988227/aicomfyui_fs0wa4.jpg" loading="lazy" decoding="async" alt="AI换脸后" class="absolute inset-0 w-full h-full object-cover border border-white/10 cursor-zoom-in" data-lightbox-current>
                                     </div>
                                     <div class="h-8 md:h-10 mt-2 md:mt-3 flex items-start justify-center"><p class="text-center text-[8px] md:text-xs text-gray-400 font-bold tracking-widest leading-tight">AI换脸后</p></div>
                                 </div>
@@ -2188,11 +2188,11 @@
                         <div class="mb-10 mt-12 md:mt-20">
                             <h4 class="text-sm font-bold text-gray-500 mb-6 md:mb-8 uppercase tracking-widest border-b border-white/10 pb-4">Part 3: Face Swap Workflow</h4>
                             <div class="flex flex-row items-center justify-center gap-1 sm:gap-2 md:gap-4 lg:gap-6 mb-8 md:mb-12 w-full">
-                                <img src="https://res.cloudinary.com/duzkdvaki/image/upload/q_auto/f_auto/v1775988232/aiwokflow01_yyqabk.png" loading="lazy" decoding="async" alt="Midjourney初稿" class="w-[36%] h-[80px] sm:h-[120px] md:h-[250px] lg:h-[350px] object-cover rounded-md md:rounded-lg border border-white/10 shadow-lg cursor-zoom-in" data-lightbox-current>
+                                <img src="https://res.cloudinary.com/duzkdvaki/image/upload/q_auto/f_auto/v1775988232/aiwokflow01_yyqabk.png" loading="lazy" decoding="async" alt="Midjourney初稿" class="w-[36%] h-[80px] sm:h-[120px] md:h-[250px] lg:h-[350px] object-cover border border-white/10 shadow-lg cursor-zoom-in" data-lightbox-current>
                                 <span class="text-xl sm:text-2xl md:text-4xl font-black portfolio-silver-symbol select-none">+</span>
-                                <img src="https://res.cloudinary.com/duzkdvaki/image/upload/q_auto/f_auto/v1775988225/aiwokflow02_gfxwsc.jpg" loading="lazy" decoding="async" alt="真人参考" class="w-[18%] h-[80px] sm:h-[120px] md:h-[250px] lg:h-[350px] object-cover rounded-md md:rounded-lg border border-white/10 shadow-lg cursor-zoom-in" data-lightbox-current>
+                                <img src="https://res.cloudinary.com/duzkdvaki/image/upload/q_auto/f_auto/v1775988225/aiwokflow02_gfxwsc.jpg" loading="lazy" decoding="async" alt="真人参考" class="w-[18%] h-[80px] sm:h-[120px] md:h-[250px] lg:h-[350px] object-cover border border-white/10 shadow-lg cursor-zoom-in" data-lightbox-current>
                                 <span class="text-xl sm:text-2xl md:text-4xl font-black portfolio-silver-symbol select-none">=</span>
-                                <img src="https://res.cloudinary.com/duzkdvaki/image/upload/q_auto/f_auto/v1775988236/aiwokflow03_wzmnfv.png" loading="lazy" decoding="async" alt="最终合成" class="w-[36%] h-[80px] sm:h-[120px] md:h-[250px] lg:h-[350px] object-cover rounded-md md:rounded-lg border border-white/10 shadow-lg cursor-zoom-in" data-lightbox-current>
+                                <img src="https://res.cloudinary.com/duzkdvaki/image/upload/q_auto/f_auto/v1775988236/aiwokflow03_wzmnfv.png" loading="lazy" decoding="async" alt="最终合成" class="w-[36%] h-[80px] sm:h-[120px] md:h-[250px] lg:h-[350px] object-cover border border-white/10 shadow-lg cursor-zoom-in" data-lightbox-current>
                             </div>
                             <div class="space-y-6 mt-8">
                                 <h5 class="text-white font-bold text-base md:text-lg mb-4 flex items-center gap-2"><span class="w-1.5 h-1.5 bg-purple-500 rounded-full"></span>技术实施与工作流搭建</h5>
@@ -2205,7 +2205,7 @@
                                         <strong class="text-gray-200 text-sm block mb-1">✦ 高精度特征融合 (Identity Preservation)：</strong>
                                         <p class="text-xs md:text-sm text-gray-400 leading-relaxed">在保持 Cinematic 视觉调性统一的前提下，完成跨风格图像的特征迁移，使目标人物的面部结构、肤质细节与光影环境自然融合。</p>
                                     </div>
-                                    <div class="bg-purple-900/20 border border-purple-500/30 p-4 md:p-5 rounded-xl mt-6 hover:bg-purple-900/30 transition-colors">
+                                    <div class="bg-purple-900/20 border border-purple-500/30 p-4 md:p-5 mt-6 hover:bg-purple-900/30 transition-colors">
                                         <strong class="text-purple-300 text-sm block mb-2 flex items-center gap-2">
                                             <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-purple-400" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clip-rule="evenodd" /></svg>处理 AIGC 视频的“时间一致性”痛点
                                         </strong>
@@ -2231,7 +2231,7 @@
 
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-16 mb-10">
                             <div class="flex flex-col items-center">
-                                <div class="w-full max-w-[320px] lg:max-w-[360px] aspect-[9/16] rounded-xl border border-white/10 overflow-hidden shadow-2xl relative group bg-[#111]">
+                                <div class="w-full max-w-[320px] lg:max-w-[360px] aspect-[9/16] border border-white/10 overflow-hidden shadow-2xl relative group bg-[#111]">
                                     <video class="w-full h-full object-cover bg-[#111] stoic-video" data-no-autoplay="true" controls loop muted playsinline preload="none" poster="https://res.cloudinary.com/duzkdvaki/video/upload/f_auto,q_auto,so_0/v1772472418/LOVE_fidcxl.jpg">
                                         <source src="https://res.cloudinary.com/duzkdvaki/video/upload/v1772472418/LOVE_fidcxl.mp4" type="video/mp4">
                                     </video>
@@ -2242,7 +2242,7 @@
                                 </div>
                             </div>
                             <div class="flex flex-col items-center">
-                                <div class="w-full max-w-[320px] lg:max-w-[360px] aspect-[9/16] rounded-xl border border-white/10 overflow-hidden shadow-2xl relative group bg-[#111]">
+                                <div class="w-full max-w-[320px] lg:max-w-[360px] aspect-[9/16] border border-white/10 overflow-hidden shadow-2xl relative group bg-[#111]">
                                     <video class="w-full h-full object-cover bg-[#111] stoic-video" data-no-autoplay="true" controls loop muted playsinline preload="none" poster="https://res.cloudinary.com/duzkdvaki/video/upload/f_auto,q_auto,so_0/v1772472515/Meteorites_lktu5d.jpg">
                                         <source src="https://res.cloudinary.com/duzkdvaki/video/upload/v1772472515/Meteorites_lktu5d.mp4" type="video/mp4">
                                     </video>
@@ -2254,7 +2254,7 @@
                             </div>
                         </div>
 
-                        <div class="mt-16 lg:mt-20 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 bg-[#111] p-6 md:p-10 rounded-2xl border border-white/10">
+                        <div class="mt-16 lg:mt-20 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 bg-[#111] p-6 md:p-10 border border-white/10">
                             <div class="lg:col-span-4 flex flex-col justify-start">
                                 <h4 class="text-lg md:text-xl font-bold text-white mb-4 border-b border-white/10 pb-4">Strategic Narrative</h4>
                                 <p class="text-sm text-gray-400 leading-relaxed mb-6">突破贴片广告“5 秒跳过”的注意力瓶颈，建立适用于海外高要求市场的 AIGC 视频广告视觉范式。</p>
@@ -2288,7 +2288,7 @@
                                 </div>
                                 
                                 <!-- 🌟 极致优雅重构的数据展示面板 -->
-                                <div class="bg-[#111] border border-white/5 p-6 md:p-8 rounded-2xl relative overflow-hidden group">
+                                <div class="bg-[#111] border border-white/5 p-6 md:p-8 relative overflow-hidden group">
                                     
                                     <h5 class="text-white font-bold text-base md:text-lg mb-6 flex items-center gap-2 relative z-10">
                                         <span class="w-1.5 h-1.5 bg-purple-500 rounded-full"></span>业务数据与 A/B 测试价值
@@ -2310,7 +2310,7 @@
                                                 </filter>
                                             </defs>
                                         </svg>
-                                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-px bg-white/10 rounded-xl overflow-hidden shadow-2xl">
+                                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-px bg-white/10 overflow-hidden shadow-2xl">
                                             <div class="bg-[#151515] p-6 flex flex-col justify-center relative overflow-hidden">
                                                 <p class="text-[10px] text-gray-500 uppercase tracking-[0.2em] mb-2 font-semibold">Click-Through Rate</p>
                                                 <div class="flex items-baseline gap-1 mb-1">
@@ -2361,11 +2361,11 @@
                         </div>
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-10 mb-10">
                             <div>
-                                <img src="https://res.cloudinary.com/duzkdvaki/image/upload/q_auto/f_auto/v1775985308/left_liigim.jpg" loading="lazy" decoding="async" class="w-full aspect-video object-cover rounded-md mb-4 border border-white/10" alt="Initial AI Generation">
+                                <img src="https://res.cloudinary.com/duzkdvaki/image/upload/q_auto/f_auto/v1775985308/left_liigim.jpg" loading="lazy" decoding="async" class="w-full aspect-video object-cover mb-4 border border-white/10" alt="Initial AI Generation">
                                 <p class="text-center text-xs text-gray-400 mt-2 tracking-widest font-bold">Initial AI Generation <span class="font-normal">AI原图</span></p>
                             </div>
                             <div>
-                                <img src="https://res.cloudinary.com/duzkdvaki/image/upload/q_auto/f_auto/v1775985311/right_zku5an.jpg" loading="lazy" decoding="async" class="w-full aspect-video object-cover rounded-md mb-4 border border-white/10" alt="Structural Refinement">
+                                <img src="https://res.cloudinary.com/duzkdvaki/image/upload/q_auto/f_auto/v1775985311/right_zku5an.jpg" loading="lazy" decoding="async" class="w-full aspect-video object-cover mb-4 border border-white/10" alt="Structural Refinement">
                                 <p class="text-center text-xs text-gray-400 mt-2 tracking-widest font-bold">Structural Refinement <span class="font-normal">结构优化</span></p>
                             </div>
                         </div>
@@ -2389,24 +2389,24 @@
                             <div class="flex flex-col h-full">
                                 <h4 class="text-sm font-bold text-gray-500 mb-6 uppercase tracking-widest border-b border-white/10 pb-4">Midjourney 原图 <span class="font-normal text-xs ml-2 text-gray-600">Original Generation</span></h4>
                                 <div class="grid grid-cols-2 gap-4 flex-grow w-full">
-                                    <img src="https://res.cloudinary.com/duzkdvaki/image/upload/q_auto/f_auto/v1775985314/red02_r2i32j.jpg" loading="lazy" decoding="async" class="w-full h-[350px] lg:h-full object-contain bg-[#111] rounded-md border border-white/10 hover:border-purple-500/50 transition-all" alt="Midjourney 原图 1">
-                                    <img src="https://res.cloudinary.com/duzkdvaki/image/upload/q_auto/f_auto/v1775985312/red_eesbwx.jpg" loading="lazy" decoding="async" class="w-full h-[350px] lg:h-full object-contain bg-[#111] rounded-md border border-white/10 hover:border-purple-500/50 transition-all" alt="Midjourney 原图 2">
+                                    <img src="https://res.cloudinary.com/duzkdvaki/image/upload/q_auto/f_auto/v1775985314/red02_r2i32j.jpg" loading="lazy" decoding="async" class="w-full h-[350px] lg:h-full object-contain bg-[#111] border border-white/10 hover:border-purple-500/50 transition-all" alt="Midjourney 原图 1">
+                                    <img src="https://res.cloudinary.com/duzkdvaki/image/upload/q_auto/f_auto/v1775985312/red_eesbwx.jpg" loading="lazy" decoding="async" class="w-full h-[350px] lg:h-full object-contain bg-[#111] border border-white/10 hover:border-purple-500/50 transition-all" alt="Midjourney 原图 2">
                                 </div>
                             </div>
                             <div class="flex flex-col justify-between h-full">
                                 <div class="mb-6 lg:mb-0">
                                     <h4 class="text-sm font-bold text-gray-500 mb-6 uppercase tracking-widest border-b border-white/10 pb-4">AI 修复过程图 <span class="font-normal text-xs ml-2 text-gray-600">Restoration Process</span></h4>
                                     <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
-                                        <img src="https://res.cloudinary.com/duzkdvaki/image/upload/q_auto/f_auto/v1775985310/step01_h1mbzd.jpg" loading="lazy" decoding="async" class="md:col-span-3 w-full h-auto md:h-[320px] object-cover rounded-md border border-white/10 hover:border-purple-500/50 transition-all" alt="过程图 1">
-                                        <img src="https://res.cloudinary.com/duzkdvaki/image/upload/q_auto/f_auto/v1775985313/step02_ovrhqm.jpg" loading="lazy" decoding="async" class="md:col-span-5 w-full h-auto md:h-[320px] object-cover rounded-md border border-white/10 hover:border-purple-500/50 transition-all" alt="过程图 2">
-                                        <img src="https://res.cloudinary.com/duzkdvaki/image/upload/q_auto/f_auto/v1775985312/step03_mxgieb.jpg" loading="lazy" decoding="async" class="md:col-span-4 w-full h-auto md:h-[320px] object-cover rounded-md border border-white/10 hover:border-purple-500/50 transition-all" alt="过程图 3">
+                                        <img src="https://res.cloudinary.com/duzkdvaki/image/upload/q_auto/f_auto/v1775985310/step01_h1mbzd.jpg" loading="lazy" decoding="async" class="md:col-span-3 w-full h-auto md:h-[320px] object-cover border border-white/10 hover:border-purple-500/50 transition-all" alt="过程图 1">
+                                        <img src="https://res.cloudinary.com/duzkdvaki/image/upload/q_auto/f_auto/v1775985313/step02_ovrhqm.jpg" loading="lazy" decoding="async" class="md:col-span-5 w-full h-auto md:h-[320px] object-cover border border-white/10 hover:border-purple-500/50 transition-all" alt="过程图 2">
+                                        <img src="https://res.cloudinary.com/duzkdvaki/image/upload/q_auto/f_auto/v1775985312/step03_mxgieb.jpg" loading="lazy" decoding="async" class="md:col-span-4 w-full h-auto md:h-[320px] object-cover border border-white/10 hover:border-purple-500/50 transition-all" alt="过程图 3">
                                     </div>
                                 </div>
                                 <div class="mt-6 lg:mt-8">
                                     <h4 class="text-sm font-bold text-gray-500 mb-6 uppercase tracking-widest border-b border-white/10 pb-4">Tool Integration <span class="font-normal text-xs ml-2 text-gray-600">PS + NANO BANANA + COMFYUI</span></h4>
                                     <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
-                                        <img src="https://res.cloudinary.com/duzkdvaki/image/upload/q_auto/f_auto/v1775985314/step04_ecztbf.jpg" loading="lazy" decoding="async" class="md:col-span-5 w-full h-auto md:h-[300px] object-cover rounded-md border border-white/10 hover:border-purple-500/50 transition-all" alt="过程图 4">
-                                        <img src="https://res.cloudinary.com/duzkdvaki/image/upload/q_auto/f_auto/v1775985315/step05_l7blst.jpg" loading="lazy" decoding="async" class="md:col-span-7 w-full h-auto md:h-[300px] object-cover rounded-md border border-white/10 hover:border-purple-500/50 transition-all" alt="过程图 5">
+                                        <img src="https://res.cloudinary.com/duzkdvaki/image/upload/q_auto/f_auto/v1775985314/step04_ecztbf.jpg" loading="lazy" decoding="async" class="md:col-span-5 w-full h-auto md:h-[300px] object-cover border border-white/10 hover:border-purple-500/50 transition-all" alt="过程图 4">
+                                        <img src="https://res.cloudinary.com/duzkdvaki/image/upload/q_auto/f_auto/v1775985315/step05_l7blst.jpg" loading="lazy" decoding="async" class="md:col-span-7 w-full h-auto md:h-[300px] object-cover border border-white/10 hover:border-purple-500/50 transition-all" alt="过程图 5">
                                     </div>
                                 </div>
                             </div>
@@ -2438,15 +2438,15 @@
                                 <div class="text-xs text-gray-500"><p class="mb-1">TOOL: Midjourney + Photoshop</p><p>YEAR: 2026</p></div>
                             </div>
                             <div class="md:col-span-8">
-                                <img src="https://cdn.jsdelivr.net/gh/yvonnemomopiao-star/yvonnexia-portfolio-assets@main/project03/humanoid.jpg" loading="lazy" decoding="async" alt="主视觉人像" class="w-full aspect-[16/9] md:aspect-[4/3] object-cover rounded-lg border border-white/10 hover:border-purple-500/50 transition-colors" data-lightbox-current>
+                                <img src="https://cdn.jsdelivr.net/gh/yvonnemomopiao-star/yvonnexia-portfolio-assets@main/project03/humanoid.jpg" loading="lazy" decoding="async" alt="主视觉人像" class="w-full aspect-[16/9] md:aspect-[4/3] object-cover border border-white/10 hover:border-purple-500/50 transition-colors" data-lightbox-current>
                             </div>
                         </div>
                         <div class="mb-20">
                             <h4 class="text-sm font-bold text-gray-500 mb-8 uppercase tracking-widest border-b border-white/10 pb-4">Aesthetic Methodology & Analysis</h4>
                             <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-start">
                                 <div class="relative group">
-                                    <img src="https://cdn.jsdelivr.net/gh/yvonnemomopiao-star/yvonnexia-portfolio-assets@main/project03/03.jpg" loading="lazy" decoding="async" alt="美学逻辑图" class="w-full rounded-lg border border-white/10 group-hover:border-purple-500/30 transition-all duration-500" data-lightbox-current>
-                                    <div class="absolute bottom-4 right-4 text-[10px] text-gray-500 bg-black/80 px-2 py-1 rounded">Material Analysis</div>
+                                    <img src="https://cdn.jsdelivr.net/gh/yvonnemomopiao-star/yvonnexia-portfolio-assets@main/project03/03.jpg" loading="lazy" decoding="async" alt="美学逻辑图" class="w-full border border-white/10 group-hover:border-purple-500/30 transition-all duration-500" data-lightbox-current>
+                                    <div class="absolute bottom-4 right-4 text-[10px] text-gray-500 bg-black/80 px-2 py-1">Material Analysis</div>
                                 </div>
                                 <div class="space-y-8 pt-4">
                                     <div>
@@ -2469,7 +2469,7 @@
                         </div>
                         <div>
                             <h4 class="text-sm font-bold text-gray-500 mb-6 uppercase tracking-widest border-b border-white/10 pb-4">Variations <span class="font-normal text-xs ml-2 text-gray-600">Color Psychology Settings</span></h4>
-                            <img src="https://cdn.jsdelivr.net/gh/yvonnemomopiao-star/yvonnexia-portfolio-assets@main/project03/04.jpg" loading="lazy" decoding="async" alt="变体推演" class="w-full rounded-lg border border-white/10 opacity-90 hover:opacity-100 transition-opacity" data-lightbox-current>
+                            <img src="https://cdn.jsdelivr.net/gh/yvonnemomopiao-star/yvonnexia-portfolio-assets@main/project03/04.jpg" loading="lazy" decoding="async" alt="变体推演" class="w-full border border-white/10 opacity-90 hover:opacity-100 transition-opacity" data-lightbox-current>
                             <p class="text-center text-[10px] text-gray-600 mt-3 tracking-widest font-bold">Under the same theme, different hues or materials were used to test the aesthetic stability.</p>
                         </div>
                         <div class="proj-desc-split mt-10 lg:mt-12">
@@ -2491,13 +2491,13 @@
                             </div>
                         </div>
                         <div class="grid grid-cols-1 gap-6 mb-10 wr-ref-pair">
-                            <div class="w-full h-[300px] md:h-[400px] lg:h-[450px] overflow-x-auto overflow-y-hidden custom-scrollbar rounded-lg border border-white/10 relative group cursor-ew-resize">
+                            <div class="w-full h-[300px] md:h-[400px] lg:h-[450px] overflow-x-auto overflow-y-hidden custom-scrollbar border border-white/10 relative group cursor-ew-resize">
                                 <img src="https://res.cloudinary.com/duzkdvaki/image/upload/q_auto/f_auto/v1775995360/boss01_xjcrxc.jpg" loading="lazy" decoding="async" alt="K-Pop Q版手办" class="h-full w-auto max-w-none block" draggable="false">
-                                <div class="absolute bottom-6 left-1/2 -translate-x-1/2 bg-black/70 backdrop-blur-md text-white text-xs px-4 py-2 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none flex items-center gap-2 shadow-lg">
+                                <div class="absolute bottom-6 left-1/2 -translate-x-1/2 bg-black/70 backdrop-blur-md text-white text-xs px-4 py-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none flex items-center gap-2 shadow-lg">
                                     <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-purple-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" /></svg>左右滑动查看完整长图
                                 </div>
                             </div>
-                            <img src="https://res.cloudinary.com/duzkdvaki/image/upload/q_auto/f_auto/v1775995359/boss02_lsboqd.jpg" loading="lazy" decoding="async" alt="K-Pop 团体" class="w-full h-[300px] md:h-[500px] lg:h-[450px] object-cover rounded-lg border border-white/10 hover:border-purple-500/50 transition-all" data-lightbox-current>
+                            <img src="https://res.cloudinary.com/duzkdvaki/image/upload/q_auto/f_auto/v1775995359/boss02_lsboqd.jpg" loading="lazy" decoding="async" alt="K-Pop 团体" class="w-full h-[300px] md:h-[500px] lg:h-[450px] object-cover border border-white/10 hover:border-purple-500/50 transition-all" data-lightbox-current>
                         </div>
                         <div class="proj-desc-split space-y-4">
                             <h5 class="text-white font-bold text-lg mb-2 flex items-center gap-2"><span class="w-1.5 h-1.5 bg-purple-500 rounded-full"></span>项目成果 <span class="text-xs text-gray-500 font-normal uppercase ml-2">Project Outcome</span></h5>
@@ -2531,7 +2531,7 @@
                                         <span>LoRA Training</span> <span>/</span> <span>Model Generalization</span> <span>/</span> <span>Style Consistency</span>
                                     </div>
                                 </div>
-                                <a href="https://www.liblib.art/modelinfo/3bb09a67ee1c40bfad7333a3da1b651b?from=personal_page&versionUuid=3089e48dd317433c81f92887d4ace09d" target="_blank" rel="noopener noreferrer" class="inline-flex shrink-0 items-center gap-2 px-6 py-3 bg-purple-600 hover:bg-purple-500 text-white text-sm font-bold rounded-full transition-all shadow-[0_0_20px_rgba(103,51,234,0.4)] hover:shadow-[0_0_30px_rgba(103,51,234,0.6)] group">
+                                <a href="https://www.liblib.art/modelinfo/3bb09a67ee1c40bfad7333a3da1b651b?from=personal_page&versionUuid=3089e48dd317433c81f92887d4ace09d" target="_blank" rel="noopener noreferrer" class="inline-flex shrink-0 items-center gap-2 px-6 py-3 bg-purple-600 hover:bg-purple-500 text-white text-sm font-bold transition-all shadow-[0_0_20px_rgba(103,51,234,0.4)] hover:shadow-[0_0_30px_rgba(103,51,234,0.6)] group">
                                     <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" /></svg>
                                     前往 LiblibAI 在线体验模型
                                     <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg>
@@ -2543,19 +2543,19 @@
                             <h4 class="text-sm font-bold text-gray-500 mb-6 uppercase tracking-widest border-b border-white/10 pb-4">Model Generalization Testing <span class="font-normal text-xs ml-2 text-gray-600">模型泛化性测试展示</span></h4>
                             <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 items-start">
                                 <div class="flex flex-col gap-4">
-                                    <div class="relative group bg-[#111] rounded-lg border border-white/10 shadow-2xl overflow-hidden hover:border-purple-500/50 transition-colors">
+                                    <div class="relative group bg-[#111] border border-white/10 shadow-2xl overflow-hidden hover:border-purple-500/50 transition-colors">
                                         <img src="https://res.cloudinary.com/duzkdvaki/image/upload/q_auto/f_auto/v1776006835/7c9dc27cbb37640bd6e9d0d5bb5a78d3cf9f2cf702f973b718a10a42dc3dc427_ze890e.png" loading="lazy" alt="Generalization Test 01" class="w-full h-auto object-contain cursor-zoom-in" data-lightbox-current>
                                     </div>
                                     <p class="text-center text-[10px] md:text-xs text-gray-400 tracking-widest font-bold">测试案例 01</p>
                                 </div>
                                 <div class="flex flex-col gap-4">
-                                    <div class="relative group bg-[#111] rounded-lg border border-white/10 shadow-2xl overflow-hidden hover:border-purple-500/50 transition-colors">
+                                    <div class="relative group bg-[#111] border border-white/10 shadow-2xl overflow-hidden hover:border-purple-500/50 transition-colors">
                                         <img src="https://res.cloudinary.com/duzkdvaki/image/upload/q_auto/f_auto/v1776006838/817024282-64b279d46760065ac370ab5146c98474d9133f2cfa17de0f79923a9719096cf9_x1fljz.png" loading="lazy" alt="Generalization Test 02" class="w-full h-auto object-contain cursor-zoom-in" data-lightbox-current>
                                     </div>
                                     <p class="text-center text-[10px] md:text-xs text-gray-400 tracking-widest font-bold">测试案例 02</p>
                                 </div>
                                 <div class="flex flex-col gap-4">
-                                    <div class="relative group bg-[#111] rounded-lg border border-white/10 shadow-2xl overflow-hidden hover:border-purple-500/50 transition-colors">
+                                    <div class="relative group bg-[#111] border border-white/10 shadow-2xl overflow-hidden hover:border-purple-500/50 transition-colors">
                                         <img src="https://res.cloudinary.com/duzkdvaki/image/upload/q_auto/f_auto/v1776007102/794447580-f17acfc51601e2aca7f15683209f0166495ce598b20afa12337b19164fe66d08_ccmhio.png" loading="lazy" alt="Generalization Test 03" class="w-full h-auto object-contain cursor-zoom-in" data-lightbox-current>
                                     </div>
                                     <p class="text-center text-[10px] md:text-xs text-gray-400 tracking-widest font-bold">测试案例 03</p>
@@ -2578,7 +2578,7 @@
                                         基于 <code>Kohya_ss</code> 本地或云端环境，按素材特征与规模设定 Network Rank (Dim)、Alpha 与 Learning Rate。训练全程接入 <code>Tensorboard</code> 监控 Loss 曲线，定位拐点，并比对多组 Epoch 权重，以取得最佳泛化性。
                                     </p>
                                 </div>
-                                <div class="bg-purple-900/20 border border-purple-500/30 p-4 md:p-5 rounded-xl mt-6 hover:bg-purple-900/30 transition-colors">
+                                <div class="bg-purple-900/20 border border-purple-500/30 p-4 md:p-5 mt-6 hover:bg-purple-900/30 transition-colors">
                                     <strong class="text-purple-300 text-sm block mb-2 flex items-center gap-2">
                                         <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-purple-400" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clip-rule="evenodd" /></svg>
                                         AIGC 炼丹避坑：警惕“标签污染”与“过拟合”
@@ -2604,11 +2604,11 @@
                             </div>
                         </div>
                         <div class="mb-12">
-                            <div class="relative w-full rounded-lg border border-white/10 overflow-hidden group bg-black flex items-center justify-center">
+                            <div class="relative w-full border border-white/10 overflow-hidden group bg-black flex items-center justify-center">
                                 <video class="w-full h-auto max-h-[80vh] object-contain mix-blend-screen" style="clip-path: inset(0 3px)" autoplay loop muted playsinline preload="auto">
                                     <source src="https://res.cloudinary.com/duzkdvaki/video/upload/f_auto,q_auto/v1775980684/christmas_fco6qu.mp4" type="video/mp4">
                                 </video>
-                                <div class="absolute bottom-4 right-4 bg-black/60 backdrop-blur-md px-3 py-1.5 rounded text-[10px] text-gray-300 font-mono tracking-widest border border-white/10 opacity-60 group-hover:opacity-100 transition-opacity">
+                                <div class="absolute bottom-4 right-4 bg-black/60 backdrop-blur-md px-3 py-1.5 text-[10px] text-gray-300 font-mono tracking-widest border border-white/10 opacity-60 group-hover:opacity-100 transition-opacity">
                                     RENDERED VIA AI & HTML5 CANVAS
                                 </div>
                             </div>
@@ -2654,7 +2654,7 @@
                                 <span>App Icon</span> <span>/</span> <span>A/B Testing</span> <span>/</span> <span>Shipped</span>
                             </div>
                         </div>
-                        <div class="ab-icons rounded-lg border border-white/10 bg-white/[0.02] p-6 md:p-8 mb-6" data-ab-icons>
+                        <div class="ab-icons border border-white/10 bg-white/[0.02] p-6 md:p-8 mb-6" data-ab-icons>
                             <div class="flex flex-wrap items-baseline justify-between gap-2 mb-6">
                                 <p class="text-[10px] md:text-xs text-gray-500 tracking-widest uppercase">图标方向筛选 · Icon Exploration</p>
                                 <p class="ab-icons__count text-xs text-gray-400"><span data-ab-count>15 个设计方向</span></p>
@@ -2710,7 +2710,7 @@
                                     </figure>
                             </div>
                         </div>
-                        <div class="rounded-lg border border-white/10 bg-white/[0.02] p-6 md:p-8 mb-6">
+                        <div class="border border-white/10 bg-white/[0.02] p-6 md:p-8 mb-6">
                             <div class="flex flex-wrap items-baseline justify-between gap-2 mb-1">
                                 <p class="text-[10px] md:text-xs text-gray-500 tracking-widest uppercase">首次安装用户数 · 累计</p>
                             </div>
@@ -2757,7 +2757,7 @@
                     <div class="absolute -top-20 md:-top-32 right-0 md:-right-12 text-[10rem] md:text-[18rem] font-black text-white/5 select-none pointer-events-none z-0 font-sans leading-none">10</div>
                     <div class="relative z-10">
                         <div class="mb-12">
-                            <h3 class="proj-title flex flex-wrap items-center gap-3">Veyra, a Local-First Stock Research Desktop App <span class="text-[10px] md:text-xs font-medium tracking-widest uppercase text-purple-300 border border-purple-500/50 rounded-full px-3 py-1">In Progress</span></h3>
+                            <h3 class="proj-title flex flex-wrap items-center gap-3">Veyra, a Local-First Stock Research Desktop App <span class="text-[10px] md:text-xs font-medium tracking-widest uppercase text-purple-300 border border-purple-500/50 px-3 py-1">In Progress</span></h3>
                             <p class="proj-title-cn">Veyra：本地优先的 A 股研究桌面应用</p>
                             <div class="flex flex-wrap gap-4 mt-6 text-xs tracking-widest text-purple-400 uppercase font-medium">
                                 <span>Product Design</span> <span>/</span> <span>Desktop UI</span> <span>/</span> <span>AI-Assisted Development</span>
@@ -2765,11 +2765,11 @@
                         </div>
                         <div class="grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-6 mb-6">
                             <div class="md:col-span-8">
-                                <img src="projectui/veyra-research.jpg" loading="lazy" decoding="async" alt="Veyra 个股研究页：K 线图与证据侧栏" class="w-full rounded-lg border border-white/10 hover:border-purple-500/50 transition-colors" data-lightbox-current>
+                                <img src="projectui/veyra-research.jpg" loading="lazy" decoding="async" alt="Veyra 个股研究页：K 线图与证据侧栏" class="w-full border border-white/10 hover:border-purple-500/50 transition-colors" data-lightbox-current>
                             </div>
                             <div class="md:col-span-4 grid grid-cols-2 md:grid-cols-1 gap-4 md:gap-6">
-                                <img src="projectui/veyra-review.jpg" loading="lazy" decoding="async" alt="Veyra 框架复核页" class="w-full rounded-lg border border-white/10 hover:border-purple-500/50 transition-colors" data-lightbox-current>
-                                <img src="projectui/veyra-discovery.jpg" loading="lazy" decoding="async" alt="Veyra 发现候选页" class="w-full rounded-lg border border-white/10 hover:border-purple-500/50 transition-colors" data-lightbox-current>
+                                <img src="projectui/veyra-review.jpg" loading="lazy" decoding="async" alt="Veyra 框架复核页" class="w-full border border-white/10 hover:border-purple-500/50 transition-colors" data-lightbox-current>
+                                <img src="projectui/veyra-discovery.jpg" loading="lazy" decoding="async" alt="Veyra 发现候选页" class="w-full border border-white/10 hover:border-purple-500/50 transition-colors" data-lightbox-current>
                             </div>
                         </div>
                         <div class="text-center mb-10"><p class="text-[10px] md:text-xs text-gray-500 tracking-widest">* 截图为应用内置样本数据，不代表真实行情或投资建议</p></div>
@@ -2844,14 +2844,14 @@
                         </div>
                         <p class="text-[10px] md:text-xs text-gray-500 tracking-widest uppercase mb-3">8 个功能模块 · Modules</p>
                         <ul class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4 mb-8">
-                            <li class="rounded-lg border border-white/10 bg-white/[0.02] px-4 py-3"><p class="text-sm text-gray-200">仪表盘</p><p class="text-[10px] text-gray-500 tracking-widest uppercase mt-0.5">Dashboard</p><p class="text-[11px] text-gray-500 mt-2">模型技巧与行业动态</p></li>
-                            <li class="rounded-lg border border-white/10 bg-white/[0.02] px-4 py-3"><p class="text-sm text-gray-200">打标引擎</p><p class="text-[10px] text-gray-500 tracking-widest uppercase mt-0.5">Tagging Engine</p><p class="text-[11px] text-gray-500 mt-2">LoRA 训练集批量打标</p></li>
-                            <li class="rounded-lg border border-white/10 bg-white/[0.02] px-4 py-3"><p class="text-sm text-gray-200">信息提取器</p><p class="text-[10px] text-gray-500 tracking-widest uppercase mt-0.5">The Juicer</p><p class="text-[11px] text-gray-500 mt-2">长内容提炼要点</p></li>
-                            <li class="rounded-lg border border-white/10 bg-white/[0.02] px-4 py-3"><p class="text-sm text-gray-200">提示词助手</p><p class="text-[10px] text-gray-500 tracking-widest uppercase mt-0.5">Prompt Assistant</p><p class="text-[11px] text-gray-500 mt-2">提示词润色与改写</p></li>
-                            <li class="rounded-lg border border-white/10 bg-white/[0.02] px-4 py-3"><p class="text-sm text-gray-200">提示词实验室</p><p class="text-[10px] text-gray-500 tracking-widest uppercase mt-0.5">Prompt Lab</p><p class="text-[11px] text-gray-500 mt-2">节点式提示词工作流</p></li>
-                            <li class="rounded-lg border border-white/10 bg-white/[0.02] px-4 py-3"><p class="text-sm text-gray-200">图像工作室</p><p class="text-[10px] text-gray-500 tracking-widest uppercase mt-0.5">Image Studio</p><p class="text-[11px] text-gray-500 mt-2">生图与编辑</p></li>
-                            <li class="rounded-lg border border-white/10 bg-white/[0.02] px-4 py-3"><p class="text-sm text-gray-200">视频实验室</p><p class="text-[10px] text-gray-500 tracking-widest uppercase mt-0.5">Video Lab</p><p class="text-[11px] text-gray-500 mt-2">镜头运动与机位导演</p></li>
-                            <li class="rounded-lg border border-white/10 bg-white/[0.02] px-4 py-3"><p class="text-sm text-gray-200">视觉分析仪</p><p class="text-[10px] text-gray-500 tracking-widest uppercase mt-0.5">Vision Analyzer</p><p class="text-[11px] text-gray-500 mt-2">图像反推与分析</p></li>
+                            <li class="border border-white/10 bg-white/[0.02] px-4 py-3"><p class="text-sm text-gray-200">仪表盘</p><p class="text-[10px] text-gray-500 tracking-widest uppercase mt-0.5">Dashboard</p><p class="text-[11px] text-gray-500 mt-2">模型技巧与行业动态</p></li>
+                            <li class="border border-white/10 bg-white/[0.02] px-4 py-3"><p class="text-sm text-gray-200">打标引擎</p><p class="text-[10px] text-gray-500 tracking-widest uppercase mt-0.5">Tagging Engine</p><p class="text-[11px] text-gray-500 mt-2">LoRA 训练集批量打标</p></li>
+                            <li class="border border-white/10 bg-white/[0.02] px-4 py-3"><p class="text-sm text-gray-200">信息提取器</p><p class="text-[10px] text-gray-500 tracking-widest uppercase mt-0.5">The Juicer</p><p class="text-[11px] text-gray-500 mt-2">长内容提炼要点</p></li>
+                            <li class="border border-white/10 bg-white/[0.02] px-4 py-3"><p class="text-sm text-gray-200">提示词助手</p><p class="text-[10px] text-gray-500 tracking-widest uppercase mt-0.5">Prompt Assistant</p><p class="text-[11px] text-gray-500 mt-2">提示词润色与改写</p></li>
+                            <li class="border border-white/10 bg-white/[0.02] px-4 py-3"><p class="text-sm text-gray-200">提示词实验室</p><p class="text-[10px] text-gray-500 tracking-widest uppercase mt-0.5">Prompt Lab</p><p class="text-[11px] text-gray-500 mt-2">节点式提示词工作流</p></li>
+                            <li class="border border-white/10 bg-white/[0.02] px-4 py-3"><p class="text-sm text-gray-200">图像工作室</p><p class="text-[10px] text-gray-500 tracking-widest uppercase mt-0.5">Image Studio</p><p class="text-[11px] text-gray-500 mt-2">生图与编辑</p></li>
+                            <li class="border border-white/10 bg-white/[0.02] px-4 py-3"><p class="text-sm text-gray-200">视频实验室</p><p class="text-[10px] text-gray-500 tracking-widest uppercase mt-0.5">Video Lab</p><p class="text-[11px] text-gray-500 mt-2">镜头运动与机位导演</p></li>
+                            <li class="border border-white/10 bg-white/[0.02] px-4 py-3"><p class="text-sm text-gray-200">视觉分析仪</p><p class="text-[10px] text-gray-500 tracking-widest uppercase mt-0.5">Vision Analyzer</p><p class="text-[11px] text-gray-500 mt-2">图像反推与分析</p></li>
                         </ul>
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 mb-12">
                             <figure class="m-0">
@@ -2925,11 +2925,11 @@
                         </div>
                         <div class="grid grid-cols-12 gap-4 md:gap-6 lg:gap-8 mb-6">
                             <div class="col-span-6 grid grid-cols-2 gap-2 md:gap-4 lg:gap-6">
-                                <img src="https://res.cloudinary.com/duzkdvaki/image/upload/q_auto/f_auto/v1775996870/05_a3cc96.jpg" loading="lazy" class="w-full h-[120px] sm:h-[160px] md:h-[300px] lg:h-[480px] object-cover rounded-lg border border-white/10 hover:border-purple-500/50 transition-colors" data-lightbox-current>
-                                <img src="https://res.cloudinary.com/duzkdvaki/image/upload/q_auto/f_auto/v1775996871/06_q6r2s3.jpg" loading="lazy" class="w-full h-[120px] sm:h-[160px] md:h-[300px] lg:h-[480px] object-cover rounded-lg border border-white/10 hover:border-purple-500/50 transition-colors" data-lightbox-current>
+                                <img src="https://res.cloudinary.com/duzkdvaki/image/upload/q_auto/f_auto/v1775996870/05_a3cc96.jpg" loading="lazy" class="w-full h-[120px] sm:h-[160px] md:h-[300px] lg:h-[480px] object-cover border border-white/10 hover:border-purple-500/50 transition-colors" data-lightbox-current>
+                                <img src="https://res.cloudinary.com/duzkdvaki/image/upload/q_auto/f_auto/v1775996871/06_q6r2s3.jpg" loading="lazy" class="w-full h-[120px] sm:h-[160px] md:h-[300px] lg:h-[480px] object-cover border border-white/10 hover:border-purple-500/50 transition-colors" data-lightbox-current>
                             </div>
                             <div class="col-span-6 flex flex-col justify-center">
-                                <img src="https://res.cloudinary.com/duzkdvaki/image/upload/q_auto/f_auto/v1775996869/game_aaepi7.jpg" loading="lazy" class="w-full h-[120px] sm:h-[160px] md:h-[300px] lg:h-[480px] object-contain rounded-lg border border-white/10 hover:border-purple-500/50 transition-colors" data-lightbox-current>
+                                <img src="https://res.cloudinary.com/duzkdvaki/image/upload/q_auto/f_auto/v1775996869/game_aaepi7.jpg" loading="lazy" class="w-full h-[120px] sm:h-[160px] md:h-[300px] lg:h-[480px] object-contain border border-white/10 hover:border-purple-500/50 transition-colors" data-lightbox-current>
                             </div>
                         </div>
                         <div class="text-center mb-10"><p class="text-[10px] md:text-xs text-gray-500 tracking-widest">* 图片为无 UI 和角色状态下战斗场景，右图为游戏网络截图</p></div>
@@ -2953,7 +2953,7 @@
                         </div>
                         <div class="grid grid-cols-1 md:grid-cols-12 gap-6 lg:gap-10 mb-10 items-center">
                             <div class="md:col-span-8">
-                                <div class="relative w-full rounded-lg border border-white/10 shadow-lg overflow-hidden group aspect-video cursor-crosshair bg-[#111]">
+                                <div class="relative w-full border border-white/10 shadow-lg overflow-hidden group aspect-video cursor-crosshair bg-[#111]">
                                     <img src="https://res.cloudinary.com/duzkdvaki/image/upload/q_auto/f_auto/v1775996681/loading02_bzrxun.png" loading="lazy" class="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105">
                                     <img src="https://cdn.jsdelivr.net/gh/yvonnemomopiao-star/yvonnexia-portfolio-assets@main/project09/loading.png" loading="lazy" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-700 ease-in-out group-hover:opacity-0" data-lightbox-current>
                                 </div>
@@ -2985,7 +2985,7 @@
                         </div>
                         <div class="wr-pair">
                             <figure class="wr-pair__art">
-                                <img src="https://res.cloudinary.com/duzkdvaki/image/upload/q_auto/f_auto/v1775996868/01_mszflv.jpg" loading="lazy" class="w-full rounded-lg border border-white/10 hover:border-purple-500/50 transition-colors" data-lightbox-current>
+                                <img src="https://res.cloudinary.com/duzkdvaki/image/upload/q_auto/f_auto/v1775996868/01_mszflv.jpg" loading="lazy" class="w-full border border-white/10 hover:border-purple-500/50 transition-colors" data-lightbox-current>
                                 <figcaption class="text-[10px] md:text-xs text-gray-500 tracking-widest mt-3 uppercase">场景原画 Background Art</figcaption>
                             </figure>
                             <div class="wr-pair__side">
@@ -2994,14 +2994,14 @@
                                     <p class="text-xs text-gray-500 leading-relaxed proj-desc">参与日本动画《物语系列》（《化物语》《伪物语》）制作，负责场景原画设计。依据导演分镜与创作意图，把控场景的风格调性、空间布局与细节，确保场景与角色动作、剧情氛围相契合。<br>工作中研读分镜脚本，拆解导演对光影、色调、透视与氛围的要求，绘制日常与奇幻等多类场景原画，并配合团队完成审核与修改，按期交付。</p>
                                 </div>
                                 <figure class="wr-pair__shot">
-                                    <img src="https://res.cloudinary.com/duzkdvaki/image/upload/q_auto/f_auto/v1775996866/02_rkmwig.jpg" loading="lazy" class="w-full rounded-lg border border-white/10 hover:border-purple-500/50 transition-colors" data-lightbox-current>
+                                    <img src="https://res.cloudinary.com/duzkdvaki/image/upload/q_auto/f_auto/v1775996866/02_rkmwig.jpg" loading="lazy" class="w-full border border-white/10 hover:border-purple-500/50 transition-colors" data-lightbox-current>
                                     <figcaption class="text-[10px] md:text-xs text-gray-500 tracking-widest mt-3 uppercase">成片截图 On Air</figcaption>
                                 </figure>
                             </div>
                         </div>
                         <div class="wr-pair wr-pair--flip">
                             <figure class="wr-pair__art">
-                                <img src="https://res.cloudinary.com/duzkdvaki/image/upload/q_auto/f_auto/v1775996867/03_zstjvx.jpg" loading="lazy" class="w-full rounded-lg border border-white/10 hover:border-purple-500/50 transition-colors" data-lightbox-current>
+                                <img src="https://res.cloudinary.com/duzkdvaki/image/upload/q_auto/f_auto/v1775996867/03_zstjvx.jpg" loading="lazy" class="w-full border border-white/10 hover:border-purple-500/50 transition-colors" data-lightbox-current>
                                 <figcaption class="text-[10px] md:text-xs text-gray-500 tracking-widest mt-3 uppercase">场景原画 Background Art</figcaption>
                             </figure>
                             <div class="wr-pair__side">
@@ -3010,7 +3010,7 @@
                                     <p class="text-xs text-gray-500 leading-relaxed proj-desc">同期参与公司 Q 版手办建模项目，依据动画角色的核心特征协助完成建模设计与细节优化，兼顾可爱调性与角色辨识度。</p>
                                 </div>
                                 <figure class="wr-pair__shot">
-                                    <img src="https://res.cloudinary.com/duzkdvaki/image/upload/q_auto/f_auto/v1775996867/04_fb7fs7.jpg" loading="lazy" class="w-full rounded-lg border border-white/10 hover:border-purple-500/50 transition-colors" data-lightbox-current>
+                                    <img src="https://res.cloudinary.com/duzkdvaki/image/upload/q_auto/f_auto/v1775996867/04_fb7fs7.jpg" loading="lazy" class="w-full border border-white/10 hover:border-purple-500/50 transition-colors" data-lightbox-current>
                                     <figcaption class="text-[10px] md:text-xs text-gray-500 tracking-widest mt-3 uppercase">成片截图 On Air</figcaption>
                                 </figure>
                             </div>
@@ -3029,8 +3029,8 @@
         <h2 class="text-2xl font-bold mb-8">LET'S CONNECT</h2>
         <p class="text-gray-400 mb-8">Feel free to reach out for collaborations or just say hi.</p>
         <div class="flex flex-wrap items-center justify-center gap-6 mt-8">
-            <a href="mailto:1246599899@qq.com" class="inline-block border border-white/20 px-8 py-3 rounded-full hover:bg-white hover:text-black transition-all">Send Email / 发邮件</a>
-            <button data-lightbox-src="https://res.cloudinary.com/duzkdvaki/image/upload/q_auto/f_auto/v1776008502/wechat_u8xdxm.png" aria-label="打开微信二维码" class="inline-block border border-white/20 px-8 py-3 rounded-full hover:bg-white hover:text-black transition-all cursor-pointer">
+            <a href="mailto:1246599899@qq.com" class="inline-block border border-white/20 px-8 py-3 hover:bg-white hover:text-black transition-all">Send Email / 发邮件</a>
+            <button data-lightbox-src="https://res.cloudinary.com/duzkdvaki/image/upload/q_auto/f_auto/v1776008502/wechat_u8xdxm.png" aria-label="打开微信二维码" class="inline-block border border-white/20 px-8 py-3 hover:bg-white hover:text-black transition-all cursor-pointer">
                 WECHAT / 微信
             </button>
         </div>
@@ -3038,7 +3038,7 @@
     </footer>
 
     <!-- 返回顶部按钮 -->
-    <button id="backToTop" data-action="back-to-top" aria-label="返回页面顶部" class="fixed bottom-8 right-8 z-50 p-4 border rounded-full opacity-0 pointer-events-none transition-all duration-300 transform hover:scale-110">
+    <button id="backToTop" data-action="back-to-top" aria-label="返回页面顶部" class="fixed bottom-8 right-8 z-50 p-4 border opacity-0 pointer-events-none transition-all duration-300 transform hover:scale-110">
         <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18" />
         </svg>
@@ -3051,13 +3051,13 @@
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
             </svg>
         </button>
-        <img id="lightboxImage" src="" alt="Enlarged view" class="max-w-[95vw] max-h-[90vh] object-contain rounded-lg shadow-2xl scale-95 transition-transform duration-300">
+        <img id="lightboxImage" src="" alt="Enlarged view" class="max-w-[95vw] max-h-[90vh] object-contain shadow-2xl scale-95 transition-transform duration-300">
     </div>
 
     <!-- 高级淡紫色遮罩履历画册层 (Modal) -->
     <div id="expModal" class="fixed inset-0 z-[120] hidden items-center justify-center bg-black/30 backdrop-blur-md opacity-0 transition-opacity duration-300">
-        <div id="expModalBox" class="relative w-[90%] max-w-2xl bg-[#FAFAFD] rounded-2xl shadow-2xl p-8 md:p-12 transform scale-95 transition-transform duration-300 max-h-[85vh] overflow-y-auto">
-            <button data-action="close-experience" aria-label="关闭职业经历详情" class="absolute top-6 right-6 text-gray-400 hover:text-purple-600 transition-colors p-2 rounded-full hover:bg-purple-50">
+        <div id="expModalBox" class="relative w-[90%] max-w-2xl bg-[#FAFAFD] shadow-2xl p-8 md:p-12 transform scale-95 transition-transform duration-300 max-h-[85vh] overflow-y-auto">
+            <button data-action="close-experience" aria-label="关闭职业经历详情" class="absolute top-6 right-6 text-gray-400 hover:text-purple-600 transition-colors p-2 hover:bg-purple-50">
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
                 </svg>
@@ -3154,7 +3154,7 @@
                     <h4 class="text-lg text-gray-600 font-medium">${data.role}</h4>
                 </div>
                 <div class="pt-2">
-                    <p class="text-sm font-bold text-purple-900 bg-purple-50 px-4 py-2 rounded-lg inline-block mb-6 tracking-wide">${data.desc}</p>
+                    <p class="text-sm font-bold text-purple-900 bg-purple-50 px-4 py-2 inline-block mb-6 tracking-wide">${data.desc}</p>
                     <ul class="space-y-4 text-sm md:text-base text-gray-600 leading-relaxed">${listHtml}</ul>
                 </div>
             `;
