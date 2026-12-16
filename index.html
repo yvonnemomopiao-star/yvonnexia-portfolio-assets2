@@ -1275,6 +1275,10 @@
         /* 展示字体标题（Alumni Sans）：中文降为下方的无衬线副标题
            2026-12-16 用户：多行标题行距太挤（接近 1:1）。全大写章节标题 1 → 1.06；项目标题大小写混排、有下伸字母和引号，1.08 → 1.18 */
         .display-h2 { font-family: var(--font-display); font-weight: 800; font-size: clamp(44px, 6.8vw, 104px); line-height: 1.06; letter-spacing: .02em; text-wrap: balance; }
+        /* 2026-12-16 用户：大标题和副标题的间距电脑/手机不成比例（固定 16px：电脑 104px 字显得贴、手机 44px 字显得散）。
+           改成跟着字号走：约 0.12em，最小 6px、最大 14px；副标题折行时两行等长 */
+        h2.display-h2 { margin-bottom: clamp(6px, .12em, 14px); }
+        h2.display-h2 + p { text-wrap: balance; }
         .display-h2--sm { font-size: clamp(40px, 6vw, 92px); }   /* WORK EXPERIENCE：比 PROJECT EXPERIENCE 小一档 */
         .proj-title { font-family: var(--font-display); font-weight: 700; font-size: clamp(28px, 2.9vw, 42px); line-height: 1.18; letter-spacing: .01em; text-wrap: balance; }
         .proj-title-cn { margin-top: 10px; font-size: 14px; font-weight: 500; letter-spacing: .08em; color: var(--wr-body, #b9b9c6); }
