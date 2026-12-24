@@ -29,7 +29,6 @@
  *   data-ripple-hole="0.3"  data-ripple-feather="0.3"   机器人周围留空半径（× 首屏高度）/ 边缘柔和度
  *   data-ripple-z="32"
  *   data-ripple-clear-pad="0.09"  首屏里带 data-ripple-clear 的文字周围清空水波：沿字形外扩一圈硬边（× 字号），每一行内部整片清空
- *                                小字按字号算出来的让位太窄，可以在元素上写 data-ripple-clear="10" 指定最少让开多少像素
  *   data-ripple-v2-opacity="0.3"  首屏新版（#home.hero-v2）用的静止文字不透明度
  *
  * 接口：window.textRipple.set({...}) / get() / drop(x, y, strength) / calm() / refresh()
@@ -227,7 +226,7 @@
       // 和 CSS 一样：字的内容区在行框里上下居中
       var top = (r.top - hb.top) * sy, base = top + (r.height * sy - (asc + desc)) / 2 + asc;
       var midX = (r.left - hb.left + r.width / 2) * sx;
-      var pad = Math.max(cfg.clearPad * fs, parseFloat(el.getAttribute('data-ripple-clear')) || 0), wPx = Math.ceil(met.width * kx + pad * 4 + 4), hPx = Math.ceil(asc + desc + pad * 4 + 4);
+      var pad = cfg.clearPad * fs, wPx = Math.ceil(met.width * kx + pad * 4 + 4), hPx = Math.ceil(asc + desc + pad * 4 + 4);
       tmp.width = Math.round(wPx * dpr); tmp.height = Math.round(hPx * dpr);
       tx.setTransform(dpr, 0, 0, dpr, 0, 0);
       tx.font = fnt; tx.textAlign = 'center'; tx.textBaseline = 'alphabetic';
@@ -554,7 +553,7 @@
   // 画布不会自己触发网页字体加载：主动加载 IBM Plex Mono，到了再重排一次
   if (document.fonts && document.fonts.load) document.fonts.load('400 16px "IBM Plex Mono"').then(refresh, function () {});
   // 让位遮罩按标题字形生成：Alumni Sans 到了再重排一次
-  if (document.fonts && document.fonts.load && host.querySelector('[data-ripple-clear]')) Promise.all([document.fonts.load('900 64px "Alumni Sans"'), document.fonts.load('600 14px "IBM Plex Mono"')]).then(refresh, function () {});
+  if (document.fonts && document.fonts.load && host.querySelector('[data-ripple-clear]')) document.fonts.load('900 64px "Alumni Sans"').then(refresh, function () {});
 
   // 让位的图片加载完再重排一次
   Array.prototype.forEach.call(host.querySelectorAll('img[data-ripple-clear]'), function (im) {
