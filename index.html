@@ -346,12 +346,28 @@
             top: 50%;
             /* 窗口变窄时先裁两侧：版面保持 1920 宽，直到 1.95 倍屏宽也不够（≈985px 以下）或被屏高限制才缩小（用户 2026-12-14）。
                ⚠ 和 hero-robot-track.js 的 computeScale 一致 */
-            width: min(max(100%, min(1920px, 195vw)), calc((100vh - 80px) * 2392 / 1209));   /* 屏高扣 80px：给导航留位置 */
+            width: min(max(100%, min(1920px, 195vw)), calc((100vh - 80px) * 2392 / 1209));   /* 屏高扣 80px：矮屏时日期行不钻到导航下面 */
             aspect-ratio: 2392 / 1209;
             transform: translate(-50%, -50%);
             container-type: inline-size;
         }
         .hero-cover-links { z-index: 50; pointer-events: none; }
+        .hero-dateline {
+            position: absolute;
+            left: 50%;
+            top: 1.89cqw;   /* 2026-12-14 用户：跟标题组一起上移 1.6cqw（原 3.49） */
+            width: min(55cqw, 88vw);   /* 版面比屏幕宽时，日期行不超出屏幕 */
+            transform: translateX(-50%);
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;   /* 左右文字长短不同，中间那段仍对准屏幕正中 */
+            margin: 0;
+            color: #fff;
+            font: 600 .67cqw/1 var(--font-mono);
+            letter-spacing: .2em;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+        .hero-dateline > :last-child { text-align: right; margin-right: -.2em; }   /* 抵消末尾字距，右边对齐 */
         .hero-wordmark {
             position: absolute;
             left: 50%;
@@ -403,33 +419,27 @@
             /* 2026-12-11 按用户 iPad 参考图再放大：1.6 → 1.95 倍屏宽（PORTFOLIO 约占八成屏宽） */
             .hero-cover__box,
             .hero-cover-links { width: min(195vw, calc((100vh - 80px) * 2392 / 1209)); }
+            /* 日期行贴近导航栏（屏幕顶部往下 88px；版面高 = 50.54cqw），宽度不超过屏宽的 88% */
+            .hero-dateline { top: calc(88px - 50vh + 25.27cqw); width: min(55cqw, 88vw); }
             /* 标题组上移 1.6cqw 原先只在这里做（2026-12-11），2026-12-14 起电脑版也一样，已并进基础样式 */
         }
         /* 一句定位（2026-12-16 用户定 1a）：在 VISUAL ART 和 SCROLL TO EXPLORE 之间。大字沿用标题的 Alumni Sans + 压扁 86% + 同款柔光，
            小字沿用日期行的 IBM Plex Mono 大写字距；颜色都是标题同一个白 */
-        .hero-tagline { position: absolute; left: 0; right: 0; top: 41.8cqw; margin: 0; text-align: center; color: #fff; }
+        .hero-tagline { position: absolute; left: 0; right: 0; top: 42.4cqw; margin: 0; text-align: center; color: #fff; }
         .hero-tagline p { margin: 0; white-space: nowrap; }
-        /* 报头横条（2026-12-24 用户选定）：上粗下细两条线夹一行三段。原来在顶部的日期行和导航栏挤在一起，
-           又和这里的 AI VISUAL DESIGNER 重复，所以合并成一条放在标题下面，宽度和 PORTFOLIO 花体字一样 */
-        .hero-tagline .hero-strip {
-            display: grid;
-            grid-template-columns: 1fr auto 1fr;   /* 左右长短不同，中间那段仍在正中 */
-            align-items: center;
-            width: 40.4cqw;
-            height: 2.5cqw;
-            margin: 0 auto;
-            border-top: max(2px, .16cqw) solid #fff;
-            border-bottom: 1px solid #fff;
-            font: 700 1.5cqw/1 var(--font-display);
-            letter-spacing: .02em;
+        .hero-tagline__big { font: 800 1.6cqw/1 var(--font-display); letter-spacing: .04em; }
+        .hero-tagline__big > span {
+            display: inline-block;
+            transform: scaleX(.86);
+            text-shadow:
+                0 0 calc(var(--hero-glow-size) * var(--hero-glow-spread) * 2cqw) rgba(255, 255, 238, var(--hero-glow-a)),
+                0 0 calc(var(--hero-glow-size) * 1cqw) rgba(255, 255, 238, var(--hero-glow-a));
         }
-        .hero-strip > span { width: max-content; }
-        .hero-strip > :last-child { margin-left: auto; }
         .hero-tagline__small { margin-top: .75cqw !important; font: 600 .78cqw/1.4 var(--font-mono); letter-spacing: .2em; text-transform: uppercase; }
         .hero-tagline__small > span { display: inline-block; }
         @media (max-aspect-ratio: 3/5) {
             .hero-tagline { top: calc(50% - 9.5vw + 44.5cqw); }
-            .hero-tagline .hero-strip { width: 92cqw; height: 8cqw; font-size: 4.4cqw; }
+            .hero-tagline__big { font-size: 5cqw; }
             .hero-tagline p { white-space: normal; }
             .hero-tagline__small { margin-top: 1.8cqw !important; font-size: 2.5cqw; letter-spacing: .1em; padding: 0 6cqw; }
         }
@@ -440,6 +450,8 @@
             .hero-cover__box,
             .hero-cover-links { width: min(100%, 60vh); height: 100%; aspect-ratio: auto; }
             /* 2026-12-11 用户：手机机器人缩小（0.75 → 0.6，见 hero-robot-track.js），标题放大；版面宽度上限 50vh → 60vh，iPad 竖屏的字更大 */
+            /* 日期行贴近导航栏（导航高约 57px，2026-12-11 用户要求上移）；DESIGNED BY 下移一点，和 PORTFOLIO 拉开 */
+            .hero-dateline { top: 72px; width: 92cqw; font-size: 2.5cqw; letter-spacing: .04em; display: flex; justify-content: space-between; }   /* 手机放不下原字距，只收字距不改字号；三段等距 */
             /* 2026-12-11 按用户手机参考图：机器人 0.6 → 0.54、整组（机器人 + 标题）上移（用户第二张参考图后改为 9.5vw ≈ 37px），标题再放大，投影往下 */
             #home.hero-v2 { --robot-oy: -9.5vw; }
             .hero-wordmark { top: calc(50% - 9.5vw - 54.6cqw); width: 96cqw; }
@@ -1846,6 +1858,7 @@
                 <div class="hero-robot-glow" aria-hidden="true"></div>
                 <div class="hero-robot-core" aria-hidden="true"></div>
                 <div class="hero-cover" aria-hidden="true"><div class="hero-cover__box">
+                    <p class="hero-dateline"><span>Selected Works</span><span>Portfolio Edition</span><span>Edition 2026|2027</span></p>
                     <img class="hero-wordmark" data-ripple-clear src="assets/hero-wordmark.png" alt="" fetchpriority="high" decoding="async">
                     <p class="hero-headline hero-headline--by"><span data-ripple-clear data-ripple-bridge>DESIGNED BY YVONNE XIA</span></p>
                     <p class="hero-headline hero-headline--chapters">
@@ -1856,7 +1869,7 @@
                     </p>
                     <!-- 一句定位（2026-12-16 用户定 1a）：岗位名用标题字体缩小，下面一行等宽小字 -->
                     <div class="hero-tagline">
-                        <p class="hero-strip" data-ripple-clear="box"><span>AI VISUAL DESIGNER</span><span>PORTFOLIO EDITION</span><span>2026 / 2027</span></p>
+                        <p class="hero-tagline__big"><span data-ripple-clear>AI VISUAL DESIGNER</span></p>
                         <p class="hero-tagline__small"><span data-ripple-clear>From concept art to production-ready AI pipelines</span></p>
                     </div>
                 </div></div>

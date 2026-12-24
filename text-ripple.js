@@ -211,11 +211,6 @@
     for (var i = 0; i < els.length; i++) {
       var el = els[i];
       if (el.tagName === 'IMG') { var ie = clearImage(el, cx, hb, sx, sy); if (ie) { bridge(cx, el, prevEdge, ie); prevEdge = ie; any = true; } continue; }
-      if (el.getAttribute('data-ripple-clear') === 'box') {   // 整块矩形让位（报头横条：三段文字之间也不要小字）
-        var br = el.getBoundingClientRect();
-        if (br.width && br.height) { cx.fillStyle = '#000'; cx.fillRect((br.left - hb.left) * sx, (br.top - hb.top) * sy, br.width * sx, br.height * sy); any = true; }
-        continue;
-      }
       var text = (el.textContent || '').trim();
       if (!text || !el.offsetParent) continue;
       var cs = getComputedStyle(el), r = el.getBoundingClientRect();
