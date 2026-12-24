@@ -358,8 +358,8 @@
             top: 1.89cqw;   /* 2026-12-14 用户：跟标题组一起上移 1.6cqw（原 3.49） */
             width: min(55cqw, 88vw);   /* 版面比屏幕宽时，日期行不超出屏幕 */
             transform: translateX(-50%);
-            display: flex;
-            justify-content: space-between;
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;   /* 左右文字长短不同，中间那段仍对准屏幕正中 */
             margin: 0;
             color: #fff;
             font: 600 .67cqw/1 var(--font-mono);
@@ -367,6 +367,7 @@
             text-transform: uppercase;
             white-space: nowrap;
         }
+        .hero-dateline > :last-child { text-align: right; margin-right: -.2em; }   /* 抵消末尾字距，右边对齐 */
         .hero-wordmark {
             position: absolute;
             left: 50%;
@@ -430,7 +431,7 @@
             .hero-cover-links { width: min(100%, 60vh); height: 100%; aspect-ratio: auto; }
             /* 2026-12-11 用户：手机机器人缩小（0.75 → 0.6，见 hero-robot-track.js），标题放大；版面宽度上限 50vh → 60vh，iPad 竖屏的字更大 */
             /* 日期行贴近导航栏（导航高约 57px，2026-12-11 用户要求上移）；DESIGNED BY 下移一点，和 PORTFOLIO 拉开 */
-            .hero-dateline { top: 72px; width: 90cqw; font-size: 2.5cqw; letter-spacing: .1em; }
+            .hero-dateline { top: 72px; width: 92cqw; font-size: 2.45cqw; letter-spacing: .04em; }
             /* 2026-12-11 按用户手机参考图：机器人 0.6 → 0.54、整组（机器人 + 标题）上移（用户第二张参考图后改为 9.5vw ≈ 37px），标题再放大，投影往下 */
             #home.hero-v2 { --robot-oy: -9.5vw; }
             .hero-wordmark { top: calc(50% - 9.5vw - 54.6cqw); width: 96cqw; }
@@ -1837,7 +1838,7 @@
                 <div class="hero-robot-glow" aria-hidden="true"></div>
                 <div class="hero-robot-core" aria-hidden="true"></div>
                 <div class="hero-cover" aria-hidden="true"><div class="hero-cover__box">
-                    <p class="hero-dateline"><span>AI Visual</span><span>Portfolio Edition</span><span>2026–2027</span></p>
+                    <p class="hero-dateline"><span>AI Visual Designer</span><span>Portfolio Edition</span><span>2026–2027</span></p>
                     <img class="hero-wordmark" data-ripple-clear src="assets/hero-wordmark.png" alt="" fetchpriority="high" decoding="async">
                     <p class="hero-headline hero-headline--by"><span data-ripple-clear data-ripple-bridge>DESIGNED BY YVONNE XIA</span></p>
                     <p class="hero-headline hero-headline--chapters">
