@@ -346,27 +346,28 @@
             top: 50%;
             /* 窗口变窄时先裁两侧：版面保持 1920 宽，直到 1.95 倍屏宽也不够（≈985px 以下）或被屏高限制才缩小（用户 2026-12-14）。
                ⚠ 和 hero-robot-track.js 的 computeScale 一致 */
-            width: min(max(100%, min(1920px, 195vw)), calc((100vh - 80px) * 2392 / 1209));   /* 屏高扣 80px：矮屏时日期行不钻到导航下面 */
+            width: min(max(100%, min(1920px, 195vw)), calc((100vh - 80px) * 2392 / 1209));   /* 屏高扣 80px：给导航留位置 */
             aspect-ratio: 2392 / 1209;
             transform: translate(-50%, -50%);
             container-type: inline-size;
         }
         .hero-cover-links { z-index: 50; pointer-events: none; }
-        .hero-dateline {
+        /* 四角角标（2026-12-24 用户选定，替换原来顶部居中的日期行）：贴着屏幕四角，不跟版面缩放；颜色用首屏同一个白。
+           下面两个抬高到 Built with Spline 标志和滚动提示之上 */
+        .hero-corner {
             position: absolute;
-            left: 50%;
-            top: 1.89cqw;   /* 2026-12-14 用户：跟标题组一起上移 1.6cqw（原 3.49） */
-            width: min(55cqw, 88vw);   /* 版面比屏幕宽时，日期行不超出屏幕 */
-            transform: translateX(-50%);
-            display: flex;
-            justify-content: space-between;
             margin: 0;
             color: #fff;
-            font: 600 .67cqw/1 var(--font-mono);
-            letter-spacing: .2em;
-            text-transform: uppercase;
+            font: 600 clamp(11px, .85vw, 17px)/1.55 var(--font-mono);
             white-space: nowrap;
         }
+        .hero-corner > span { display: block; width: max-content; }
+        .hero-corner--tl, .hero-corner--tr { top: 92px; }
+        .hero-corner--bl, .hero-corner--br { bottom: 84px; }
+        .hero-corner--tl, .hero-corner--bl { left: clamp(16px, 2.1vw, 40px); }
+        .hero-corner--tr, .hero-corner--br { right: clamp(16px, 2.1vw, 40px); }
+        .hero-corner--tr > span, .hero-corner--br > span { margin-left: auto; }
+        @media (max-width: 640px) { .hero-corner--bl, .hero-corner--br { bottom: 124px; } }   /* 手机窄，左下两行会碰到中间的滚动箭头，再抬高 */
         .hero-wordmark {
             position: absolute;
             left: 50%;
@@ -418,8 +419,6 @@
             /* 2026-12-11 按用户 iPad 参考图再放大：1.6 → 1.95 倍屏宽（PORTFOLIO 约占八成屏宽） */
             .hero-cover__box,
             .hero-cover-links { width: min(195vw, calc((100vh - 80px) * 2392 / 1209)); }
-            /* 日期行贴近导航栏（屏幕顶部往下 88px；版面高 = 50.54cqw），宽度不超过屏宽的 88% */
-            .hero-dateline { top: calc(88px - 50vh + 25.27cqw); width: min(55cqw, 88vw); }
             /* 标题组上移 1.6cqw 原先只在这里做（2026-12-11），2026-12-14 起电脑版也一样，已并进基础样式 */
         }
         /* 竖屏版面（手机，宽高比 ≤ 3:5；iPad 竖屏按用户要求沿用电脑版式和比例）：同样的元素重新按版面宽度排，标题围绕屏幕中心（机器人的位置）。
@@ -429,8 +428,6 @@
             .hero-cover__box,
             .hero-cover-links { width: min(100%, 60vh); height: 100%; aspect-ratio: auto; }
             /* 2026-12-11 用户：手机机器人缩小（0.75 → 0.6，见 hero-robot-track.js），标题放大；版面宽度上限 50vh → 60vh，iPad 竖屏的字更大 */
-            /* 日期行贴近导航栏（导航高约 57px，2026-12-11 用户要求上移）；DESIGNED BY 下移一点，和 PORTFOLIO 拉开 */
-            .hero-dateline { top: 72px; width: 90cqw; font-size: 2.5cqw; letter-spacing: .1em; }
             /* 2026-12-11 按用户手机参考图：机器人 0.6 → 0.54、整组（机器人 + 标题）上移（用户第二张参考图后改为 9.5vw ≈ 37px），标题再放大，投影往下 */
             #home.hero-v2 { --robot-oy: -9.5vw; }
             .hero-wordmark { top: calc(50% - 9.5vw - 54.6cqw); width: 96cqw; }
@@ -1837,7 +1834,6 @@
                 <div class="hero-robot-glow" aria-hidden="true"></div>
                 <div class="hero-robot-core" aria-hidden="true"></div>
                 <div class="hero-cover" aria-hidden="true"><div class="hero-cover__box">
-                    <p class="hero-dateline"><span>Vol.01 · No.2026</span><span>Portfolio Edition</span><span>Dec 2026</span></p>
                     <img class="hero-wordmark" data-ripple-clear src="assets/hero-wordmark.png" alt="" fetchpriority="high" decoding="async">
                     <p class="hero-headline hero-headline--by"><span data-ripple-clear data-ripple-bridge>DESIGNED BY YVONNE XIA</span></p>
                     <p class="hero-headline hero-headline--chapters">
@@ -1846,7 +1842,12 @@
                         <span data-ripple-clear>UI / PRODUCT</span>
                         <span data-ripple-clear>VISUAL ART</span>
                     </p>
-                </div></div>
+                </div>
+                    <p class="hero-corner hero-corner--tl"><span data-ripple-clear="10">YVONNE XIA</span><span data-ripple-clear="10">AI VISUAL DESIGNER</span></p>
+                    <p class="hero-corner hero-corner--tr"><span data-ripple-clear="10">VOL.01</span><span data-ripple-clear="10">DEC 2026</span></p>
+                    <p class="hero-corner hero-corner--bl"><span data-ripple-clear="10">FROM CONCEPT ART TO</span><span data-ripple-clear="10">PRODUCTION-READY AI PIPELINES</span></p>
+                    <p class="hero-corner hero-corner--br"><span data-ripple-clear="10">PORTFOLIO</span><span data-ripple-clear="10">EDITION</span></p>
+                </div>
                 <!-- 同一组章节标题的可点击层：透明文字盖在最上面（机器人会吃掉鼠标事件） -->
                 <div class="hero-cover-links">
                     <h1 class="sr-only">Portfolio, designed by Yvonne Xia（夏怡静）</h1>
