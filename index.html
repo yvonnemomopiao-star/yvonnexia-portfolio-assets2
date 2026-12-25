@@ -1293,10 +1293,29 @@
             .chapter-directory__detail { transition: none; }
             .chapter-directory__detail { transform: none; }
         }
-        /* 展示字体标题（Alumni Sans）：中文降为下方的无衬线副标题 */
-        .display-h2 { font-family: var(--font-display); font-weight: 800; font-size: clamp(44px, 6.8vw, 104px); line-height: 1; letter-spacing: .02em; text-wrap: balance; }
+        /* 展示字体标题（Alumni Sans）：中文降为下方的无衬线副标题
+           2026-12-16 用户：多行标题行距太挤（接近 1:1）。全大写章节标题 1 → 1.06；项目标题大小写混排、有下伸字母和引号，1.08 → 1.18 */
+        .display-h2 { font-family: var(--font-display); font-weight: 800; font-size: clamp(44px, 6.8vw, 104px); line-height: 1.06; letter-spacing: .02em; text-wrap: balance; }
+        /* 2026-12-16 用户：大标题和副标题的间距电脑/手机不成比例（固定 16px：电脑 104px 字显得贴、手机 44px 字显得散）。
+           改成跟着字号走：约 0.12em，最小 6px、最大 14px；副标题折行时两行等长 */
+        /* 2026-12-16 再调（用户：三层字间距差不多，看不出分组）：紫色标签贴住大标题（大写字没有下伸，行框底下本来就留了空），
+           引言和标签拉开约 4 倍，形成「标题+标签」一组、引言另一组 */
+        h2.display-h2 { margin-bottom: 0; }
+        h2.display-h2 + p { text-wrap: balance; margin-bottom: 0; }
+        /* 章节导语（引言 + 说明，2026-12-16 用户要求按 Impeccable typeset 规则整理）：
+           中文正文一行控制在约 36 字（原 800px 一行近 50 字，居中多行难读）；短的居中段落两行等长，避免最后一行只剩几个字；
+           深色底上的浅色字行距略加大；标签到引言的距离从 80px 收到约 48px，引言和说明仍是一组 */
+        .chapter-intro { max-width: 36rem; margin-top: clamp(36px, 4.5vw, 64px); }
+        .chapter-intro > p { text-wrap: balance; line-height: 1.85; }
+        .chapter-intro > p > strong { text-wrap: balance; line-height: 1.55; margin-bottom: 0; }
+        /* 2026-12-16 用户：电脑上引言不要折行（灰色说明段已删，不再需要 36 字的版心）；手机仍自动两行等长 */
+        @media (min-width: 1024px) {
+            .chapter-intro { max-width: none; }
+            .chapter-intro > p > strong { white-space: nowrap; }
+        }
+        /* 2026-12-16 用户：导语下面的灰色说明段删掉，只留一句引言（标题 → 紫色标签 → 引言，三层） */
         .display-h2--sm { font-size: clamp(40px, 6vw, 92px); }   /* WORK EXPERIENCE：比 PROJECT EXPERIENCE 小一档 */
-        .proj-title { font-family: var(--font-display); font-weight: 700; font-size: clamp(28px, 2.9vw, 42px); line-height: 1.08; letter-spacing: .01em; text-wrap: balance; }
+        .proj-title { font-family: var(--font-display); font-weight: 700; font-size: clamp(28px, 2.9vw, 42px); line-height: 1.18; letter-spacing: .01em; text-wrap: balance; }
         .proj-title-cn { margin-top: 10px; font-size: 14px; font-weight: 500; letter-spacing: .08em; color: var(--wr-body, #b9b9c6); }
         /* Veyra 设计流程 */
         .veyra-process { margin: 0 0 56px; padding-top: 32px; border-top: 1px solid rgba(255,255,255,.1); }
@@ -2066,9 +2085,9 @@
                 <div class="max-w-[1024px] mx-auto px-6 md:px-12 mb-32 md:mb-40 text-center relative z-10">
                     <h2 class="display-h2 mb-4 text-white">PROJECT EXPERIENCE</h2>
                     <p class="portfolio-section-gradient text-purple-400 tracking-widest text-sm md:text-[20px] uppercase font-bold mb-8">项目经历：AI-Driven Visual Exploration</p>
-                    <div class="max-w-[800px] mx-auto mt-12">
+                    <div class="chapter-intro mx-auto">
                         <p class="text-sm md:text-base text-gray-400 leading-relaxed text-center">
-                            <strong class="text-white text-lg md:text-xl block mb-4 tracking-wide font-medium">“利用 AIGC 探索视觉上限，通过人工干预回归真实逻辑。”</strong> 以下项目展示如何将 Midjourney、ComfyUI 等 AI 生成能力与 3D 辅助、后期精修及美学标准相结合，完成从概念推演到高保真商业交付的完整流程。
+                            <strong class="text-white text-lg md:text-xl block mb-4 tracking-wide font-medium">“利用 AIGC 探索视觉上限，通过人工干预回归真实逻辑。”</strong>
                         </p>
                     </div>
                 </div>
@@ -2537,9 +2556,9 @@
                     <h2 class="display-h2 mb-4 text-white">AI MODEL EXPLORATION</h2>
                     <p class="portfolio-section-gradient text-purple-400 tracking-widest text-sm md:text-[20px] uppercase font-bold mb-8">AI 模型探索：LoRA 模型训练与底层控制</p>
                     
-                    <div class="max-w-[800px] mx-auto mt-12">
+                    <div class="chapter-intro mx-auto">
                         <p class="text-sm md:text-base text-gray-400 leading-relaxed text-center">
-                            <strong class="text-white text-lg md:text-xl block mb-4 tracking-wide font-medium">“不满足于提示词的表面拼接，深入模型底层重塑视觉范式。”</strong> 研究 Stable Diffusion 与 ComfyUI 的底层机制，通过训练专属 LoRA 模型实现特定画风、角色与材质的稳定复现，使 AI 由“抽卡工具”转变为可控的生产工具。
+                            <strong class="text-white text-lg md:text-xl block mb-4 tracking-wide font-medium">“不满足于提示词的表面拼接，深入模型底层重塑视觉范式。”</strong>
                         </p>
                     </div>
                 </div>
@@ -2661,10 +2680,9 @@
                 <div id="ui-product" class="max-w-[1024px] mx-auto px-6 md:px-12 md:mt-48 mb-32 md:mb-40 text-center relative z-10">
                     <h2 class="display-h2 mb-4 text-white">UI / PRODUCT</h2>
                     <p class="portfolio-section-gradient text-purple-400 tracking-widest text-sm md:text-[20px] uppercase font-bold mb-8">产品设计：从界面到数据验证</p>
-                    <div class="max-w-[800px] mx-auto mt-12">
+                    <div class="chapter-intro mx-auto">
                         <p class="text-sm md:text-base text-gray-400 leading-relaxed text-center">
                             <strong class="text-white text-lg md:text-xl block mb-4 tracking-wide font-medium">“让设计对结果负责，用数据和可运行的产品说话。”</strong>
-                            以下项目从上线产品的图标 A/B 测试，到借助 AI 编程工具独立完成的桌面应用与 AI 创作工作台，展示我在界面设计、产品定义与数据验证上的实践。
                         </p>
                     </div>
                 </div>
@@ -2783,7 +2801,7 @@
                     <div class="absolute -top-20 md:-top-32 right-0 md:-right-12 text-[10rem] md:text-[18rem] font-black text-white/5 select-none pointer-events-none z-0 font-sans leading-none">10</div>
                     <div class="relative z-10">
                         <div class="mb-12">
-                            <h3 class="proj-title flex flex-wrap items-center gap-3">Veyra, a Local-First Stock Research Desktop App <span class="text-[10px] md:text-xs font-medium tracking-widest uppercase text-purple-300 border border-purple-500/50 rounded-full px-3 py-1">In Progress</span></h3>
+                            <h3 class="proj-title flex flex-wrap items-center gap-3">Veyra, a Local-First Stock Research Desktop App <span class="text-[10px] md:text-xs font-medium tracking-widest uppercase text-purple-300 border border-purple-500/50 px-3 py-1">In Progress</span></h3>
                             <p class="proj-title-cn">Veyra：本地优先的 A 股研究桌面应用</p>
                             <div class="flex flex-wrap gap-4 mt-6 text-xs tracking-widest text-purple-400 uppercase font-medium">
                                 <span>Product Design</span> <span>/</span> <span>Desktop UI</span> <span>/</span> <span>AI-Assisted Development</span>
@@ -2931,9 +2949,9 @@
                     <h2 class="display-h2 mb-4 text-white">THE FOUNDATION OF AESTHETICS</h2>
                     <p class="portfolio-section-gradient text-purple-400 tracking-widest text-sm md:text-[20px] uppercase font-bold mb-8">美学底座：2D游戏原画与一线动画场景经验</p>
                     
-                    <div class="max-w-[800px] mx-auto mt-12">
+                    <div class="chapter-intro mx-auto">
                         <p class="text-sm md:text-base text-gray-400 leading-relaxed text-center">
-                            <strong class="text-white text-lg md:text-xl block mb-4 tracking-wide font-medium">“不被 AI 的随机性盲盒绑架，依靠系统性的审美沉淀进行精准干预。”</strong> 游戏与动画项目中积累的系统性审美，以及对透视、光影与结构的理解，是我运用 AIGC 视觉流程的基础。面对 AI 画面常见的同质化与“塑料感”，我能够以人工美学干预（Human-in-the-loop）将画面拉回商业交付标准。以下为早年的部分传统美术案例。
+                            <strong class="text-white text-lg md:text-xl block mb-4 tracking-wide font-medium">“不被 AI 的随机性盲盒绑架，依靠系统性的审美沉淀进行精准干预。”</strong>
                         </p>
                     </div>
                 </div>
