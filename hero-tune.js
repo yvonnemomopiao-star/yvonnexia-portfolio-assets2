@@ -14,11 +14,23 @@
   function cssNum(name, d) { var v = parseFloat(cs.getPropertyValue(name)); return isNaN(v) ? d : v; }
   function ripple() { return window.textRipple && window.textRipple.get ? window.textRipple.get() || {} : {}; }
 
+  // 颜色存成 "R, G, B"（CSS 变量），取色器用 #rrggbb
+  function cssHex(name) {
+    return '#' + cs.getPropertyValue(name).split(',').map(function (n) { return ('0' + (+n).toString(16)).slice(-2); }).join('');
+  }
+  function setRgb(name, hex) {
+    home.style.setProperty(name, [1, 3, 5].map(function (i) { return parseInt(hex.substr(i, 2), 16); }).join(', '));
+  }
+
+  // [键, 名称, 'color', 色板, 空, 读取初始值, 应用] 或
   // [键, 名称, 最小, 最大, 步长, 读取初始值, 应用]
   var controls = [
     ['glowA', '文字外发光 不透明度', 0, 0.6, 0.01,
       function () { return cssNum('--hero-glow-a', 0.15); },
       function (v) { home.style.setProperty('--hero-glow-a', v); }],
+    ['glowColor', '文字外发光 颜色', 'color', ['#ffffee', '#ffffff', '#d8dcfe', '#b2b8f8', '#8f77e9', '#6733ea'], null,
+      function () { return cssHex('--hero-glow-rgb'); },
+      function (v) { setRgb('--hero-glow-rgb', v); }],
     ['glowSize', '文字外发光 大小（cqw，1 ≈ 稿子里 24px）', 0, 5, 0.05,
       function () { return cssNum('--hero-glow-size', 1.67); },
       function (v) { home.style.setProperty('--hero-glow-size', v); }],
@@ -34,15 +46,19 @@
     ['robotGlowA', '机器人外发光 不透明度', 0, 0.6, 0.01,
       function () { return cssNum('--hero-robot-glow-a', 0.13); },
       function (v) { home.style.setProperty('--hero-robot-glow-a', v); }],
+    ['robotGlowColor', '机器人外发光 颜色', 'color', ['#aba3c3', '#ffffff', '#d8dcfe', '#b2b8f8', '#8f77e9', '#6733ea'], null,
+      function () { return cssHex('--hero-robot-glow-rgb'); },
+      function (v) { setRgb('--hero-robot-glow-rgb', v); }],
     ['robotY', '机器人位置 上下（% 屏高）', 40, 60, 0.1,
       function () { return 50; },
-      function (v) { home.style.setProperty('--robot-y', 'calc(' + v + '% + var(--robot-dy))'); }],
+      function (v) { home.style.setProperty('--robot-y', 'calc(' + v + '% + var(--robot-oy) + var(--robot-dy))'); }],
     ['robotX', '机器人位置 左右（% 屏宽）', 40, 60, 0.1,
       function () { return 50; },
       function (v) { home.style.setProperty('--robot-x', 'calc(' + v + '% + var(--robot-dx))'); }],
     ['robotHole', '标题在机器人处挖空的半径（px，发光从这里开始）', 100, 400, 1,
-      function () { return window.heroRobot ? window.heroRobot.r : 179; },
-      function (v) { home.style.setProperty('--robot-hole', v + 'px'); }],
+      // 数值按机器人原大（半径 178px）算，写成相对 --robot-r 的偏移，缩放窗口时挖空才会跟着机器人一起变（写死 px 会对不上）
+      function () { return window.heroRobot ? Math.round(window.heroRobot.r + 178 * (1 - cssNum('--robot-s', 1))) : 179; },
+      function (v) { home.style.setProperty('--robot-hole', 'calc(var(--robot-r) + ' + (v - 178) + 'px)'); }],
     ['robotFeather', '挖空边缘柔边（px）', 0, 40, 1,
       function () { return cssNum('--robot-feather', 8); },
       function (v) { home.style.setProperty('--robot-feather', v + 'px'); }],
@@ -65,7 +81,10 @@
     '<b style="font-size:13px">首页调节</b><button type="button" data-act="hide" style="all:unset;cursor:pointer;opacity:.7">收起</button></div>';
   controls.forEach(function (c) {
     html += '<label style="display:block;margin:10px 0 2px">' + c[1] + ' <span data-out="' + c[0] + '" style="float:right;font-family:monospace"></span></label>' +
-      '<input type="range" data-key="' + c[0] + '" min="' + c[2] + '" max="' + c[3] + '" step="' + c[4] + '" style="width:100%">';
+      (c[2] === 'color'
+        ? '<input type="color" data-key="' + c[0] + '" list="hero-tune-' + c[0] + '" aria-label="' + c[1] + '" style="width:100%;height:28px;padding:0;border:0;background:none;cursor:pointer">' +
+          '<datalist id="hero-tune-' + c[0] + '">' + c[3].map(function (h) { return '<option value="' + h + '">'; }).join('') + '</datalist>'
+        : '<input type="range" data-key="' + c[0] + '" min="' + c[2] + '" max="' + c[3] + '" step="' + c[4] + '" style="width:100%">');
   });
   html += '<div style="display:flex;gap:8px;margin-top:12px"><button type="button" data-act="copy" style="flex:1;padding:8px;border:0;border-radius:8px;background:#6733ea;color:#fff;cursor:pointer">复制参数</button>' +
     '<button type="button" data-act="reset" style="padding:8px 10px;border:0;border-radius:8px;background:#ffffff22;color:#fff;cursor:pointer">恢复</button></div>' +
@@ -80,7 +99,7 @@
   var initial = {};
   function init() {
     controls.forEach(function (c) {
-      var v = +(+c[5]()).toFixed(3);
+      var v = c[2] === 'color' ? c[5]() : +(+c[5]()).toFixed(3);
       initial[c[0]] = state[c[0]] = v;
       panel.querySelector('[data-key="' + c[0] + '"]').value = v;
     });
@@ -89,7 +108,7 @@
   panel.addEventListener('input', function (e) {
     var key = e.target.getAttribute('data-key');
     if (!key) return;
-    var c = controls.filter(function (x) { return x[0] === key; })[0], v = +e.target.value;
+    var c = controls.filter(function (x) { return x[0] === key; })[0], v = c[2] === 'color' ? e.target.value : +e.target.value;
     state[key] = v; c[6](v);
     show();
   });

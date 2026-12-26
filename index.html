@@ -210,10 +210,13 @@
              → Spline 机器人（z10，用 #hero-robot-tint 滤镜做原来叠色层给它的染色）→ 水波（z32，标题处让位）→ 可点击的透明标题（z50）。
            备用 ?robot=hole（Spline 画布不透明时）：叠色层回到机器人上面（z30），标题在机器人位置挖空。 */
         #home.hero-v2 {
-            --hero-bg-mix: 100%;
-            --hero-glow-a: .22;
-            --hero-glow-size: .65;
-            --hero-glow-spread: .21;
+            --hero-bg-mix: 80%;
+            --hero-glow-a: .23;
+            --hero-glow-size: 1.5;
+            --hero-glow-spread: .5;
+            /* 外发光颜色（R, G, B），?hero-tune 面板里可用取色器调 */
+            --hero-glow-rgb: 255, 244, 204;
+            --hero-robot-glow-rgb: 171, 163, 195;
             --hero-robot-glow-a: .2;
             /* 机器人（外层玻璃球）：Spline 里是固定像素大小，不随窗口缩放（2026-12-09 在 5 种窗口尺寸下实测）。
                外层球半径约 178px。舞台已挪正（见 .hero-spline-stage），所以静止时中心就是屏幕 50% / 50%；
@@ -265,8 +268,8 @@
         #home.hero-v2:not(.hero-robot-hole) .hero-robot-glow {
             z-index: 9;
             background: radial-gradient(circle at var(--robot-x) var(--robot-y),
-                rgba(171, 163, 195, var(--hero-robot-glow-a)) var(--robot-r),
-                rgba(171, 163, 195, 0) calc(var(--robot-r) + 12.8vh));
+                rgba(var(--hero-robot-glow-rgb), var(--hero-robot-glow-a)) var(--robot-r),
+                rgba(var(--hero-robot-glow-rgb), 0) calc(var(--robot-r) + 12.8vh));
         }
         .hero-bg-ps {
             position: absolute;
@@ -276,10 +279,10 @@
             mix-blend-mode: multiply;
             background:
                 radial-gradient(ellipse 40% 78% at 50% 74%,
-                    color-mix(in srgb, #E4E4F8 var(--hero-bg-mix), #fff) 0%,
-                    color-mix(in srgb, #E0E0F8 var(--hero-bg-mix), #fff) 50%,
-                    color-mix(in srgb, #D8D8F9 var(--hero-bg-mix), #fff) 100%),
-                color-mix(in srgb, #D8D8F9 var(--hero-bg-mix), #fff);
+                    color-mix(in srgb, #D2CFF6 var(--hero-bg-mix), #fff) 0%,
+                    color-mix(in srgb, #CDCAF6 var(--hero-bg-mix), #fff) 50%,
+                    color-mix(in srgb, #C8C5F7 var(--hero-bg-mix), #fff) 100%),
+                color-mix(in srgb, #C8C5F7 var(--hero-bg-mix), #fff);
             /* 机器人不再额外压暗（2026-12-10 用户反馈比以前偏紫）：叠色只压背景，机器人只保留旧版那层薰衣草染色。
                圆心跟着 hero-robot-track.js 移动，所以可以贴着球边。 */
             /* 按机器人真实大小（--robot-r）留空，和挖空半径脱钩：挖空调小时球里不会多出一圈边，看起来像两个机器人 */
@@ -293,9 +296,9 @@
             z-index: 31;
             pointer-events: none;
             background: radial-gradient(circle at var(--robot-x) var(--robot-y),
-                rgba(171, 163, 195, 0) max(var(--robot-hole), var(--robot-r)),
-                rgba(171, 163, 195, var(--hero-robot-glow-a)) calc(max(var(--robot-hole), var(--robot-r)) + 1px),
-                rgba(171, 163, 195, 0) calc(max(var(--robot-hole), var(--robot-r)) + 12.8vh));
+                rgba(var(--hero-robot-glow-rgb), 0) max(var(--robot-hole), var(--robot-r)),
+                rgba(var(--hero-robot-glow-rgb), var(--hero-robot-glow-a)) calc(max(var(--robot-hole), var(--robot-r)) + 1px),
+                rgba(var(--hero-robot-glow-rgb), 0) calc(max(var(--robot-hole), var(--robot-r)) + 12.8vh));
         }
         /* 2026-12-14 用户：右下角 Built with Spline 标志被纸纹、叠色、水波小字叠在上面，看着脏。
            免费版标志不能去掉，只在这几层上挖一个和标志同形状（137×36、圆角 12px）的洞，标志按 Spline 原样显示。
@@ -392,8 +395,8 @@
             display: inline-block;
             transform: scaleX(.86);
             text-shadow:
-                0 0 calc(var(--hero-glow-size) * var(--hero-glow-spread) * 2cqw) rgba(255, 255, 238, var(--hero-glow-a)),
-                0 0 calc(var(--hero-glow-size) * 1cqw) rgba(255, 255, 238, var(--hero-glow-a));
+                0 0 calc(var(--hero-glow-size) * var(--hero-glow-spread) * 2cqw) rgba(var(--hero-glow-rgb), var(--hero-glow-a)),
+                0 0 calc(var(--hero-glow-size) * 1cqw) rgba(var(--hero-glow-rgb), var(--hero-glow-a));
         }
         /* 字形大写字母高 = 0.6em；top 已经扣掉行框到大写字母顶的距离 */
         .hero-headline--by { top: 12.81cqw; font-size: 4.25cqw; line-height: 1; font-weight: var(--hero-by-weight, 750); }   /* 署名比 900 的章节标题细，拉开层级（2026-12-10 用户定 750；?hero-tune 可调） */
@@ -432,8 +435,8 @@
             display: inline-block;
             transform: scaleX(.86);
             text-shadow:
-                0 0 calc(var(--hero-glow-size) * var(--hero-glow-spread) * 2cqw) rgba(255, 255, 238, var(--hero-glow-a)),
-                0 0 calc(var(--hero-glow-size) * 1cqw) rgba(255, 255, 238, var(--hero-glow-a));
+                0 0 calc(var(--hero-glow-size) * var(--hero-glow-spread) * 2cqw) rgba(var(--hero-glow-rgb), var(--hero-glow-a)),
+                0 0 calc(var(--hero-glow-size) * 1cqw) rgba(var(--hero-glow-rgb), var(--hero-glow-a));
         }
         .hero-tagline__small { margin-top: .75cqw !important; font: 600 .78cqw/1.4 var(--font-mono); letter-spacing: .2em; text-transform: uppercase; }
         .hero-tagline__small > span { display: inline-block; }
