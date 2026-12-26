@@ -548,43 +548,63 @@
             --nav-glass-bg: rgba(200, 200, 242, .12);
             --nav-glass-border: rgba(103, 51, 234, .14);   /* 分割线不用白色（用户），改淡紫（原白 .5） */
         }
-        /* 2026-12-14 用户：导航压在首屏上时文字用接近白色，按设计系统取首屏标题/日期行同一个白 #fff；
-           选中态沿用线上实心紫，分割线粗细和颜色不变（设计系统：线用品牌紫，不用白） */
-        #nav-light.nav-on-hero nav > a:not([aria-current]),
-        #nav-light.nav-on-hero .portfolio-nav-trigger:not([aria-current]) { color: #fff; }
-        #nav-light.nav-on-hero nav > a:not([aria-current]):hover,
-        #nav-light.nav-on-hero .portfolio-nav-group:hover > .portfolio-nav-trigger:not([aria-current]) {
-            color: #fff;
-            background-color: rgba(103, 51, 234, .14);
+        /* 标签三种状态（2026-12-26）：默认只有文字 → 悬浮浅一档紫 → 当前页实心品牌紫。三档都是设计系统已有颜色。
+           首屏上文字用白色（2026-12-14 用户），所以悬浮底色要深一点才托得住白字 */
+        #nav-light {
+            --tab-ink: #4b4a5e;   /* 站内正文色 body */
+            --tab-hover-bg: rgba(103, 51, 234, .16);   /* 用透明紫：职业经历区背景就是 lilac-200，实色会看不见 */
+            --tab-hover-ink: var(--c-brand-ink);
+        }
+        #nav-light.nav-on-hero {
+            --tab-ink: #fff;
+            --tab-hover-bg: var(--c-brand-soft);
+            --tab-hover-ink: #fff;
+        }
+        #nav-dark {
+            --tab-ink: var(--wr-body);
+            --tab-hover-bg: rgba(143, 119, 233, .24);
+            --tab-hover-ink: var(--c-lilac-200);
         }
         /* Lavender-tinted light navigation: ink and accent come from the brand purple, not neutral grey. */
         #nav-light {
             border-bottom-color: var(--nav-glass-border);
             box-shadow: var(--nav-glass-shadow);
         }
-        #nav-light nav > a,
-        #nav-light .portfolio-nav-trigger {
-            color: #4b4a5e;   /* 2026-12-11 加深（原 #5a5478），复用站内正文色 body */
+        .site-nav nav { position: relative; isolation: isolate; }
+        .site-nav:is(#nav-light, #nav-dark) :is(nav > a, .portfolio-nav-trigger) {
+            color: var(--tab-ink);
+            background-color: transparent;
+            border-radius: 0;
+            transition: color .2s ease, background-color .2s ease;
         }
-        #nav-light nav > a:hover,
-        #nav-light .portfolio-nav-group:hover > .portfolio-nav-trigger {
-            color: var(--c-brand-ink);
-            background-color: rgba(103, 51, 234, .08);
+        /* 触屏没有悬浮，点完不留底色 */
+        @media (hover: hover) {
+            .site-nav:is(#nav-light, #nav-dark) :is(nav > a:hover, .portfolio-nav-group:hover > .portfolio-nav-trigger) {
+                color: var(--tab-hover-ink);
+                background-color: var(--tab-hover-bg);
+            }
         }
-        /* Current page: a solid pill. Its fill is set inline by syncNavigationTheme. */
-        #nav-light nav > a[aria-current],
-        #nav-light nav > a[aria-current]:hover,
-        #nav-light .portfolio-nav-trigger[aria-current],
-        #nav-light .portfolio-nav-group:hover > .portfolio-nav-trigger[aria-current] {
+        /* 键盘焦点（含焦点在下拉菜单里时）和悬浮同色，另加描边 */
+        .site-nav:is(#nav-light, #nav-dark) :is(nav > a:focus-visible, .portfolio-nav-group:has(:focus-visible) > .portfolio-nav-trigger) {
+            color: var(--tab-hover-ink);
+            background-color: var(--tab-hover-bg);
+        }
+        #nav-light :is(nav > a, .portfolio-nav-trigger):focus-visible { box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--c-brand); }
+        /* 当前页：实心品牌紫 + 白字（对比 6.5:1），悬浮时不变。底色由 nav-indicator.js 的滑动色块画，脚本没加载时退回到标签自己的底色 */
+        .site-nav:is(#nav-light, #nav-dark) :is(nav > a, .portfolio-nav-group > .portfolio-nav-trigger)[aria-current] {
             color: #fff;
-            background-color: var(--c-brand);   /* 作品集标题渐变的起始紫；白字对比 6.5:1 */
+            background-color: var(--c-brand);
         }
-        #nav-dark nav > a[aria-current],
-        #nav-dark nav > a[aria-current]:hover,
-        #nav-dark .portfolio-nav-trigger[aria-current],
-        #nav-dark .portfolio-nav-group:hover > .portfolio-nav-trigger[aria-current] {
-            color: var(--c-brand-soft);
-            background-color: rgba(143, 119, 233, .16);
+        .site-nav.has-indicator:is(#nav-light, #nav-dark) :is(nav > a, .portfolio-nav-group > .portfolio-nav-trigger)[aria-current] {
+            background-color: transparent;
+        }
+        .nav-indicator {
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: -1;
+            pointer-events: none;
+            background: var(--c-brand);
         }
         .site-nav::before {
             content: "";
@@ -626,11 +646,11 @@
             transition: visibility 0s linear .2s;
         }
         .portfolio-nav-group:hover > .portfolio-nav-menu,
-        .portfolio-nav-group:focus-within > .portfolio-nav-menu {
+        .portfolio-nav-group:has(:focus-visible) > .portfolio-nav-menu {
             transition-delay: 0s;
         }
         .portfolio-nav-group:hover > .portfolio-nav-menu > .portfolio-nav-panel,
-        .portfolio-nav-group:focus-within > .portfolio-nav-menu > .portfolio-nav-panel {
+        .portfolio-nav-group:has(:focus-visible) > .portfolio-nav-menu > .portfolio-nav-panel {
             transform: translateY(0);
         }
         @media (prefers-reduced-motion: reduce) {
@@ -646,18 +666,6 @@
         /* Keyboard focus follows the existing hover language. */
         :where(a, button, input, select, textarea, [role="button"], [tabindex]):focus {
             outline: none;
-        }
-        #nav-light nav > a:focus-visible,
-        #nav-light .portfolio-nav-trigger:focus-visible {
-            color: var(--c-brand-ink);
-            background-color: rgba(103, 51, 234, .08);
-            box-shadow: 0 0 0 2px var(--c-brand);
-        }
-        #nav-dark nav > a:focus-visible,
-        #nav-dark .portfolio-nav-trigger:focus-visible {
-            color: var(--c-brand-soft);
-            background-color: rgba(143, 119, 233, .16);
-            box-shadow: none;
         }
         #nav-light .portfolio-nav-menu a:focus-visible {
             background-color: rgba(103, 51, 234, .08);
@@ -676,18 +684,10 @@
         #nav-dark .portfolio-nav-menu a:focus-visible > div:last-child > div:first-child {
             color: #fff;
         }
-        .portfolio-nav-group:focus-within > .portfolio-nav-trigger {
-            color: var(--c-brand-ink);
-            background-color: rgba(103, 51, 234, .08);
-        }
-        #nav-dark .portfolio-nav-group:focus-within > .portfolio-nav-trigger {
-            color: #f3f3fc;
-            background-color: rgba(143, 119, 233, .16);
-        }
-        .portfolio-nav-group:focus-within > .portfolio-nav-trigger svg {
+        .portfolio-nav-group:has(:focus-visible) > .portfolio-nav-trigger svg {
             transform: rotate(180deg);
         }
-        .portfolio-nav-group:focus-within > .portfolio-nav-menu {
+        .portfolio-nav-group:has(:focus-visible) > .portfolio-nav-menu {
             visibility: visible;
             pointer-events: auto;
         }
@@ -3226,6 +3226,23 @@
             links.forEach(link => link.classList.remove('bg-gray-200/50', 'bg-white/10'));
             let observer;
             let sampleY = 32;
+            // 点击标签后先锁定目标，页面平滑滚动经过别的区块时，选中色块不会一路跳过去；滚动停下或用户自己滚动时解锁
+            let lockedPage = null;
+            let lockTimer;
+            const visible = element => element.getClientRects().length > 0;
+            // 高亮看「正在读的区块」（视口上方 40%），明暗看导航正下方的区块（sampleY）。
+            // 点「关于我」会停在区块上方 100px，用 sampleY 判断高亮会停在上一个标签。
+            const readingSection = () => {
+                const contact = document.getElementById('contact');
+                const page = document.documentElement;
+                if (contact && visible(contact) && page && window.scrollY > 0 && window.scrollY + window.innerHeight >= page.scrollHeight - 2) return contact;
+                const readY = window.innerHeight * .4;
+                return sections.find(element => {
+                    if (!visible(element)) return false;
+                    const rect = element.getBoundingClientRect();
+                    return rect.top <= readY && rect.bottom > readY;
+                });
+            };
 
             const sync = () => {
                 const section = sections.find(element => {
@@ -3242,8 +3259,10 @@
                 dark.classList.toggle('hidden', !isDark);
                 back.dataset.theme = isDark ? 'dark' : 'light';
                 if (meta) meta.setAttribute('content', isDark ? '#000000' : '#ffffff');
+                const reading = readingSection() || section;
+                const current = lockedPage || (reading.id === 'work-chapters' ? 'portfolio' : reading.id);
                 links.forEach(link => {
-                    const active = link.dataset.page === (section.id === 'work-chapters' ? 'portfolio' : section.id);
+                    const active = link.dataset.page === current;
                     if (active) link.setAttribute('aria-current', 'location');
                     else link.removeAttribute('aria-current');
                     // 当前页的配色交给 CSS（#nav-light / #nav-dark 各自的 [aria-current] 规则）。
@@ -3256,8 +3275,31 @@
                         link.dataset.page === focused.dataset.page && link.dataset.target === focused.dataset.target);
                     equivalent?.focus({ preventScroll: true });
                 }
+                window.moveNavIndicator?.();
             };
             window.syncNavigationTheme = sync;
+            const unlock = () => {
+                if (!lockedPage) return;
+                clearTimeout(lockTimer);
+                lockedPage = null;
+                sync();
+            };
+            window.lockNavigationTab = page => {
+                lockedPage = page;
+                clearTimeout(lockTimer);
+                lockTimer = setTimeout(unlock, 700);
+            };
+            let scrollQueued = false;
+            window.addEventListener('scroll', () => {
+                if (lockedPage) {
+                    clearTimeout(lockTimer);
+                    lockTimer = setTimeout(unlock, 180);
+                }
+                if (scrollQueued) return;
+                scrollQueued = true;
+                requestAnimationFrame(() => { scrollQueued = false; sync(); });
+            }, { passive: true });
+            ['wheel', 'touchmove'].forEach(type => window.addEventListener(type, unlock, { passive: true }));
             const observe = () => {
                 observer?.disconnect();
                 sampleY = Math.min((light.offsetHeight || dark.offsetHeight || 64) / 2, window.innerHeight - 1);
@@ -3272,7 +3314,6 @@
             };
             window.addEventListener('resize', observe);
             window.addEventListener('site:ready', sync);
-            if (!('IntersectionObserver' in window)) window.addEventListener('scroll', () => requestAnimationFrame(sync), { passive: true });
             observe();
         })();
 
@@ -3328,6 +3369,7 @@
                     }, 50);
                 }
             }
+            window.lockNavigationTab?.(pageId);
             window.syncNavigationTheme?.();
             window.updateNavOnHero?.();
             requestAnimationFrame(() => window.updateNavOnHero?.());
@@ -3673,6 +3715,7 @@
         // ?robot=raw：机器人不加染色滤镜（排查用）
         if (/[?&]robot=raw\b/.test(location.search)) document.getElementById('home').classList.add('hero-robot-raw');
     </script>
+    <script src="nav-indicator.js" defer></script>
     <script src="text-ripple.js" defer></script>
     <script src="hero-tune.js" defer></script>
     <script src="hero-robot-track.js" defer></script>
