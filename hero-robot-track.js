@@ -83,6 +83,7 @@
             cam = findCamera();
             if (!cam) { if (++tries < 1800) requestAnimationFrame(tick); return; }
             applyScale();   // Spline 刚加载好：把缩放同步给相机
+            watchPointer();
             if (!onScreen && viewer._spline && viewer._spline.stop) viewer._spline.stop();
         }
         if (home.classList.contains('hero-v2') && home.getBoundingClientRect().bottom > 0) {
@@ -95,6 +96,37 @@
             if (changed || !window.heroRobot || ++idle > 30) { publish(); idle = 0; }
         }
         if (onScreen) requestAnimationFrame(tick); else ticking = false;
+    }
+
+    // 回正保险（用户 2026-12-26 反馈鼠标离开后机器人不看前方）：Spline 只在画布收到 pointerleave 时才让机器人回正，
+    // 有的环境（应用内预览窗口、鼠标停在屏幕边缘）收不到。所以窗口失焦、鼠标离开页面，或 3 秒没动时，补发一次。
+    // 之后鼠标一动就补发 pointerenter，否则玻璃球会停在「已离开」状态，不再跟随。
+    var REST_AFTER = 3000;
+    var canvas = null, inside = false, resting = false, restTimer = 0;
+    function send(type, e) {
+        canvas.dispatchEvent(new PointerEvent(type, { pointerType: 'mouse', clientX: e ? e.clientX : 0, clientY: e ? e.clientY : 0 }));
+    }
+    function lookForward() {
+        clearTimeout(restTimer);
+        if (!inside || resting) return;
+        resting = true;
+        send('pointerleave');
+    }
+    function watchPointer() {
+        canvas = viewer.shadowRoot && viewer.shadowRoot.querySelector('canvas');
+        if (!canvas) return;
+        canvas.addEventListener('pointerenter', function (e) { if (e.isTrusted) { inside = true; resting = false; } });
+        canvas.addEventListener('pointerleave', function (e) { if (e.isTrusted) { inside = false; clearTimeout(restTimer); } });
+        // capture：赶在 Spline 自己的 pointermove 之前恢复跟随
+        canvas.addEventListener('pointermove', function (e) {
+            if (e.pointerType !== 'mouse') return;
+            inside = true;
+            if (resting) { resting = false; send('pointerenter', e); }
+            clearTimeout(restTimer);
+            restTimer = setTimeout(lookForward, REST_AFTER);
+        }, true);
+        document.documentElement.addEventListener('mouseleave', lookForward);
+        window.addEventListener('blur', lookForward);
     }
 
     // 首屏滚出视口（或切到作品集页）后暂停 Spline 渲染和本循环，回来再继续：
