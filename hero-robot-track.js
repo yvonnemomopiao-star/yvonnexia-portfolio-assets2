@@ -87,6 +87,7 @@
             if (!onScreen && viewer._spline && viewer._spline.stop) viewer._spline.stop();
         }
         if (home.classList.contains('hero-v2') && home.getBoundingClientRect().bottom > 0) {
+            keepForward();
             var p = cam.position, s = scale();
             var dx = Math.round((p.x - CX) * KX * s * 10) / 10;
             var dy = Math.round((p.y - CY) * KY * s * 10) / 10;
@@ -98,32 +99,44 @@
         if (onScreen) requestAnimationFrame(tick); else ticking = false;
     }
 
-    // 回正保险（用户 2026-12-26 反馈鼠标离开后机器人不看前方）：Spline 只在画布收到 pointerleave 时才让机器人回正，
-    // 有的环境（应用内预览窗口、鼠标停在屏幕边缘）收不到。所以窗口失焦、鼠标离开页面，或 3 秒没动时，补发一次。
-    // 之后鼠标一动就补发 pointerenter，否则玻璃球会停在「已离开」状态，不再跟随。
-    var REST_AFTER = 3000;
-    var canvas = null, inside = false, resting = false, restTimer = 0;
+    // 回正保险（用户 2026-12-26 反馈：鼠标移到任务栏后机器人不看前方）。Spline 只在画布收到 pointerleave 的那一下回正，
+    // 漏掉一次就会一直歪着。这里不赌事件，直接看结果：该看前方时（鼠标离开 / 贴着页面边缘 / 失焦 / 3 秒没动），
+    // 每帧检查相机和玻璃球是否已回正，没有就补发 pointerleave，直到回正。
+    // 鼠标再动时补发 pointerenter，否则玻璃球会停在「已离开」状态，不再跟随。
+    var REST_AFTER = 3000, RETRY = 700;
+    var REST_CAM = { x: -21, y: 36 };   // 正面时的相机位置（2026-12-26 实测，玻璃球旋转为 0）
+    var canvas = null, ball = null, restAt = Infinity, pushedAt = 0, resting = false, lastPoint = '';
     function send(type, e) {
         canvas.dispatchEvent(new PointerEvent(type, { pointerType: 'mouse', clientX: e ? e.clientX : 0, clientY: e ? e.clientY : 0 }));
     }
-    function lookForward() {
-        clearTimeout(restTimer);
-        if (!inside || resting) return;
+    function facingForward() {
+        return Math.abs(cam.position.x - REST_CAM.x) < 12 && Math.abs(cam.position.y - REST_CAM.y) < 12 &&
+            (!ball || Math.abs(ball.rotation.x) + Math.abs(ball.rotation.y) < .04);
+    }
+    function lookForward() { restAt = Math.min(restAt, performance.now()); }
+    function keepForward() {
+        var now = performance.now();
+        if (!canvas || now < restAt || now - pushedAt < RETRY || facingForward()) return;
+        pushedAt = now;
         resting = true;
         send('pointerleave');
     }
     function watchPointer() {
         canvas = viewer.shadowRoot && viewer.shadowRoot.querySelector('canvas');
         if (!canvas) return;
-        canvas.addEventListener('pointerenter', function (e) { if (e.isTrusted) { inside = true; resting = false; } });
-        canvas.addEventListener('pointerleave', function (e) { if (e.isTrusted) { inside = false; clearTimeout(restTimer); } });
+        ball = viewer._spline.getAllObjects().filter(function (o) { return o.name === 'Glass Ball'; })[0] || null;
+        canvas.addEventListener('pointerenter', function (e) { if (e.isTrusted) resting = false; });
+        // 先给 Spline 自己回正的时间（约 1 秒），没回正再补
+        canvas.addEventListener('pointerleave', function (e) { if (e.isTrusted) { pushedAt = performance.now(); lookForward(); } });
         // capture：赶在 Spline 自己的 pointermove 之前恢复跟随
         canvas.addEventListener('pointermove', function (e) {
-            if (e.pointerType !== 'mouse') return;
-            inside = true;
+            if (e.pointerType === 'touch') return;
+            var point = e.clientX + ',' + e.clientY;
+            if (point === lastPoint) return;   // 位置没变的不算动
+            lastPoint = point;
+            if (e.clientX <= 0 || e.clientY <= 0 || e.clientX >= window.innerWidth - 1 || e.clientY >= window.innerHeight - 1) { lookForward(); return; }
+            restAt = performance.now() + REST_AFTER;
             if (resting) { resting = false; send('pointerenter', e); }
-            clearTimeout(restTimer);
-            restTimer = setTimeout(lookForward, REST_AFTER);
         }, true);
         document.documentElement.addEventListener('mouseleave', lookForward);
         window.addEventListener('blur', lookForward);
