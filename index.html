@@ -971,12 +971,11 @@
             filter: blur(40px);
         }
         /* 2026-12-11：数字原来是渐变文字（透明字色 + background-clip:text），用户的 Windows 浏览器上画不出来
-           （选中才看得到字），改成实色 #e5e7eb；模糊滤镜放在外层，动画结束后去掉。 */
+           （选中才看得到字），改成实色（2026-12-27 起为纯白，和项目 01 的「2 周 / 10+ 版」一致）；模糊滤镜放在外层，动画结束后去掉。 */
         .speeding-lens { display: inline-block; }
         .speeding-metric {
             display: inline-block;
-            color: #e5e7eb;
-            font-variant-numeric: tabular-nums;
+            color: #fff;
             will-change: filter;
         }
 
@@ -2060,7 +2059,7 @@
 
                 <!-- Project 01 -->
                 <div id="proj-01" class="max-w-[1440px] mx-auto px-6 md:px-12 mb-40 relative">
-                    <div class="absolute -top-20 md:-top-32 -left-4 md:-left-12 text-[10rem] md:text-[18rem] font-black text-white/5 select-none pointer-events-none z-0 font-display leading-none">01</div>
+                    <div class="absolute -top-28 md:-top-44 -left-4 md:-left-12 text-[13.5rem] md:text-[24rem] font-black text-white/5 select-none pointer-events-none z-0 font-display leading-none">01</div>
                     <div class="mb-10 md:mb-12 relative z-10">
                         <h3 class="proj-title">Concept Design for the Music Video “If the Police Arrive”</h3>
                         <p class="proj-title-cn">《If the police arrive》MV场景概念设计</p>
@@ -2130,7 +2129,7 @@
 
                 <!-- Project 02 -->
                 <div id="proj-02" class="max-w-[1440px] mx-auto px-6 md:px-12 relative mb-40">
-                    <div class="absolute -top-20 md:-top-32 right-0 md:-right-12 text-[10rem] md:text-[18rem] font-black text-white/5 select-none pointer-events-none z-0 font-display leading-none">02</div>
+                    <div class="absolute -top-28 md:-top-44 right-0 md:-right-12 text-[13.5rem] md:text-[24rem] font-black text-white/5 select-none pointer-events-none z-0 font-display leading-none">02</div>
                     <div class="relative z-10">
                         <div class="mb-12">
                             <h3 class="proj-title">Dark Angel — Cinematic Fashion Study</h3>
@@ -2230,7 +2229,7 @@
 
                 <!-- Project 03 -->
                 <div id="proj-03" class="max-w-[1440px] mx-auto px-6 md:px-12 relative mb-40">
-                    <div class="absolute -top-20 md:-top-32 -left-4 md:-left-12 text-[10rem] md:text-[18rem] font-black text-white/5 select-none pointer-events-none z-0 font-display leading-none">03</div>
+                    <div class="absolute -top-28 md:-top-44 -left-4 md:-left-12 text-[13.5rem] md:text-[24rem] font-black text-white/5 select-none pointer-events-none z-0 font-display leading-none">03</div>
                     <div class="relative z-10">
                         <div class="mb-12">
                             <h3 class="proj-title">The Stoic Series — Emotional Resilience in AIGC Storytelling</h3>
@@ -2325,7 +2324,7 @@
                                             <div class="bg-[#151515] p-6 flex flex-col justify-center relative overflow-hidden">
                                                 <p class="text-[10px] text-gray-500 uppercase tracking-[0.2em] mb-2 font-semibold">Click-Through Rate</p>
                                                 <div class="flex items-baseline gap-1 mb-1">
-                                                    <span class="speeding-lens" data-speeding-wrap="ctr" style="filter: url(#speeding-metric-ctr)"><span class="speeding-metric text-2xl md:text-4xl font-black tracking-tighter" data-speeding-value="215" data-speeding-prefix="+" data-speeding-filter="ctr" aria-label="+215">+215</span></span>
+                                                    <span class="speeding-lens" data-speeding-wrap="ctr" style="filter: url(#speeding-metric-ctr)"><span class="speeding-metric text-2xl md:text-4xl font-black" data-speeding-value="215" data-speeding-prefix="+" data-speeding-filter="ctr" aria-label="+215">+215</span></span>
                                                     <span class="text-xl text-gray-600 font-medium">%</span>
                                                 </div>
                                                 <p class="text-[10px] md:text-[11px] text-gray-500 mt-1">点击率高于常规偶像素材</p>
@@ -2333,7 +2332,7 @@
                                             <div class="bg-[#151515] p-6 flex flex-col justify-center relative overflow-hidden">
                                                 <p class="text-[10px] text-gray-500 uppercase tracking-[0.2em] mb-2 font-semibold">5s Skip Rate</p>
                                                 <div class="flex items-baseline gap-1 mb-1">
-                                                    <span class="speeding-lens" data-speeding-wrap="skip" style="filter: url(#speeding-metric-skip)"><span class="speeding-metric text-2xl md:text-4xl font-black tracking-tighter" data-speeding-value="35" data-speeding-prefix="-" data-speeding-filter="skip" aria-label="-35">-35</span></span>
+                                                    <span class="speeding-lens" data-speeding-wrap="skip" style="filter: url(#speeding-metric-skip)"><span class="speeding-metric text-2xl md:text-4xl font-black" data-speeding-value="35" data-speeding-prefix="-" data-speeding-filter="skip" aria-label="-35">-35</span></span>
                                                     <span class="text-xl text-gray-600 font-medium">%</span>
                                                 </div>
                                                 <p class="text-[10px] md:text-[11px] text-gray-500 mt-1">强效视觉 Hook 降低前 5 秒跳过率</p>
@@ -2357,7 +2356,7 @@
 
                 <!-- Project 04 -->
                 <div id="proj-04" class="max-w-[1440px] mx-auto px-6 md:px-12 mb-40 relative">
-                    <div class="absolute -top-20 md:-top-32 right-0 md:-right-12 text-[10rem] md:text-[18rem] font-black text-white/5 select-none pointer-events-none z-0 font-display leading-none">04</div>
+                    <div class="absolute -top-28 md:-top-44 right-0 md:-right-12 text-[13.5rem] md:text-[24rem] font-black text-white/5 select-none pointer-events-none z-0 font-display leading-none">04</div>
                     <div class="relative z-10">
                         <div class="mb-12">
                             <h3 class="proj-title">Cyber-Ethereal Stage Visual & Android Concept</h3>
@@ -2431,7 +2430,7 @@
 
                 <!-- Project 05 -->
                 <div id="proj-05" class="max-w-[1440px] mx-auto px-6 md:px-12 mb-40 relative">
-                    <div class="absolute -top-20 md:-top-32 -left-4 md:-left-12 text-[10rem] md:text-[18rem] font-black text-white/5 select-none pointer-events-none z-0 font-display leading-none">05</div>
+                    <div class="absolute -top-28 md:-top-44 -left-4 md:-left-12 text-[13.5rem] md:text-[24rem] font-black text-white/5 select-none pointer-events-none z-0 font-display leading-none">05</div>
                     <div class="relative z-10">
                         <div class="mb-12">
                             <h3 class="proj-title">ADAM Music Festival Poster Design</h3>
@@ -2492,7 +2491,7 @@
 
                 <!-- Project 06 -->
                 <div id="proj-06" class="max-w-[1440px] mx-auto px-6 md:px-12 relative mb-40">
-                    <div class="absolute -top-20 md:-top-32 right-0 md:-right-12 text-[10rem] md:text-[18rem] font-black text-white/5 select-none pointer-events-none z-0 font-display leading-none">06</div>
+                    <div class="absolute -top-28 md:-top-44 right-0 md:-right-12 text-[13.5rem] md:text-[24rem] font-black text-white/5 select-none pointer-events-none z-0 font-display leading-none">06</div>
                     <div class="relative z-10">
                         <div class="mb-12">
                             <h3 class="proj-title">K-Pop Q-version Figurines — BOSS Series</h3>
@@ -2531,7 +2530,7 @@
 
                 <!-- Project 07 (LoRA) -->
                 <div id="proj-07" class="max-w-[1440px] mx-auto px-6 md:px-12 relative mb-40">
-                    <div class="absolute -top-20 md:-top-32 -left-4 md:-left-12 text-[10rem] md:text-[18rem] font-black text-white/5 select-none pointer-events-none z-0 font-display leading-none">07</div>
+                    <div class="absolute -top-28 md:-top-44 -left-4 md:-left-12 text-[13.5rem] md:text-[24rem] font-black text-white/5 select-none pointer-events-none z-0 font-display leading-none">07</div>
                     <div class="relative z-10">
                         <div class="mb-12">
                             <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
@@ -2605,7 +2604,7 @@
 
                 <!-- Project 08: 互动粒子圣诞树 -->
                 <div id="proj-08" class="max-w-[1440px] mx-auto px-6 md:px-12 relative mb-40 mt-12">
-                    <div class="absolute -top-20 md:-top-32 right-0 md:-right-12 text-[10rem] md:text-[18rem] font-black text-white/5 select-none pointer-events-none z-0 font-display leading-none">08</div>
+                    <div class="absolute -top-28 md:-top-44 right-0 md:-right-12 text-[13.5rem] md:text-[24rem] font-black text-white/5 select-none pointer-events-none z-0 font-display leading-none">08</div>
                     <div class="relative z-10">
                         <div class="mb-12">
                             <h3 class="proj-title">Interactive Visual Experiment — Powered by Google AI Studio</h3>
@@ -2656,7 +2655,7 @@
 
                 <!-- UI / Product 01：短剧 App 图标 A/B 测试 -->
                 <div id="proj-ui-01" class="max-w-[1440px] mx-auto px-6 md:px-12 relative mb-40">
-                    <div class="absolute -top-20 md:-top-32 -left-4 md:-left-12 text-[10rem] md:text-[18rem] font-black text-white/5 select-none pointer-events-none z-0 font-display leading-none">09</div>
+                    <div class="absolute -top-28 md:-top-44 -left-4 md:-left-12 text-[13.5rem] md:text-[24rem] font-black text-white/5 select-none pointer-events-none z-0 font-display leading-none">09</div>
                     <div class="relative z-10">
                         <div class="mb-12">
                             <h3 class="proj-title">App Icon Redesign &amp; Store Listing Experiment for a Short-Drama App</h3>
@@ -2765,7 +2764,7 @@
 
                 <!-- UI / Product 02：Veyra -->
                 <div id="proj-ui-02" class="max-w-[1440px] mx-auto px-6 md:px-12 relative mb-40">
-                    <div class="absolute -top-20 md:-top-32 right-0 md:-right-12 text-[10rem] md:text-[18rem] font-black text-white/5 select-none pointer-events-none z-0 font-display leading-none">10</div>
+                    <div class="absolute -top-28 md:-top-44 right-0 md:-right-12 text-[13.5rem] md:text-[24rem] font-black text-white/5 select-none pointer-events-none z-0 font-display leading-none">10</div>
                     <div class="relative z-10">
                         <div class="mb-12">
                             <h3 class="proj-title flex flex-wrap items-center gap-3">Veyra, a Local-First Stock Research Desktop App <span class="text-base leading-none font-bold tracking-widest uppercase text-purple-300 border border-purple-500/50 rounded-full px-3 py-1">In Progress</span></h3>
@@ -2835,7 +2834,7 @@
 
                 <!-- UI / Product 03：Lumina AI 创作工作台 -->
                 <div id="proj-ui-03" class="max-w-[1440px] mx-auto px-6 md:px-12 relative mb-40">
-                    <div class="absolute -top-20 md:-top-32 -left-4 md:-left-12 text-[10rem] md:text-[18rem] font-black text-white/5 select-none pointer-events-none z-0 font-display leading-none">11</div>
+                    <div class="absolute -top-28 md:-top-44 -left-4 md:-left-12 text-[13.5rem] md:text-[24rem] font-black text-white/5 select-none pointer-events-none z-0 font-display leading-none">11</div>
                     <div class="relative z-10">
                         <div class="mb-12">
                             <h3 class="proj-title">Lumina, an All-in-One Workspace for AIGC Creators</h3>
@@ -2925,7 +2924,7 @@
 
                 <!-- Project 09 -->
                 <div id="proj-09" class="max-w-[1440px] mx-auto px-6 md:px-12 relative mb-40">
-                    <div class="absolute -top-20 md:-top-32 -left-4 md:-left-12 text-[10rem] md:text-[18rem] font-black text-white/5 select-none pointer-events-none z-0 font-display leading-none">12</div>
+                    <div class="absolute -top-28 md:-top-44 -left-4 md:-left-12 text-[13.5rem] md:text-[24rem] font-black text-white/5 select-none pointer-events-none z-0 font-display leading-none">12</div>
                     <div class="relative z-10">
                         <div class="mb-12">
                             <h3 class="proj-title">The Dark Fairy-Tale Mobile Game “It’s Not a Fairy Tale”</h3>
@@ -2953,7 +2952,7 @@
 
                 <!-- Project 10 -->
                 <div id="proj-10" class="max-w-[1440px] mx-auto px-6 md:px-12 relative mb-40">
-                    <div class="absolute -top-20 md:-top-32 right-0 md:-right-12 text-[10rem] md:text-[18rem] font-black text-white/5 select-none pointer-events-none z-0 font-display leading-none">13</div>
+                    <div class="absolute -top-28 md:-top-44 right-0 md:-right-12 text-[13.5rem] md:text-[24rem] font-black text-white/5 select-none pointer-events-none z-0 font-display leading-none">13</div>
                     <div class="relative z-10">
                         <div class="mb-12">
                             <h3 class="proj-title">Otome Romance & Dress-up Games</h3>
@@ -2985,7 +2984,7 @@
 
                 <!-- Project 11 -->
                 <div id="proj-11" class="max-w-[1440px] mx-auto px-6 md:px-12 relative mb-40">
-                    <div class="absolute -top-20 md:-top-32 -left-4 md:-left-12 text-[10rem] md:text-[18rem] font-black text-white/5 select-none pointer-events-none z-0 font-display leading-none">14</div>
+                    <div class="absolute -top-28 md:-top-44 -left-4 md:-left-12 text-[13.5rem] md:text-[24rem] font-black text-white/5 select-none pointer-events-none z-0 font-display leading-none">14</div>
                     <div class="relative z-10">
                         <div class="mb-12">
                             <h3 class="proj-title">Japanese Anime Series “Bakemonogatari & Nisemonogatari”</h3>
