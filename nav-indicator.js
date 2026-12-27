@@ -1,4 +1,4 @@
-// 导航选中色块：一块实心紫，在标签之间滑动（nav-light / nav-dark 各有一块，位置始终同步，
+// 导航选中色块：一块淡紫，在标签之间滑动（nav-light / nav-dark 各有一块，位置始终同步，
 // 所以滑到一半导航从浅色换成深色也不会跳）。
 // 谁是当前标签由 index.html 的 syncNavigationTheme 决定（aria-current），这里只负责把色块移过去。
 // 这个文件没加载成功时，index.html 的 CSS 会直接给当前标签上底色，不影响使用。
