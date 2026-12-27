@@ -548,10 +548,11 @@
             --nav-glass-bg: rgba(200, 200, 242, .12);
             --nav-glass-border: rgba(103, 51, 234, .14);   /* 分割线不用白色（用户），改淡紫（原白 .5） */
         }
-        /* 标签平时全部一样，不标当前页（用户 2026-12-27）；只有悬浮 / 点击 / 键盘焦点时是主题紫 + 白字（对比 6.5:1） */
-        #nav-light { --tab-ink: #4b4a5e; }   /* 站内正文色 body */
-        #nav-light.nav-on-hero { --tab-ink: #fff; }   /* 首屏上文字用白色（用户 2026-12-14） */
-        #nav-dark { --tab-ink: var(--wr-body); }
+        /* 紫色块 = 正在操作（悬浮 / 点击 / 键盘焦点，白字对比 6.5:1）；紫色文字 = 当前在这一块。
+           首屏上不标当前页，全部白字（用户 2026-12-27） */
+        #nav-light { --tab-ink: #4b4a5e; --tab-current: var(--c-brand); }   /* 站内正文色 body */
+        #nav-light.nav-on-hero { --tab-ink: #fff; --tab-current: #fff; }   /* 首屏上文字用白色（用户 2026-12-14） */
+        #nav-dark { --tab-ink: var(--wr-body); --tab-current: var(--c-brand-soft); }
         /* Lavender-tinted light navigation: ink and accent come from the brand purple, not neutral grey. */
         #nav-light {
             border-bottom-color: var(--nav-glass-border);
@@ -563,6 +564,7 @@
             background-color: transparent;
             transition: color .2s ease;
         }
+        .site-nav:is(#nav-light, #nav-dark) :is(nav > a, .portfolio-nav-group > .portfolio-nav-trigger)[aria-current] { color: var(--tab-current); }
         .site-nav:is(#nav-light, #nav-dark) :is(nav > a, .portfolio-nav-group > .portfolio-nav-trigger).is-lit { color: #fff; }
         /* nav-indicator.js 没加载时的退路：标签自己变色，没有滑动 */
         .site-nav:not(.has-indicator):is(#nav-light, #nav-dark) :is(nav > a:hover, .portfolio-nav-group:hover > .portfolio-nav-trigger) {
@@ -3203,6 +3205,23 @@
             links.forEach(link => link.classList.remove('bg-gray-200/50', 'bg-white/10'));
             let observer;
             let sampleY = 32;
+            // 点击标签后先锁定目标，页面平滑滚动经过别的区块时，当前标签不会一路跳过去；滚动停下或用户自己滚动时解锁
+            let lockedPage = null;
+            let lockTimer;
+            const visible = element => element.getClientRects().length > 0;
+            // 高亮看「正在读的区块」（视口上方 40%），明暗看导航正下方的区块（sampleY）。
+            // 点「关于我」会停在区块上方 100px，用 sampleY 判断高亮会停在上一个标签。
+            const readingSection = () => {
+                const contact = document.getElementById('contact');
+                const page = document.documentElement;
+                if (contact && visible(contact) && page && window.scrollY > 0 && window.scrollY + window.innerHeight >= page.scrollHeight - 2) return contact;
+                const readY = window.innerHeight * .4;
+                return sections.find(element => {
+                    if (!visible(element)) return false;
+                    const rect = element.getBoundingClientRect();
+                    return rect.top <= readY && rect.bottom > readY;
+                });
+            };
 
             const sync = () => {
                 const section = sections.find(element => {
@@ -3219,8 +3238,12 @@
                 dark.classList.toggle('hidden', !isDark);
                 back.dataset.theme = isDark ? 'dark' : 'light';
                 if (meta) meta.setAttribute('content', isDark ? '#000000' : '#ffffff');
+                const reading = readingSection() || section;
+                // 首屏下半段的作品目录（像素盖上来之后）算「作品集」，不算「首页」
+                const inChapters = reading.id === 'work-chapters' || (reading.id === 'home' && isDark);
+                const current = lockedPage || (inChapters ? 'portfolio' : reading.id);
                 links.forEach(link => {
-                    const active = link.dataset.page === (section.id === 'work-chapters' ? 'portfolio' : section.id);
+                    const active = link.dataset.page === current;
                     if (active) link.setAttribute('aria-current', 'location');
                     else link.removeAttribute('aria-current');
                     // 当前页的配色交给 CSS（#nav-light / #nav-dark 各自的 [aria-current] 规则）。
@@ -3235,6 +3258,28 @@
                 }
             };
             window.syncNavigationTheme = sync;
+            const unlock = () => {
+                if (!lockedPage) return;
+                clearTimeout(lockTimer);
+                lockedPage = null;
+                sync();
+            };
+            window.lockNavigationTab = page => {
+                lockedPage = page;
+                clearTimeout(lockTimer);
+                lockTimer = setTimeout(unlock, 700);
+            };
+            let scrollQueued = false;
+            window.addEventListener('scroll', () => {
+                if (lockedPage) {
+                    clearTimeout(lockTimer);
+                    lockTimer = setTimeout(unlock, 180);
+                }
+                if (scrollQueued) return;
+                scrollQueued = true;
+                requestAnimationFrame(() => { scrollQueued = false; sync(); });
+            }, { passive: true });
+            ['wheel', 'touchmove'].forEach(type => window.addEventListener(type, unlock, { passive: true }));
             const observe = () => {
                 observer?.disconnect();
                 sampleY = Math.min((light.offsetHeight || dark.offsetHeight || 64) / 2, window.innerHeight - 1);
@@ -3249,7 +3294,6 @@
             };
             window.addEventListener('resize', observe);
             window.addEventListener('site:ready', sync);
-            if (!('IntersectionObserver' in window)) window.addEventListener('scroll', () => requestAnimationFrame(sync), { passive: true });
             observe();
         })();
 
@@ -3305,6 +3349,7 @@
                     }, 50);
                 }
             }
+            window.lockNavigationTab?.(pageId);
             window.syncNavigationTheme?.();
             window.updateNavOnHero?.();
             requestAnimationFrame(() => window.updateNavOnHero?.());
