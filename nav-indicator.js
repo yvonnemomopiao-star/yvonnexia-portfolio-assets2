@@ -1,12 +1,12 @@
-// 导航选中色块：一块淡紫，在标签之间滑动（nav-light / nav-dark 各有一块，位置始终同步，
-// 所以滑到一半导航从浅色换成深色也不会跳）。
-// 谁是当前标签由 index.html 的 syncNavigationTheme 决定（aria-current），这里只负责把色块移过去。
-// 这个文件没加载成功时，index.html 的 CSS 会直接给当前标签上底色，不影响使用。
+// 导航标签的紫色块：平时不显示；鼠标移到哪个标签就滑到哪个，离开导航就淡出。
+// 手指点一下、键盘聚焦时也会亮。nav-light / nav-dark 各有一块，位置同步，导航换明暗时不会跳。
+// 这个文件没加载成功时，index.html 的 CSS 会让标签自己变色，不影响使用。
 (function () {
-    var DURATION = 380;
+    var DURATION = 320, TAP = 500;
     var headers = ['nav-light', 'nav-dark'].map(function (id) { return document.getElementById(id); }).filter(Boolean);
     if (!headers.length) return;
     var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+    var TABS = 'a[data-page]:not([data-target])';   // 下拉菜单里的作品链接带 data-target，不算标签
     var navs = headers.map(function (header) { return header.querySelector('nav'); });
     var blocks = navs.map(function (nav) {
         var block = document.createElement('span');
@@ -15,15 +15,23 @@
         nav.prepend(block);
         return block;
     });
-    var now = null, from = null, to = null, startedAt = 0, frame = 0;
+    var hovered = null, focused = null, tapped = null, tapTimer = 0;
+    var lit = null, now = null, from = null, to = null, startedAt = 0, frame = 0;
 
+    // 元素属于哪个标签：标签本身，或「作品集」的下拉菜单；标签之间的空隙返回当前亮着的，滑过去时不闪
+    function pageOf(target) {
+        if (!target || !target.closest || !target.closest('.site-nav nav')) return null;
+        var group = target.closest('.portfolio-nav-group');
+        var tab = group ? group.querySelector(TABS) : target.closest(TABS);
+        return tab ? tab.dataset.page : hovered;
+    }
     // 只有正在显示的那套导航能量到尺寸
-    function measure() {
+    function measure(page) {
         for (var i = 0; i < navs.length; i++) {
-            var link = navs[i].querySelector('a[aria-current]');
-            if (!link || !link.getClientRects().length) continue;
-            var a = link.getBoundingClientRect(), n = navs[i].getBoundingClientRect();
-            return { x: a.left - n.left + navs[i].scrollLeft, y: a.top - n.top, w: a.width, h: a.height, nav: navs[i] };
+            var tab = navs[i].querySelector(TABS + '[data-page="' + page + '"]');
+            if (!tab || !tab.getClientRects().length) continue;
+            var a = tab.getBoundingClientRect(), n = navs[i].getBoundingClientRect();
+            return { x: a.left - n.left + navs[i].scrollLeft, y: a.top - n.top, w: a.width, h: a.height };
         }
         return null;
     }
@@ -34,44 +42,55 @@
             block.style.height = now.h + 'px';
         });
     }
-    function mix(t) {
-        return { x: from.x + (to.x - from.x) * t, y: to.y, w: from.w + (to.w - from.w) * t, h: to.h };
-    }
     function step(time) {
         var t = Math.min(1, Math.max(0, (time - startedAt) / DURATION));
-        now = mix(1 - Math.pow(1 - t, 4));   // 起步快、收尾慢，不回弹
+        var k = 1 - Math.pow(1 - t, 4);   // 起步快、收尾慢，不回弹
+        now = { x: from.x + (to.x - from.x) * k, y: to.y, w: from.w + (to.w - from.w) * k, h: to.h };
         draw();
         frame = t < 1 ? requestAnimationFrame(step) : 0;
     }
-    function move(animate) {
-        var next = measure();
-        if (!next) return;
-        if (to && Math.abs(next.x - to.x) < .5 && Math.abs(next.w - to.w) < .5 && Math.abs(next.y - to.y) < .5 && Math.abs(next.h - to.h) < .5) return;
-        to = next;
+    function update() {
+        var page = hovered || tapped || focused;
+        if (page === lit) return;
+        var next = page && measure(page);
         cancelAnimationFrame(frame);
         frame = 0;
-        if (!now || !animate || reduce.matches) {
-            now = { x: to.x, y: to.y, w: to.w, h: to.h };
-            draw();
-        } else {
-            from = now;
-            startedAt = performance.now();
-            frame = requestAnimationFrame(step);
+        if (next) {
+            to = next;
+            if (lit && !reduce.matches) {      // 从另一个标签滑过来
+                from = now;
+                startedAt = performance.now();
+                frame = requestAnimationFrame(step);
+            } else {                           // 刚进入导航：直接在这个标签上淡入
+                now = next;
+                draw();
+            }
         }
-        // 手机上标签放不下时，把当前标签滚进可见范围
-        if (next.nav.scrollWidth > next.nav.clientWidth + 1) {
-            next.nav.scrollTo({ left: to.x - (next.nav.clientWidth - to.w) / 2, behavior: animate && !reduce.matches ? 'smooth' : 'auto' });
-        }
-    }
-    window.moveNavIndicator = function () { move(true); };
-    move(false);
-    headers.forEach(function (header) { header.classList.add('has-indicator'); });
-    // 字体加载、窗口变化、岗位版本改文字：直接对齐，不播动画
-    if ('ResizeObserver' in window) {
-        var observer = new ResizeObserver(function () { if (!frame) move(false); });
+        lit = next ? page : null;
+        blocks.forEach(function (block) { block.classList.toggle('is-on', !!lit); });
         navs.forEach(function (nav) {
-            nav.querySelectorAll('a[data-page]:not([data-target])').forEach(function (link) { observer.observe(link); });
+            nav.querySelectorAll(TABS).forEach(function (tab) { tab.classList.toggle('is-lit', tab.dataset.page === lit); });
         });
     }
-    window.addEventListener('resize', function () { move(false); });
+
+    document.addEventListener('pointerover', function (e) {
+        if (e.pointerType === 'touch') return;
+        hovered = pageOf(e.target);
+        update();
+    });
+    document.documentElement.addEventListener('mouseleave', function () { hovered = null; update(); });
+    document.addEventListener('pointerdown', function (e) {
+        if (e.pointerType !== 'touch') return;
+        tapped = pageOf(e.target);
+        clearTimeout(tapTimer);
+        tapTimer = setTimeout(function () { tapped = null; update(); }, TAP);
+        update();
+    });
+    document.addEventListener('focusin', function (e) {
+        focused = e.target.matches(':focus-visible') ? pageOf(e.target) : null;
+        update();
+    });
+    document.addEventListener('focusout', function () { focused = null; update(); });
+    window.addEventListener('resize', function () { hovered = tapped = null; update(); });
+    headers.forEach(function (header) { header.classList.add('has-indicator'); });
 })();
