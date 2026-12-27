@@ -5,8 +5,11 @@ module.exports = {
   theme: {
     extend: {
       fontFamily: {
-        mono: ['"IBM Plex Mono"', 'ui-monospace', 'Menlo', 'Consolas', 'monospace'],
-        inter: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Microsoft YaHei', 'sans-serif'],
+        mono: ['var(--font-mono)'],
+// 三款字体都指向 index.html :root 里的变量，改字体只改那一处
+        sans: ['var(--font-body)'],
+        inter: ['var(--font-body)'],
+        display: ['var(--font-display)'],
       },
       colors: {
         purple: {
