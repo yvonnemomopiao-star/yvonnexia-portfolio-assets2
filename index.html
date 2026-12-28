@@ -43,7 +43,7 @@
     <link rel="preconnect" href="https://res.cloudinary.com" crossorigin>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Alumni+Sans:ital,wght@0,500..900;1,500..900&family=IBM+Plex+Mono:wght@400;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Alumni+Sans:ital,wght@0,500..900;1,500..900&family=IBM+Plex+Mono:wght@400;600;700&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
     
     <!-- 引入 Spline 3D 引擎 -->
@@ -144,8 +144,11 @@
             .site-preloader__label, .site-preloader__stripes { animation: none; }
         }
 
+        /* 中文引号、破折号、省略号：Inter 也带这几个字符，但是是英文的窄字形；这里先取系统中文字体，保持中文标点的全角样子 */
+        @font-face { font-family: 'CJK Punctuation'; font-weight: 400 500; src: local('Microsoft YaHei'), local('MicrosoftYaHei'), local('PingFang SC Regular'), local('PingFangSC-Regular'); unicode-range: U+2014, U+201C-201D, U+2026; }
+        @font-face { font-family: 'CJK Punctuation'; font-weight: 600 900; src: local('Microsoft YaHei Bold'), local('MicrosoftYaHei-Bold'), local('PingFang SC Semibold'), local('PingFangSC-Semibold'); unicode-range: U+2014, U+201C-201D, U+2026; }
         html, body {
-            font-family: 'Microsoft YaHei', '微软雅黑', 'Heiti SC', sans-serif;
+            font-family: var(--font-body);
             background-color: #FAFAFD;
             overflow-x: hidden; 
             width: 100%;
@@ -210,10 +213,13 @@
              → Spline 机器人（z10，用 #hero-robot-tint 滤镜做原来叠色层给它的染色）→ 水波（z32，标题处让位）→ 可点击的透明标题（z50）。
            备用 ?robot=hole（Spline 画布不透明时）：叠色层回到机器人上面（z30），标题在机器人位置挖空。 */
         #home.hero-v2 {
-            --hero-bg-mix: 100%;
-            --hero-glow-a: .27;
-            --hero-glow-size: 1.45;
-            --hero-glow-spread: .51;
+            --hero-bg-mix: 80%;
+            --hero-glow-a: .23;
+            --hero-glow-size: 1.5;
+            --hero-glow-spread: .5;
+            /* 外发光颜色（R, G, B），?hero-tune 面板里可用取色器调 */
+            --hero-glow-rgb: 255, 244, 204;
+            --hero-robot-glow-rgb: 171, 163, 195;
             --hero-robot-glow-a: .2;
             /* 机器人（外层玻璃球）：Spline 里是固定像素大小，不随窗口缩放（2026-12-09 在 5 种窗口尺寸下实测）。
                外层球半径约 178px。舞台已挪正（见 .hero-spline-stage），所以静止时中心就是屏幕 50% / 50%；
@@ -265,8 +271,8 @@
         #home.hero-v2:not(.hero-robot-hole) .hero-robot-glow {
             z-index: 9;
             background: radial-gradient(circle at var(--robot-x) var(--robot-y),
-                rgba(171, 163, 195, var(--hero-robot-glow-a)) var(--robot-r),
-                rgba(171, 163, 195, 0) calc(var(--robot-r) + 12.8vh));
+                rgba(var(--hero-robot-glow-rgb), var(--hero-robot-glow-a)) var(--robot-r),
+                rgba(var(--hero-robot-glow-rgb), 0) calc(var(--robot-r) + 12.8vh));
         }
         .hero-bg-ps {
             position: absolute;
@@ -276,10 +282,10 @@
             mix-blend-mode: multiply;
             background:
                 radial-gradient(ellipse 40% 78% at 50% 74%,
-                    color-mix(in srgb, #E4E4F8 var(--hero-bg-mix), #fff) 0%,
-                    color-mix(in srgb, #E0E0F8 var(--hero-bg-mix), #fff) 50%,
-                    color-mix(in srgb, #D8D8F9 var(--hero-bg-mix), #fff) 100%),
-                color-mix(in srgb, #D8D8F9 var(--hero-bg-mix), #fff);
+                    color-mix(in srgb, #D2CFF6 var(--hero-bg-mix), #fff) 0%,
+                    color-mix(in srgb, #CDCAF6 var(--hero-bg-mix), #fff) 50%,
+                    color-mix(in srgb, #C8C5F7 var(--hero-bg-mix), #fff) 100%),
+                color-mix(in srgb, #C8C5F7 var(--hero-bg-mix), #fff);
             /* 机器人不再额外压暗（2026-12-10 用户反馈比以前偏紫）：叠色只压背景，机器人只保留旧版那层薰衣草染色。
                圆心跟着 hero-robot-track.js 移动，所以可以贴着球边。 */
             /* 按机器人真实大小（--robot-r）留空，和挖空半径脱钩：挖空调小时球里不会多出一圈边，看起来像两个机器人 */
@@ -293,9 +299,9 @@
             z-index: 31;
             pointer-events: none;
             background: radial-gradient(circle at var(--robot-x) var(--robot-y),
-                rgba(171, 163, 195, 0) max(var(--robot-hole), var(--robot-r)),
-                rgba(171, 163, 195, var(--hero-robot-glow-a)) calc(max(var(--robot-hole), var(--robot-r)) + 1px),
-                rgba(171, 163, 195, 0) calc(max(var(--robot-hole), var(--robot-r)) + 12.8vh));
+                rgba(var(--hero-robot-glow-rgb), 0) max(var(--robot-hole), var(--robot-r)),
+                rgba(var(--hero-robot-glow-rgb), var(--hero-robot-glow-a)) calc(max(var(--robot-hole), var(--robot-r)) + 1px),
+                rgba(var(--hero-robot-glow-rgb), 0) calc(max(var(--robot-hole), var(--robot-r)) + 12.8vh));
         }
         /* 2026-12-14 用户：右下角 Built with Spline 标志被纸纹、叠色、水波小字叠在上面，看着脏。
            免费版标志不能去掉，只在这几层上挖一个和标志同形状（137×36、圆角 12px）的洞，标志按 Spline 原样显示。
@@ -358,8 +364,8 @@
             top: 1.89cqw;   /* 2026-12-14 用户：跟标题组一起上移 1.6cqw（原 3.49） */
             width: min(55cqw, 88vw);   /* 版面比屏幕宽时，日期行不超出屏幕 */
             transform: translateX(-50%);
-            display: flex;
-            justify-content: space-between;
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;   /* 左右文字长短不同，中间那段仍对准屏幕正中 */
             margin: 0;
             color: #fff;
             font: 600 .67cqw/1 var(--font-mono);
@@ -367,6 +373,7 @@
             text-transform: uppercase;
             white-space: nowrap;
         }
+        .hero-dateline > :last-child { text-align: right; margin-right: -.2em; }   /* 抵消末尾字距，右边对齐 */
         .hero-wordmark {
             position: absolute;
             left: 50%;
@@ -382,7 +389,7 @@
             right: 0;
             margin: 0;
             color: #fff;
-            font-family: 'Alumni Sans', 'Arial Narrow', sans-serif;
+            font-family: var(--font-display);
             font-weight: 900;
             text-align: center;
             white-space: nowrap;
@@ -391,8 +398,8 @@
             display: inline-block;
             transform: scaleX(.86);
             text-shadow:
-                0 0 calc(var(--hero-glow-size) * var(--hero-glow-spread) * 2cqw) rgba(255, 255, 238, var(--hero-glow-a)),
-                0 0 calc(var(--hero-glow-size) * 1cqw) rgba(255, 255, 238, var(--hero-glow-a));
+                0 0 calc(var(--hero-glow-size) * var(--hero-glow-spread) * 2cqw) rgba(var(--hero-glow-rgb), var(--hero-glow-a)),
+                0 0 calc(var(--hero-glow-size) * 1cqw) rgba(var(--hero-glow-rgb), var(--hero-glow-a));
         }
         /* 字形大写字母高 = 0.6em；top 已经扣掉行框到大写字母顶的距离 */
         .hero-headline--by { top: 12.81cqw; font-size: 4.25cqw; line-height: 1; font-weight: var(--hero-by-weight, 750); }   /* 署名比 900 的章节标题细，拉开层级（2026-12-10 用户定 750；?hero-tune 可调） */
@@ -422,6 +429,26 @@
             .hero-dateline { top: calc(88px - 50vh + 25.27cqw); width: min(55cqw, 88vw); }
             /* 标题组上移 1.6cqw 原先只在这里做（2026-12-11），2026-12-14 起电脑版也一样，已并进基础样式 */
         }
+        /* 一句定位（2026-12-16 用户定 1a）：在 VISUAL ART 和 SCROLL TO EXPLORE 之间。大字沿用标题的 Alumni Sans + 压扁 86% + 同款柔光，
+           小字沿用日期行的 IBM Plex Mono 大写字距；颜色都是标题同一个白 */
+        .hero-tagline { position: absolute; left: 0; right: 0; top: 42.4cqw; margin: 0; text-align: center; color: #fff; }
+        .hero-tagline p { margin: 0; white-space: nowrap; }
+        .hero-tagline__big { font: 800 1.6cqw/1 var(--font-display); letter-spacing: .04em; }
+        .hero-tagline__big > span {
+            display: inline-block;
+            transform: scaleX(.86);
+            text-shadow:
+                0 0 calc(var(--hero-glow-size) * var(--hero-glow-spread) * 2cqw) rgba(var(--hero-glow-rgb), var(--hero-glow-a)),
+                0 0 calc(var(--hero-glow-size) * 1cqw) rgba(var(--hero-glow-rgb), var(--hero-glow-a));
+        }
+        .hero-tagline__small { margin-top: .75cqw !important; font: 600 .78cqw/1.4 var(--font-mono); letter-spacing: .2em; text-transform: uppercase; }
+        .hero-tagline__small > span { display: inline-block; }
+        @media (max-aspect-ratio: 3/5) {
+            .hero-tagline { top: calc(50% - 9.5vw + 44.5cqw); }
+            .hero-tagline__big { font-size: 5cqw; }
+            .hero-tagline p { white-space: normal; }
+            .hero-tagline__small { margin-top: 1.8cqw !important; font-size: 2.5cqw; letter-spacing: .1em; padding: 0 6cqw; }
+        }
         /* 竖屏版面（手机，宽高比 ≤ 3:5；iPad 竖屏按用户要求沿用电脑版式和比例）：同样的元素重新按版面宽度排，标题围绕屏幕中心（机器人的位置）。
            版面宽度最多 60% 屏高，平板竖屏也能整套放进一屏；机器人缩放由 hero-robot-track.js 按同一个宽度算，
            ⚠ 这里的条件要和 hero-robot-track.js 里的 STACKED 保持一致。 */
@@ -430,7 +457,7 @@
             .hero-cover-links { width: min(100%, 60vh); height: 100%; aspect-ratio: auto; }
             /* 2026-12-11 用户：手机机器人缩小（0.75 → 0.6，见 hero-robot-track.js），标题放大；版面宽度上限 50vh → 60vh，iPad 竖屏的字更大 */
             /* 日期行贴近导航栏（导航高约 57px，2026-12-11 用户要求上移）；DESIGNED BY 下移一点，和 PORTFOLIO 拉开 */
-            .hero-dateline { top: 72px; width: 90cqw; font-size: 2.5cqw; letter-spacing: .1em; }
+            .hero-dateline { top: 72px; width: 92cqw; font-size: 2.5cqw; letter-spacing: .04em; display: flex; justify-content: space-between; }   /* 手机放不下原字距，只收字距不改字号；三段等距 */
             /* 2026-12-11 按用户手机参考图：机器人 0.6 → 0.54、整组（机器人 + 标题）上移（用户第二张参考图后改为 9.5vw ≈ 37px），标题再放大，投影往下 */
             #home.hero-v2 { --robot-oy: -9.5vw; }
             .hero-wordmark { top: calc(50% - 9.5vw - 54.6cqw); width: 96cqw; }
@@ -476,8 +503,8 @@
             animation: hero-scroll-breathe 2.8s ease-in-out infinite;
         }
         .hero-scroll-cue__label {
-            font-family: Inter, system-ui, sans-serif;
-            font-size: 9px;
+            font-family: var(--font-body);
+            font-size: 11px;
             font-weight: 600;
             letter-spacing: .22em;
             white-space: nowrap;
@@ -522,46 +549,48 @@
            滚出首屏后恢复原来的浅色玻璃。class 由下面的脚本按滚动位置切换。 */
         #nav-light.nav-on-hero {
             --nav-glass-bg: rgba(200, 200, 242, .12);
-            --nav-glass-border: rgba(103, 51, 234, .14);   /* 分割线不用白色（用户），改淡紫（原白 .5） */
         }
-        /* 2026-12-14 用户：导航压在首屏上时文字用接近白色，按设计系统取首屏标题/日期行同一个白 #fff；
-           选中态沿用线上实心紫，分割线粗细和颜色不变（设计系统：线用品牌紫，不用白） */
-        #nav-light.nav-on-hero nav > a:not([aria-current]),
-        #nav-light.nav-on-hero .portfolio-nav-trigger:not([aria-current]) { color: #fff; }
-        #nav-light.nav-on-hero nav > a:not([aria-current]):hover,
-        #nav-light.nav-on-hero .portfolio-nav-group:hover > .portfolio-nav-trigger:not([aria-current]) {
-            color: #fff;
-            background-color: rgba(103, 51, 234, .14);
-        }
+        /* 线跟着文字走（用户 2026-12-28）：深色字旁边的线（底线、下拉外框、分割线）用次要灰 #6b6a80 的 25%，和菜单编号同色；
+           首屏上导航是白字，底线也用白 */
+        #nav-light { --nav-glass-border: rgba(107, 106, 128, .25); }
+        #nav-light.nav-on-hero { border-bottom-color: rgba(255, 255, 255, .5); }
+        /* 紫色块 = 正在操作（悬浮 / 点击 / 键盘焦点，白字对比 6.5:1）；紫色文字 = 当前在这一块。
+           首屏上不标当前页，全部白字（用户 2026-12-27） */
+        #nav-light { --tab-ink: #4b4a5e; --tab-current: var(--c-brand); }   /* 站内正文色 body */
+        #nav-light.nav-on-hero { --tab-ink: #fff; --tab-current: #fff; }   /* 首屏上文字用白色（用户 2026-12-14） */
+        #nav-dark { --tab-ink: var(--wr-body); --tab-current: var(--c-brand-soft); }
         /* Lavender-tinted light navigation: ink and accent come from the brand purple, not neutral grey. */
         #nav-light {
             border-bottom-color: var(--nav-glass-border);
             box-shadow: var(--nav-glass-shadow);
         }
-        #nav-light nav > a,
-        #nav-light .portfolio-nav-trigger {
-            color: #4b4a5e;   /* 2026-12-11 加深（原 #5a5478），复用站内正文色 body */
+        .site-nav nav { position: relative; isolation: isolate; }
+        .site-nav:is(#nav-light, #nav-dark) :is(nav > a, .portfolio-nav-group > .portfolio-nav-trigger) {
+            color: var(--tab-ink);
+            background-color: transparent;
+            transition: color .2s ease;
         }
-        #nav-light nav > a:hover,
-        #nav-light .portfolio-nav-group:hover > .portfolio-nav-trigger {
-            color: var(--c-brand-ink);
-            background-color: rgba(103, 51, 234, .08);
-        }
-        /* Current page: a solid pill. Its fill is set inline by syncNavigationTheme. */
-        #nav-light nav > a[aria-current],
-        #nav-light nav > a[aria-current]:hover,
-        #nav-light .portfolio-nav-trigger[aria-current],
-        #nav-light .portfolio-nav-group:hover > .portfolio-nav-trigger[aria-current] {
+        .site-nav:is(#nav-light, #nav-dark) :is(nav > a, .portfolio-nav-group > .portfolio-nav-trigger)[aria-current] { color: var(--tab-current); }
+        .site-nav:is(#nav-light, #nav-dark) :is(nav > a, .portfolio-nav-group > .portfolio-nav-trigger).is-lit { color: #fff; }
+        /* nav-indicator.js 没加载时的退路：标签自己变色，没有滑动 */
+        .site-nav:not(.has-indicator):is(#nav-light, #nav-dark) :is(nav > a:hover, .portfolio-nav-group:hover > .portfolio-nav-trigger) {
             color: #fff;
-            background-color: var(--c-brand);   /* 作品集标题渐变的起始紫；白字对比 6.5:1 */
+            background-color: var(--c-brand);
         }
-        #nav-dark nav > a[aria-current],
-        #nav-dark nav > a[aria-current]:hover,
-        #nav-dark .portfolio-nav-trigger[aria-current],
-        #nav-dark .portfolio-nav-group:hover > .portfolio-nav-trigger[aria-current] {
-            color: var(--c-brand-soft);
-            background-color: rgba(143, 119, 233, .16);
+        #nav-light :is(nav > a, .portfolio-nav-trigger):focus-visible { box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--c-brand); }
+        .nav-indicator {
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: -1;
+            pointer-events: none;
+            opacity: 0;
+            border-radius: .5rem;   /* 和标签的 rounded-lg 一致；导航圆角先保留（用户 2026-12-27） */
+            background: var(--c-brand);
+            transition: opacity .18s ease, background-color .12s ease;
         }
+        .nav-indicator.is-on { opacity: 1; }
+        .site-nav nav:active > .nav-indicator { background: var(--c-brand-ink); }   /* 按下时深一档 */
         .site-nav::before {
             content: "";
             position: absolute;
@@ -569,8 +598,8 @@
             z-index: -1;
             pointer-events: none;
         }
-        /* 2026-12-11 用户：下拉面板保持通透底色，只提高文字识别度；分割线不用白色，改淡紫 */
-        #nav-light .portfolio-nav-panel .border-gray-100 { border-color: rgba(103, 51, 234, .16); }
+        /* 2026-12-11 用户：下拉面板保持通透底色，只提高文字识别度 */
+        #nav-light .portfolio-nav-panel .border-gray-100 { border-color: var(--nav-glass-border); }
         #nav-light .portfolio-nav-panel h4,
         #nav-light .portfolio-nav-panel .text-gray-500 { color: #4b4a5e; }   /* 正文色 body */
         #nav-light .portfolio-nav-panel .text-gray-400 { color: #6b6a80; }   /* 次要色 muted */
@@ -597,16 +626,72 @@
             transform: translateY(-4px);
             transition: transform .2s ease;
         }
+        /* 下拉菜单编号和项目页背景大编号：同一款 Alumni Sans，参数各自独立（--nav-num-* / --proj-num-*），?num-tune 可调；2026-12-28 用户定稿 */
+        :root {
+            --nav-num-size: 36px;
+            --nav-num-weight: 850;
+            --nav-num-track: -.05em;
+            --nav-num-gap: 5px;            /* 在原有 12px 间距上再加减 */
+            --nav-num-y: -2.5px;
+            --nav-num-a-light: .25;        /* 浅色菜单里的不透明度 */
+            --nav-num-a-dark: .3;          /* 深色菜单里的不透明度 */
+            --nav-num-a-hover: 1;
+            --proj-num-size: 400px;        /* 电脑；手机按 .5625 倍（225px） */
+            --proj-num-weight: 850;
+            --proj-num-track: 0em;
+            --proj-num-a: .05;
+            --proj-num-x: 0px;             /* 正数往页面中间移，左右两侧对称 */
+            --proj-num-y: 0px;
+        }
+        .nav-num {
+            display: flex;
+            align-items: center;
+            flex-shrink: 0;
+            min-width: 32px;
+            height: 32px;
+            margin-right: var(--nav-num-gap);
+            font-family: var(--font-display);
+            font-size: var(--nav-num-size);
+            font-weight: var(--nav-num-weight);
+            font-variant-numeric: tabular-nums;
+            line-height: 1;
+            letter-spacing: var(--nav-num-track);
+            opacity: var(--nav-num-a-light);
+            transform: translateY(var(--nav-num-y));
+            transition: opacity .15s ease, color .15s ease;
+        }
+        #nav-dark .nav-num { opacity: var(--nav-num-a-dark); }
+        #nav-light a:is(:hover, :focus-visible) > .nav-num,
+        #nav-dark a:is(:hover, :focus-visible) > .nav-num { opacity: var(--nav-num-a-hover); }
+        .proj-num {
+            position: absolute;
+            top: calc(-4px + var(--proj-num-y));   /* 数字的垂直中心，改字号时中心不动 */
+            transform: translateY(-50%);
+            z-index: 0;
+            font-family: var(--font-display);
+            font-size: calc(var(--proj-num-size) * .5625);
+            font-weight: var(--proj-num-weight);
+            line-height: 1;
+            letter-spacing: var(--proj-num-track);
+            color: rgba(255, 255, 255, var(--proj-num-a));
+        }
+        .proj-num--left { left: calc(-16px + var(--proj-num-x)); }
+        .proj-num--right { right: var(--proj-num-x); }
+        @media (min-width: 768px) {
+            .proj-num { top: calc(16px + var(--proj-num-y)); font-size: var(--proj-num-size); }
+            .proj-num--left { left: calc(-48px + var(--proj-num-x)); }
+            .proj-num--right { right: calc(-48px + var(--proj-num-x)); }
+        }
         /* Ancestor opacity would isolate the panel from the page during fading. */
         .portfolio-nav-menu {
             transition: visibility 0s linear .2s;
         }
         .portfolio-nav-group:hover > .portfolio-nav-menu,
-        .portfolio-nav-group:focus-within > .portfolio-nav-menu {
+        .portfolio-nav-group:has(:focus-visible) > .portfolio-nav-menu {
             transition-delay: 0s;
         }
         .portfolio-nav-group:hover > .portfolio-nav-menu > .portfolio-nav-panel,
-        .portfolio-nav-group:focus-within > .portfolio-nav-menu > .portfolio-nav-panel {
+        .portfolio-nav-group:has(:focus-visible) > .portfolio-nav-menu > .portfolio-nav-panel {
             transform: translateY(0);
         }
         @media (prefers-reduced-motion: reduce) {
@@ -622,18 +707,6 @@
         /* Keyboard focus follows the existing hover language. */
         :where(a, button, input, select, textarea, [role="button"], [tabindex]):focus {
             outline: none;
-        }
-        #nav-light nav > a:focus-visible,
-        #nav-light .portfolio-nav-trigger:focus-visible {
-            color: var(--c-brand-ink);
-            background-color: rgba(103, 51, 234, .08);
-            box-shadow: 0 0 0 2px var(--c-brand);
-        }
-        #nav-dark nav > a:focus-visible,
-        #nav-dark .portfolio-nav-trigger:focus-visible {
-            color: var(--c-brand-soft);
-            background-color: rgba(143, 119, 233, .16);
-            box-shadow: none;
         }
         #nav-light .portfolio-nav-menu a:focus-visible {
             background-color: rgba(103, 51, 234, .08);
@@ -652,18 +725,10 @@
         #nav-dark .portfolio-nav-menu a:focus-visible > div:last-child > div:first-child {
             color: #fff;
         }
-        .portfolio-nav-group:focus-within > .portfolio-nav-trigger {
-            color: var(--c-brand-ink);
-            background-color: rgba(103, 51, 234, .08);
-        }
-        #nav-dark .portfolio-nav-group:focus-within > .portfolio-nav-trigger {
-            color: #f3f3fc;
-            background-color: rgba(143, 119, 233, .16);
-        }
-        .portfolio-nav-group:focus-within > .portfolio-nav-trigger svg {
+        .portfolio-nav-group:has(:focus-visible) > .portfolio-nav-trigger svg {
             transform: rotate(180deg);
         }
-        .portfolio-nav-group:focus-within > .portfolio-nav-menu {
+        .portfolio-nav-group:has(:focus-visible) > .portfolio-nav-menu {
             visibility: visible;
             pointer-events: auto;
         }
@@ -881,7 +946,7 @@
         }
         .ab-icon figcaption {
             margin-top: 8px;
-            font-size: 9px;
+            font-size: 11px;
             letter-spacing: .14em;
             color: var(--wr-body, #b9b9c6);
             opacity: 0;
@@ -965,14 +1030,11 @@
             filter: blur(40px);
         }
         /* 2026-12-11：数字原来是渐变文字（透明字色 + background-clip:text），用户的 Windows 浏览器上画不出来
-           （选中才看得到字），改成实色 #e5e7eb；模糊滤镜放在外层，动画结束后去掉。 */
+           （选中才看得到字），改成实色（2026-12-27 起为纯白，和项目 01 的「2 周 / 10+ 版」一致）；模糊滤镜放在外层，动画结束后去掉。 */
         .speeding-lens { display: inline-block; }
         .speeding-metric {
             display: inline-block;
-            color: #e5e7eb;
-            min-inline-size: 4ch;
-            text-align: right;
-            font-variant-numeric: tabular-nums;
+            color: #fff;
             will-change: filter;
         }
 
@@ -1037,6 +1099,7 @@
             --c-lilac: #b2b8f8;       /* 薰衣草 */
             --c-lilac-200: #d8dcfe;   /* 浅薰衣草 */
             --font-display: 'Alumni Sans', 'Arial Narrow', 'PingFang SC', 'Microsoft YaHei', sans-serif;   /* 展示字体（2026-12-10 由 Cormorant 换成 Alumni Sans，和首页一致）：章节、区块、项目标题的英文；中文自动回落到无衬线 */
+            --font-body: 'CJK Punctuation', Inter, 'Microsoft YaHei', '微软雅黑', 'PingFang SC', 'Heiti SC', system-ui, sans-serif;   /* 正文：英文和数字用 Inter，中文用微软雅黑 / 苹方（2026-12-27）。Tailwind 的 font-sans、font-inter 也指向这里 */
             --font-mono: 'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace;   /* 唯一的等宽字体：标签、目录说明、加载页、ASCII 涟漪 */
         }
         .about-card { max-width: 1060px; margin: 0 auto; }
@@ -1059,7 +1122,7 @@
         .about-list li > span[aria-hidden] { color: var(--c-brand-soft); font-size: 11px; flex-shrink: 0; }
         .about-link { color: inherit; text-decoration: underline; text-decoration-color: var(--c-lilac); text-underline-offset: 3px; }
         .about-link:hover { color: var(--c-brand-ink); }
-        .about-qr { margin-left: 8px; font: 600 10px/1 'Inter', sans-serif; padding: 4px 6px; border-radius: 6px; background: var(--c-brand-tint); color: var(--c-brand-ink); cursor: pointer; }
+        .about-qr { margin-left: 8px; font: 600 11px/1 var(--font-body); padding: 4px 6px; border-radius: 6px; background: var(--c-brand-tint); color: var(--c-brand-ink); cursor: pointer; }
         .about-qr:hover { background: var(--c-brand-soft); color: #fff; }
         .about-tags { display: flex; flex-wrap: wrap; gap: 10px; }
         .about-tags li { padding: 6px 16px; border: 1.5px solid #8b88a8; border-radius: 999px; font-size: 14px; color: #3d3b52; }
@@ -1279,8 +1342,8 @@
            改成跟着字号走：约 0.12em，最小 6px、最大 14px；副标题折行时两行等长 */
         /* 2026-12-16 再调（用户：三层字间距差不多，看不出分组）：紫色标签贴住大标题（大写字没有下伸，行框底下本来就留了空），
            引言和标签拉开约 4 倍，形成「标题+标签」一组、引言另一组 */
-        h2.display-h2 { margin-bottom: 0; }
-        h2.display-h2 + p { text-wrap: balance; margin-bottom: 0; }
+        h2.display-h2:not(.display-h2--contact) { margin-bottom: 0; }   /* LET'S CONNECT 下面不是副标题，保留自己的间距 */
+        h2.display-h2:not(.display-h2--contact) + p { text-wrap: balance; margin-bottom: 0; }
         /* 章节导语（引言 + 说明，2026-12-16 用户要求按 Impeccable typeset 规则整理）：
            中文正文一行控制在约 36 字（原 800px 一行近 50 字，居中多行难读）；短的居中段落两行等长，避免最后一行只剩几个字；
            深色底上的浅色字行距略加大；标签到引言的距离从 80px 收到约 48px，引言和说明仍是一组 */
@@ -1294,6 +1357,7 @@
         }
         /* 2026-12-16 用户：导语下面的灰色说明段删掉，只留一句引言（标题 → 紫色标签 → 引言，三层） */
         .display-h2--sm { font-size: clamp(40px, 6vw, 92px); }   /* WORK EXPERIENCE：比 PROJECT EXPERIENCE 小一档 */
+        .display-h2--contact { font-size: clamp(40px, 4.6vw, 64px); }   /* LET'S CONNECT：和 PERSONAL SUMMARY 同一档 */
         .proj-title { font-family: var(--font-display); font-weight: 700; font-size: clamp(28px, 2.9vw, 42px); line-height: 1.18; letter-spacing: .01em; text-wrap: balance; }
         .proj-title-cn { margin-top: 10px; font-size: 14px; font-weight: 500; letter-spacing: .08em; color: var(--wr-body, #b9b9c6); }
         /* Veyra 设计流程 */
@@ -1499,65 +1563,65 @@
                     <div class="portfolio-nav-menu absolute top-full left-1/2 -translate-x-1/2 pt-4 invisible group-hover:visible pointer-events-none group-hover:pointer-events-auto w-[680px] hidden md:block">
                         <div class="portfolio-nav-panel border rounded-2xl shadow-xl p-6 grid grid-cols-2 gap-8 text-left font-inter">
                             <div>
-                                <h4 class="text-[10px] text-gray-500 font-bold uppercase tracking-widest mb-4 flex items-center gap-2 border-b border-gray-100 pb-2">
+                                <h4 class="text-[11px] text-gray-500 font-bold uppercase tracking-widest mb-4 flex items-center gap-2 border-b border-gray-100 pb-2">
                                     <span class="w-1.5 h-1.5 bg-gray-300 rounded-full"></span>AIGC 工业化管线与商业交付
                                 </h4>
                                 <div class="flex flex-col gap-1">
                                     
                                     <!-- 企划 I -->
-                                    <div class="text-[10px] text-gray-400 font-bold tracking-widest mt-1 mb-1 px-2 flex items-center">
+                                    <div class="text-[11px] text-gray-400 font-bold tracking-widest mt-1 mb-1 px-2 flex items-center">
                                         <span class="opacity-40 mr-1">— ✦</span> 企划 I：PAPARAZZI MV 全案 <span class="opacity-40 ml-1">—</span>
                                     </div>
                                     <a href="#proj-01" data-page="portfolio" data-target="proj-01" class="flex items-center gap-3 p-2 -mx-2 rounded-xl hover:bg-gray-100 transition-colors cursor-pointer group/item">
-                                        <div class="w-8 h-8 flex items-center justify-center shrink-0 text-gray-400 group-hover/item:text-gray-900 font-black text-sm md:text-base transition-colors">01</div>
+                                        <div class="nav-num text-gray-400 group-hover/item:text-gray-900">01</div>
                                         <div class="flex flex-col justify-center">
-                                            <div class="text-xs font-bold text-gray-800 group-hover/item:text-gray-900 leading-tight mb-0.5">MV场景概念设计</div>
-                                            <div class="text-[10px] text-gray-500 leading-tight">If the police arrive</div>
+                                            <div class="text-[13px] font-bold text-gray-800 group-hover/item:text-gray-900 leading-tight mb-0.5">MV场景概念设计</div>
+                                            <div class="text-[11px] text-gray-500 leading-tight">If the police arrive</div>
                                         </div>
                                     </a>
                                     <a href="#proj-02" data-page="portfolio" data-target="proj-02" class="flex items-center gap-3 p-2 -mx-2 rounded-xl hover:bg-gray-100 transition-colors cursor-pointer group/item">
-                                        <div class="w-8 h-8 flex items-center justify-center shrink-0 text-gray-400 group-hover/item:text-gray-900 font-black text-sm md:text-base transition-colors">02</div>
+                                        <div class="nav-num text-gray-400 group-hover/item:text-gray-900">02</div>
                                         <div class="flex flex-col justify-center">
-                                            <div class="text-xs font-bold text-gray-800 group-hover/item:text-gray-900 leading-tight mb-0.5">K-POP AIMV 宣发</div>
-                                            <div class="text-[10px] text-gray-500 leading-tight">暗黑天使电影时尚研究</div>
+                                            <div class="text-[13px] font-bold text-gray-800 group-hover/item:text-gray-900 leading-tight mb-0.5">K-POP AIMV 宣发</div>
+                                            <div class="text-[11px] text-gray-500 leading-tight">暗黑天使电影时尚研究</div>
                                         </div>
                                     </a>
                                     <a href="#proj-03" data-page="portfolio" data-target="proj-03" class="flex items-center gap-3 p-2 -mx-2 rounded-xl hover:bg-gray-100 transition-colors cursor-pointer group/item">
-                                        <div class="w-8 h-8 flex items-center justify-center shrink-0 text-gray-400 group-hover/item:text-gray-900 font-black text-sm md:text-base transition-colors">03</div>
+                                        <div class="nav-num text-gray-400 group-hover/item:text-gray-900">03</div>
                                         <div class="flex flex-col justify-center">
-                                            <div class="text-xs font-bold text-gray-800 group-hover/item:text-gray-900 leading-tight mb-0.5">MV海外预热贴片广告</div>
-                                            <div class="text-[10px] text-gray-500 leading-tight">冷静系列投流广告</div>
+                                            <div class="text-[13px] font-bold text-gray-800 group-hover/item:text-gray-900 leading-tight mb-0.5">MV海外预热贴片广告</div>
+                                            <div class="text-[11px] text-gray-500 leading-tight">冷静系列投流广告</div>
                                         </div>
                                     </a>
 
                                     <!-- 企划 II -->
-                                    <div class="text-[10px] text-gray-400 font-bold tracking-widest mt-3 mb-1 px-2 flex items-center">
+                                    <div class="text-[11px] text-gray-400 font-bold tracking-widest mt-3 mb-1 px-2 flex items-center">
                                         <span class="opacity-40 mr-1">— ✦</span> 企划 II：ADAM 音乐节视觉 <span class="opacity-40 ml-1">—</span>
                                     </div>
                                     <a href="#proj-04" data-page="portfolio" data-target="proj-04" class="flex items-center gap-3 p-2 -mx-2 rounded-xl hover:bg-gray-100 transition-colors cursor-pointer group/item">
-                                        <div class="w-8 h-8 flex items-center justify-center shrink-0 text-gray-400 group-hover/item:text-gray-900 font-black text-sm md:text-base transition-colors">04</div>
+                                        <div class="nav-num text-gray-400 group-hover/item:text-gray-900">04</div>
                                         <div class="flex flex-col justify-center">
-                                            <div class="text-xs font-bold text-gray-800 group-hover/item:text-gray-900 leading-tight mb-0.5">K-Pop 舞台视效设计</div>
-                                            <div class="text-[10px] text-gray-500 leading-tight">仿生人概念设计</div>
+                                            <div class="text-[13px] font-bold text-gray-800 group-hover/item:text-gray-900 leading-tight mb-0.5">K-Pop 舞台视效设计</div>
+                                            <div class="text-[11px] text-gray-500 leading-tight">仿生人概念设计</div>
                                         </div>
                                     </a>
                                     <a href="#proj-05" data-page="portfolio" data-target="proj-05" class="flex items-center gap-3 p-2 -mx-2 rounded-xl hover:bg-gray-100 transition-colors cursor-pointer group/item">
-                                        <div class="w-8 h-8 flex items-center justify-center shrink-0 text-gray-400 group-hover/item:text-gray-900 font-black text-sm md:text-base transition-colors">05</div>
+                                        <div class="nav-num text-gray-400 group-hover/item:text-gray-900">05</div>
                                         <div class="flex flex-col justify-center">
-                                            <div class="text-xs font-bold text-gray-800 group-hover/item:text-gray-900 leading-tight mb-0.5">音乐节海报：数字生命</div>
-                                            <div class="text-[10px] text-gray-500 leading-tight">ADAM 音乐节海报设计</div>
+                                            <div class="text-[13px] font-bold text-gray-800 group-hover/item:text-gray-900 leading-tight mb-0.5">音乐节海报：数字生命</div>
+                                            <div class="text-[11px] text-gray-500 leading-tight">ADAM 音乐节海报设计</div>
                                         </div>
                                     </a>
 
                                     <!-- 企划 III -->
-                                    <div class="text-[10px] text-gray-400 font-bold tracking-widest mt-3 mb-1 px-2 flex items-center">
+                                    <div class="text-[11px] text-gray-400 font-bold tracking-widest mt-3 mb-1 px-2 flex items-center">
                                         <span class="opacity-40 mr-1">— ✦</span> 企划 III：BOSS 手办开发 <span class="opacity-40 ml-1">—</span>
                                     </div>
                                     <a href="#proj-06" data-page="portfolio" data-target="proj-06" class="flex items-center gap-3 p-2 -mx-2 rounded-xl hover:bg-gray-100 transition-colors cursor-pointer group/item">
-                                        <div class="w-8 h-8 flex items-center justify-center shrink-0 text-gray-400 group-hover/item:text-gray-900 font-black text-sm md:text-base transition-colors">06</div>
+                                        <div class="nav-num text-gray-400 group-hover/item:text-gray-900">06</div>
                                         <div class="flex flex-col justify-center">
-                                            <div class="text-xs font-bold text-gray-800 group-hover/item:text-gray-900 leading-tight mb-0.5">Q版手办概念设计</div>
-                                            <div class="text-[10px] text-gray-500 leading-tight">BOSS Series</div>
+                                            <div class="text-[13px] font-bold text-gray-800 group-hover/item:text-gray-900 leading-tight mb-0.5">Q版手办概念设计</div>
+                                            <div class="text-[11px] text-gray-500 leading-tight">BOSS Series</div>
                                         </div>
                                     </a>
                                     
@@ -1565,78 +1629,78 @@
                             </div>
                             <div class="flex flex-col gap-6">
                                 <div>
-                                    <h4 class="text-[10px] text-gray-500 font-bold uppercase tracking-widest mb-4 flex items-center gap-2 border-b border-gray-100 pb-2">
+                                    <h4 class="text-[11px] text-gray-500 font-bold uppercase tracking-widest mb-4 flex items-center gap-2 border-b border-gray-100 pb-2">
                                         <span class="w-1.5 h-1.5 bg-gray-300 rounded-full"></span>AI 模型探索
                                     </h4>
                                     <div class="flex flex-col gap-1">
                                         <a href="#proj-07" data-page="portfolio" data-target="proj-07" class="flex items-center gap-3 p-2 -mx-2 rounded-xl hover:bg-gray-100 transition-colors cursor-pointer group/item">
-                                            <div class="w-8 h-8 flex items-center justify-center shrink-0 text-gray-400 group-hover/item:text-gray-900 font-black text-sm md:text-base transition-colors">07</div>
+                                            <div class="nav-num text-gray-400 group-hover/item:text-gray-900">07</div>
                                             <div class="flex flex-col justify-center">
-                                                <div class="text-xs font-bold text-gray-800 group-hover/item:text-gray-900 leading-tight mb-0.5">专属 LoRA 模型炼制</div>
-                                                <div class="text-[10px] text-gray-500 leading-tight">底层控制与风格克隆</div>
+                                                <div class="text-[13px] font-bold text-gray-800 group-hover/item:text-gray-900 leading-tight mb-0.5">专属 LoRA 模型炼制</div>
+                                                <div class="text-[11px] text-gray-500 leading-tight">底层控制与风格克隆</div>
                                             </div>
                                         </a>
                                         <a href="#proj-08" data-page="portfolio" data-target="proj-08" class="flex items-center gap-3 p-2 -mx-2 rounded-xl hover:bg-gray-100 transition-colors cursor-pointer group/item">
-                                            <div class="w-8 h-8 flex items-center justify-center shrink-0 text-gray-400 group-hover/item:text-gray-900 font-black text-sm md:text-base transition-colors">08</div>
+                                            <div class="nav-num text-gray-400 group-hover/item:text-gray-900">08</div>
                                             <div class="flex flex-col justify-center">
-                                                <div class="text-xs font-bold text-gray-800 group-hover/item:text-gray-900 leading-tight mb-0.5">互动粒子视觉实验</div>
-                                                <div class="text-[10px] text-gray-500 leading-tight">AI Studio 交互代码生成</div>
+                                                <div class="text-[13px] font-bold text-gray-800 group-hover/item:text-gray-900 leading-tight mb-0.5">互动粒子视觉实验</div>
+                                                <div class="text-[11px] text-gray-500 leading-tight">AI Studio 交互代码生成</div>
                                             </div>
                                         </a>
                                     </div>
                                 </div>
                                 <div>
-                                    <h4 class="text-[10px] text-gray-500 font-bold uppercase tracking-widest mb-4 flex items-center gap-2 border-b border-gray-100 pb-2">
+                                    <h4 class="text-[11px] text-gray-500 font-bold uppercase tracking-widest mb-4 flex items-center gap-2 border-b border-gray-100 pb-2">
                                         <span class="w-1.5 h-1.5 bg-gray-300 rounded-full"></span>UI / Product
                                     </h4>
                                     <div class="flex flex-col gap-1">
                                         <a href="#proj-ui-01" data-page="portfolio" data-target="proj-ui-01" class="flex items-center gap-3 p-2 -mx-2 rounded-xl hover:bg-gray-100 transition-colors cursor-pointer group/item">
-                                            <div class="w-8 h-8 flex items-center justify-center shrink-0 text-gray-400 group-hover/item:text-gray-900 font-black text-sm md:text-base transition-colors">09</div>
+                                            <div class="nav-num text-gray-400 group-hover/item:text-gray-900">09</div>
                                             <div class="flex flex-col justify-center">
-                                                <div class="text-xs font-bold text-gray-800 group-hover/item:text-gray-900 leading-tight mb-0.5">短剧 App 图标 A/B 测试</div>
-                                                <div class="text-[10px] text-gray-500 leading-tight">上线图标与数据验证</div>
+                                                <div class="text-[13px] font-bold text-gray-800 group-hover/item:text-gray-900 leading-tight mb-0.5">短剧 App 图标 A/B 测试</div>
+                                                <div class="text-[11px] text-gray-500 leading-tight">上线图标与数据验证</div>
                                             </div>
                                         </a>
                                         <a href="#proj-ui-02" data-page="portfolio" data-target="proj-ui-02" class="flex items-center gap-3 p-2 -mx-2 rounded-xl hover:bg-gray-100 transition-colors cursor-pointer group/item">
-                                            <div class="w-8 h-8 flex items-center justify-center shrink-0 text-gray-400 group-hover/item:text-gray-900 font-black text-sm md:text-base transition-colors">10</div>
+                                            <div class="nav-num text-gray-400 group-hover/item:text-gray-900">10</div>
                                             <div class="flex flex-col justify-center">
-                                                <div class="text-xs font-bold text-gray-800 group-hover/item:text-gray-900 leading-tight mb-0.5">Veyra 股票研究应用</div>
-                                                <div class="text-[10px] text-gray-500 leading-tight">桌面产品设计 · 开发中</div>
+                                                <div class="text-[13px] font-bold text-gray-800 group-hover/item:text-gray-900 leading-tight mb-0.5">Veyra 股票研究应用</div>
+                                                <div class="text-[11px] text-gray-500 leading-tight">桌面产品设计 · 开发中</div>
                                             </div>
                                         </a>
                                         <a href="#proj-ui-03" data-page="portfolio" data-target="proj-ui-03" class="flex items-center gap-3 p-2 -mx-2 rounded-xl hover:bg-gray-100 transition-colors cursor-pointer group/item">
-                                            <div class="w-8 h-8 flex items-center justify-center shrink-0 text-gray-400 group-hover/item:text-gray-900 font-black text-sm md:text-base transition-colors">11</div>
+                                            <div class="nav-num text-gray-400 group-hover/item:text-gray-900">11</div>
                                             <div class="flex flex-col justify-center">
-                                                <div class="text-xs font-bold text-gray-800 group-hover/item:text-gray-900 leading-tight mb-0.5">Lumina AIGC 工作台</div>
-                                                <div class="text-[10px] text-gray-500 leading-tight">AI Studio 独立开发</div>
+                                                <div class="text-[13px] font-bold text-gray-800 group-hover/item:text-gray-900 leading-tight mb-0.5">Lumina AIGC 工作台</div>
+                                                <div class="text-[11px] text-gray-500 leading-tight">AI Studio 独立开发</div>
                                             </div>
                                         </a>
                                     </div>
                                 </div>
                                 <div>
-                                    <h4 class="text-[10px] text-gray-500 font-bold uppercase tracking-widest mb-4 flex items-center gap-2 border-b border-gray-100 pb-2">
+                                    <h4 class="text-[11px] text-gray-500 font-bold uppercase tracking-widest mb-4 flex items-center gap-2 border-b border-gray-100 pb-2">
                                         <span class="w-1.5 h-1.5 bg-gray-300 rounded-full"></span>传统美学落地
                                     </h4>
                                     <div class="flex flex-col gap-1">
                                         <a href="#proj-09" data-page="portfolio" data-target="proj-09" class="flex items-center gap-3 p-2 -mx-2 rounded-xl hover:bg-gray-100 transition-colors cursor-pointer group/item">
-                                            <div class="w-8 h-8 flex items-center justify-center shrink-0 text-gray-400 group-hover/item:text-gray-900 font-black text-sm md:text-base transition-colors">12</div>
+                                            <div class="nav-num text-gray-400 group-hover/item:text-gray-900">12</div>
                                             <div class="flex flex-col justify-center">
-                                                <div class="text-xs font-bold text-gray-800 group-hover/item:text-gray-900 leading-tight mb-0.5">游戏：欧美卡通风格 RPG</div>
-                                                <div class="text-[10px] text-gray-500 leading-tight">游戏地图关卡及建筑设计</div>
+                                                <div class="text-[13px] font-bold text-gray-800 group-hover/item:text-gray-900 leading-tight mb-0.5">游戏：欧美卡通风格 RPG</div>
+                                                <div class="text-[11px] text-gray-500 leading-tight">游戏地图关卡及建筑设计</div>
                                             </div>
                                         </a>
                                         <a href="#proj-10" data-page="portfolio" data-target="proj-10" class="flex items-center gap-3 p-2 -mx-2 rounded-xl hover:bg-gray-100 transition-colors cursor-pointer group/item">
-                                            <div class="w-8 h-8 flex items-center justify-center shrink-0 text-gray-400 group-hover/item:text-gray-900 font-black text-sm md:text-base transition-colors">13</div>
+                                            <div class="nav-num text-gray-400 group-hover/item:text-gray-900">13</div>
                                             <div class="flex flex-col justify-center">
-                                                <div class="text-xs font-bold text-gray-800 group-hover/item:text-gray-900 leading-tight mb-0.5">游戏：女性向恋爱换装</div>
-                                                <div class="text-[10px] text-gray-500 leading-tight">游戏场景及loading图绘制</div>
+                                                <div class="text-[13px] font-bold text-gray-800 group-hover/item:text-gray-900 leading-tight mb-0.5">游戏：女性向恋爱换装</div>
+                                                <div class="text-[11px] text-gray-500 leading-tight">游戏场景及loading图绘制</div>
                                             </div>
                                         </a>
                                         <a href="#proj-11" data-page="portfolio" data-target="proj-11" class="flex items-center gap-3 p-2 -mx-2 rounded-xl hover:bg-gray-100 transition-colors cursor-pointer group/item">
-                                            <div class="w-8 h-8 flex items-center justify-center shrink-0 text-gray-400 group-hover/item:text-gray-900 font-black text-sm md:text-base transition-colors">14</div>
+                                            <div class="nav-num text-gray-400 group-hover/item:text-gray-900">14</div>
                                             <div class="flex flex-col justify-center">
-                                                <div class="text-xs font-bold text-gray-800 group-hover/item:text-gray-900 leading-tight mb-0.5">日本动画场景美术</div>
-                                                <div class="text-[10px] text-gray-500 leading-tight">场景原画&手办建模</div>
+                                                <div class="text-[13px] font-bold text-gray-800 group-hover/item:text-gray-900 leading-tight mb-0.5">日本动画场景美术</div>
+                                                <div class="text-[11px] text-gray-500 leading-tight">场景原画&手办建模</div>
                                             </div>
                                         </a>
                                     </div>
@@ -1666,65 +1730,65 @@
                     <div class="portfolio-nav-menu absolute top-full left-1/2 -translate-x-1/2 pt-4 invisible group-hover:visible pointer-events-none group-hover:pointer-events-auto w-[680px] hidden md:block">
                         <div class="portfolio-nav-panel border rounded-2xl shadow-[0_20px_60px_rgba(0,0,0,0.8)] p-6 grid grid-cols-2 gap-8 text-left font-inter">
                             <div>
-                                <h4 class="text-[10px] text-gray-500 font-bold uppercase tracking-widest mb-4 flex items-center gap-2 border-b border-white/10 pb-2">
+                                <h4 class="text-[11px] text-gray-500 font-bold uppercase tracking-widest mb-4 flex items-center gap-2 border-b border-white/10 pb-2">
                                     <span class="w-1.5 h-1.5 bg-gray-500 rounded-full"></span>AIGC 工业化管线与商业交付
                                 </h4>
                                 <div class="flex flex-col gap-1">
                                     
                                     <!-- 企划 I (Dark) -->
-                                    <div class="text-[10px] text-gray-500 font-bold tracking-widest mt-1 mb-1 px-2 flex items-center">
+                                    <div class="text-[11px] text-gray-500 font-bold tracking-widest mt-1 mb-1 px-2 flex items-center">
                                         <span class="opacity-40 mr-1">— ✦</span> 企划 I：PAPARAZZI MV 全案 <span class="opacity-40 ml-1">—</span>
                                     </div>
                                     <a href="#proj-01" data-page="portfolio" data-target="proj-01" class="flex items-center gap-3 p-2 -mx-2 rounded-xl hover:bg-white/5 transition-colors cursor-pointer group/item">
-                                        <div class="w-8 h-8 flex items-center justify-center shrink-0 text-gray-500 group-hover/item:text-white font-black text-sm md:text-base transition-colors">01</div>
+                                        <div class="nav-num text-gray-500 group-hover/item:text-white">01</div>
                                         <div class="flex flex-col justify-center">
-                                            <div class="text-xs font-bold text-gray-200 group-hover/item:text-white leading-tight mb-0.5">MV场景概念设计</div>
-                                            <div class="text-[10px] text-gray-500 leading-tight">If the police arrive</div>
+                                            <div class="text-[13px] font-bold text-gray-200 group-hover/item:text-white leading-tight mb-0.5">MV场景概念设计</div>
+                                            <div class="text-[11px] text-gray-500 leading-tight">If the police arrive</div>
                                         </div>
                                     </a>
                                     <a href="#proj-02" data-page="portfolio" data-target="proj-02" class="flex items-center gap-3 p-2 -mx-2 rounded-xl hover:bg-white/5 transition-colors cursor-pointer group/item">
-                                        <div class="w-8 h-8 flex items-center justify-center shrink-0 text-gray-500 group-hover/item:text-white font-black text-sm md:text-base transition-colors">02</div>
+                                        <div class="nav-num text-gray-500 group-hover/item:text-white">02</div>
                                         <div class="flex flex-col justify-center">
-                                            <div class="text-xs font-bold text-gray-200 group-hover/item:text-white leading-tight mb-0.5">K-POP AIMV 宣发</div>
-                                            <div class="text-[10px] text-gray-500 leading-tight">暗黑天使电影时尚研究</div>
+                                            <div class="text-[13px] font-bold text-gray-200 group-hover/item:text-white leading-tight mb-0.5">K-POP AIMV 宣发</div>
+                                            <div class="text-[11px] text-gray-500 leading-tight">暗黑天使电影时尚研究</div>
                                         </div>
                                     </a>
                                     <a href="#proj-03" data-page="portfolio" data-target="proj-03" class="flex items-center gap-3 p-2 -mx-2 rounded-xl hover:bg-white/5 transition-colors cursor-pointer group/item">
-                                        <div class="w-8 h-8 flex items-center justify-center shrink-0 text-gray-500 group-hover/item:text-white font-black text-sm md:text-base transition-colors">03</div>
+                                        <div class="nav-num text-gray-500 group-hover/item:text-white">03</div>
                                         <div class="flex flex-col justify-center">
-                                            <div class="text-xs font-bold text-gray-200 group-hover/item:text-white leading-tight mb-0.5">MV海外预热贴片广告</div>
-                                            <div class="text-[10px] text-gray-500 leading-tight">冷静系列投流广告</div>
+                                            <div class="text-[13px] font-bold text-gray-200 group-hover/item:text-white leading-tight mb-0.5">MV海外预热贴片广告</div>
+                                            <div class="text-[11px] text-gray-500 leading-tight">冷静系列投流广告</div>
                                         </div>
                                     </a>
 
                                     <!-- 企划 II (Dark) -->
-                                    <div class="text-[10px] text-gray-500 font-bold tracking-widest mt-3 mb-1 px-2 flex items-center">
+                                    <div class="text-[11px] text-gray-500 font-bold tracking-widest mt-3 mb-1 px-2 flex items-center">
                                         <span class="opacity-40 mr-1">— ✦</span> 企划 II：ADAM 音乐节视觉 <span class="opacity-40 ml-1">—</span>
                                     </div>
                                     <a href="#proj-04" data-page="portfolio" data-target="proj-04" class="flex items-center gap-3 p-2 -mx-2 rounded-xl hover:bg-white/5 transition-colors cursor-pointer group/item">
-                                        <div class="w-8 h-8 flex items-center justify-center shrink-0 text-gray-500 group-hover/item:text-white font-black text-sm md:text-base transition-colors">04</div>
+                                        <div class="nav-num text-gray-500 group-hover/item:text-white">04</div>
                                         <div class="flex flex-col justify-center">
-                                            <div class="text-xs font-bold text-gray-200 group-hover/item:text-white leading-tight mb-0.5">K-Pop 舞台视效设计</div>
-                                            <div class="text-[10px] text-gray-500 leading-tight">仿生人概念设计</div>
+                                            <div class="text-[13px] font-bold text-gray-200 group-hover/item:text-white leading-tight mb-0.5">K-Pop 舞台视效设计</div>
+                                            <div class="text-[11px] text-gray-500 leading-tight">仿生人概念设计</div>
                                         </div>
                                     </a>
                                     <a href="#proj-05" data-page="portfolio" data-target="proj-05" class="flex items-center gap-3 p-2 -mx-2 rounded-xl hover:bg-white/5 transition-colors cursor-pointer group/item">
-                                        <div class="w-8 h-8 flex items-center justify-center shrink-0 text-gray-500 group-hover/item:text-white font-black text-sm md:text-base transition-colors">05</div>
+                                        <div class="nav-num text-gray-500 group-hover/item:text-white">05</div>
                                         <div class="flex flex-col justify-center">
-                                            <div class="text-xs font-bold text-gray-200 group-hover/item:text-white leading-tight mb-0.5">音乐节海报：数字生命</div>
-                                            <div class="text-[10px] text-gray-500 leading-tight">ADAM 音乐节海报设计</div>
+                                            <div class="text-[13px] font-bold text-gray-200 group-hover/item:text-white leading-tight mb-0.5">音乐节海报：数字生命</div>
+                                            <div class="text-[11px] text-gray-500 leading-tight">ADAM 音乐节海报设计</div>
                                         </div>
                                     </a>
 
                                     <!-- 企划 III (Dark) -->
-                                    <div class="text-[10px] text-gray-500 font-bold tracking-widest mt-3 mb-1 px-2 flex items-center">
+                                    <div class="text-[11px] text-gray-500 font-bold tracking-widest mt-3 mb-1 px-2 flex items-center">
                                         <span class="opacity-40 mr-1">— ✦</span> 企划 III：BOSS 手办开发 <span class="opacity-40 ml-1">—</span>
                                     </div>
                                     <a href="#proj-06" data-page="portfolio" data-target="proj-06" class="flex items-center gap-3 p-2 -mx-2 rounded-xl hover:bg-white/5 transition-colors cursor-pointer group/item">
-                                        <div class="w-8 h-8 flex items-center justify-center shrink-0 text-gray-500 group-hover/item:text-white font-black text-sm md:text-base transition-colors">06</div>
+                                        <div class="nav-num text-gray-500 group-hover/item:text-white">06</div>
                                         <div class="flex flex-col justify-center">
-                                            <div class="text-xs font-bold text-gray-200 group-hover/item:text-white leading-tight mb-0.5">Q版手办概念设计</div>
-                                            <div class="text-[10px] text-gray-500 leading-tight">BOSS Series</div>
+                                            <div class="text-[13px] font-bold text-gray-200 group-hover/item:text-white leading-tight mb-0.5">Q版手办概念设计</div>
+                                            <div class="text-[11px] text-gray-500 leading-tight">BOSS Series</div>
                                         </div>
                                     </a>
 
@@ -1732,78 +1796,78 @@
                             </div>
                             <div class="flex flex-col gap-6">
                                 <div>
-                                    <h4 class="text-[10px] text-gray-500 font-bold uppercase tracking-widest mb-4 flex items-center gap-2 border-b border-white/10 pb-2">
+                                    <h4 class="text-[11px] text-gray-500 font-bold uppercase tracking-widest mb-4 flex items-center gap-2 border-b border-white/10 pb-2">
                                         <span class="w-1.5 h-1.5 bg-gray-500 rounded-full"></span>AI 模型探索
                                     </h4>
                                     <div class="flex flex-col gap-1">
                                         <a href="#proj-07" data-page="portfolio" data-target="proj-07" class="flex items-center gap-3 p-2 -mx-2 rounded-xl hover:bg-white/5 transition-colors cursor-pointer group/item">
-                                            <div class="w-8 h-8 flex items-center justify-center shrink-0 text-gray-500 group-hover/item:text-white font-black text-sm md:text-base transition-colors">07</div>
+                                            <div class="nav-num text-gray-500 group-hover/item:text-white">07</div>
                                             <div class="flex flex-col justify-center">
-                                                <div class="text-xs font-bold text-gray-200 group-hover/item:text-white leading-tight mb-0.5">专属 LoRA 模型炼制</div>
-                                                <div class="text-[10px] text-gray-500 leading-tight">底层控制与风格克隆</div>
+                                                <div class="text-[13px] font-bold text-gray-200 group-hover/item:text-white leading-tight mb-0.5">专属 LoRA 模型炼制</div>
+                                                <div class="text-[11px] text-gray-500 leading-tight">底层控制与风格克隆</div>
                                             </div>
                                         </a>
                                         <a href="#proj-08" data-page="portfolio" data-target="proj-08" class="flex items-center gap-3 p-2 -mx-2 rounded-xl hover:bg-white/5 transition-colors cursor-pointer group/item">
-                                            <div class="w-8 h-8 flex items-center justify-center shrink-0 text-gray-500 group-hover/item:text-white font-black text-sm md:text-base transition-colors">08</div>
+                                            <div class="nav-num text-gray-500 group-hover/item:text-white">08</div>
                                             <div class="flex flex-col justify-center">
-                                                <div class="text-xs font-bold text-gray-200 group-hover/item:text-white leading-tight mb-0.5">互动粒子视觉实验</div>
-                                                <div class="text-[10px] text-gray-500 leading-tight">AI Studio 交互代码生成</div>
+                                                <div class="text-[13px] font-bold text-gray-200 group-hover/item:text-white leading-tight mb-0.5">互动粒子视觉实验</div>
+                                                <div class="text-[11px] text-gray-500 leading-tight">AI Studio 交互代码生成</div>
                                             </div>
                                         </a>
                                     </div>
                                 </div>
                                 <div>
-                                    <h4 class="text-[10px] text-gray-500 font-bold uppercase tracking-widest mb-4 flex items-center gap-2 border-b border-white/10 pb-2">
+                                    <h4 class="text-[11px] text-gray-500 font-bold uppercase tracking-widest mb-4 flex items-center gap-2 border-b border-white/10 pb-2">
                                         <span class="w-1.5 h-1.5 bg-gray-500 rounded-full"></span>UI / Product
                                     </h4>
                                     <div class="flex flex-col gap-1">
                                         <a href="#proj-ui-01" data-page="portfolio" data-target="proj-ui-01" class="flex items-center gap-3 p-2 -mx-2 rounded-xl hover:bg-white/5 transition-colors cursor-pointer group/item">
-                                            <div class="w-8 h-8 flex items-center justify-center shrink-0 text-gray-500 group-hover/item:text-white font-black text-sm md:text-base transition-colors">09</div>
+                                            <div class="nav-num text-gray-500 group-hover/item:text-white">09</div>
                                             <div class="flex flex-col justify-center">
-                                                <div class="text-xs font-bold text-gray-200 group-hover/item:text-white leading-tight mb-0.5">短剧 App 图标 A/B 测试</div>
-                                                <div class="text-[10px] text-gray-500 leading-tight">上线图标与数据验证</div>
+                                                <div class="text-[13px] font-bold text-gray-200 group-hover/item:text-white leading-tight mb-0.5">短剧 App 图标 A/B 测试</div>
+                                                <div class="text-[11px] text-gray-500 leading-tight">上线图标与数据验证</div>
                                             </div>
                                         </a>
                                         <a href="#proj-ui-02" data-page="portfolio" data-target="proj-ui-02" class="flex items-center gap-3 p-2 -mx-2 rounded-xl hover:bg-white/5 transition-colors cursor-pointer group/item">
-                                            <div class="w-8 h-8 flex items-center justify-center shrink-0 text-gray-500 group-hover/item:text-white font-black text-sm md:text-base transition-colors">10</div>
+                                            <div class="nav-num text-gray-500 group-hover/item:text-white">10</div>
                                             <div class="flex flex-col justify-center">
-                                                <div class="text-xs font-bold text-gray-200 group-hover/item:text-white leading-tight mb-0.5">Veyra 股票研究应用</div>
-                                                <div class="text-[10px] text-gray-500 leading-tight">桌面产品设计 · 开发中</div>
+                                                <div class="text-[13px] font-bold text-gray-200 group-hover/item:text-white leading-tight mb-0.5">Veyra 股票研究应用</div>
+                                                <div class="text-[11px] text-gray-500 leading-tight">桌面产品设计 · 开发中</div>
                                             </div>
                                         </a>
                                         <a href="#proj-ui-03" data-page="portfolio" data-target="proj-ui-03" class="flex items-center gap-3 p-2 -mx-2 rounded-xl hover:bg-white/5 transition-colors cursor-pointer group/item">
-                                            <div class="w-8 h-8 flex items-center justify-center shrink-0 text-gray-500 group-hover/item:text-white font-black text-sm md:text-base transition-colors">11</div>
+                                            <div class="nav-num text-gray-500 group-hover/item:text-white">11</div>
                                             <div class="flex flex-col justify-center">
-                                                <div class="text-xs font-bold text-gray-200 group-hover/item:text-white leading-tight mb-0.5">Lumina AIGC 工作台</div>
-                                                <div class="text-[10px] text-gray-500 leading-tight">AI Studio 独立开发</div>
+                                                <div class="text-[13px] font-bold text-gray-200 group-hover/item:text-white leading-tight mb-0.5">Lumina AIGC 工作台</div>
+                                                <div class="text-[11px] text-gray-500 leading-tight">AI Studio 独立开发</div>
                                             </div>
                                         </a>
                                     </div>
                                 </div>
                                 <div>
-                                    <h4 class="text-[10px] text-gray-500 font-bold uppercase tracking-widest mb-4 flex items-center gap-2 border-b border-white/10 pb-2">
+                                    <h4 class="text-[11px] text-gray-500 font-bold uppercase tracking-widest mb-4 flex items-center gap-2 border-b border-white/10 pb-2">
                                         <span class="w-1.5 h-1.5 bg-gray-500 rounded-full"></span>传统美学落地
                                     </h4>
                                     <div class="flex flex-col gap-1">
                                         <a href="#proj-09" data-page="portfolio" data-target="proj-09" class="flex items-center gap-3 p-2 -mx-2 rounded-xl hover:bg-white/5 transition-colors cursor-pointer group/item">
-                                            <div class="w-8 h-8 flex items-center justify-center shrink-0 text-gray-500 group-hover/item:text-white font-black text-sm md:text-base transition-colors">12</div>
+                                            <div class="nav-num text-gray-500 group-hover/item:text-white">12</div>
                                             <div class="flex flex-col justify-center">
-                                                <div class="text-xs font-bold text-gray-200 group-hover/item:text-white leading-tight mb-0.5">游戏：欧美卡通风格 RPG</div>
-                                                <div class="text-[10px] text-gray-500 leading-tight">游戏地图关卡及建筑设计</div>
+                                                <div class="text-[13px] font-bold text-gray-200 group-hover/item:text-white leading-tight mb-0.5">游戏：欧美卡通风格 RPG</div>
+                                                <div class="text-[11px] text-gray-500 leading-tight">游戏地图关卡及建筑设计</div>
                                             </div>
                                         </a>
                                         <a href="#proj-10" data-page="portfolio" data-target="proj-10" class="flex items-center gap-3 p-2 -mx-2 rounded-xl hover:bg-white/5 transition-colors cursor-pointer group/item">
-                                            <div class="w-8 h-8 flex items-center justify-center shrink-0 text-gray-500 group-hover/item:text-white font-black text-sm md:text-base transition-colors">13</div>
+                                            <div class="nav-num text-gray-500 group-hover/item:text-white">13</div>
                                             <div class="flex flex-col justify-center">
-                                                <div class="text-xs font-bold text-gray-200 group-hover/item:text-white leading-tight mb-0.5">游戏：女性向恋爱换装</div>
-                                                <div class="text-[10px] text-gray-500 leading-tight">游戏场景及loading图绘制</div>
+                                                <div class="text-[13px] font-bold text-gray-200 group-hover/item:text-white leading-tight mb-0.5">游戏：女性向恋爱换装</div>
+                                                <div class="text-[11px] text-gray-500 leading-tight">游戏场景及loading图绘制</div>
                                             </div>
                                         </a>
                                         <a href="#proj-11" data-page="portfolio" data-target="proj-11" class="flex items-center gap-3 p-2 -mx-2 rounded-xl hover:bg-white/5 transition-colors cursor-pointer group/item">
-                                            <div class="w-8 h-8 flex items-center justify-center shrink-0 text-gray-500 group-hover/item:text-white font-black text-sm md:text-base transition-colors">14</div>
+                                            <div class="nav-num text-gray-500 group-hover/item:text-white">14</div>
                                             <div class="flex flex-col justify-center">
-                                                <div class="text-xs font-bold text-gray-200 group-hover/item:text-white leading-tight mb-0.5">日本动画场景美术</div>
-                                                <div class="text-[10px] text-gray-500 leading-tight">场景原画&手办建模</div>
+                                                <div class="text-[13px] font-bold text-gray-200 group-hover/item:text-white leading-tight mb-0.5">日本动画场景美术</div>
+                                                <div class="text-[11px] text-gray-500 leading-tight">场景原画&手办建模</div>
                                             </div>
                                         </a>
                                     </div>
@@ -1856,7 +1920,7 @@
                 <div class="hero-robot-glow" aria-hidden="true"></div>
                 <div class="hero-robot-core" aria-hidden="true"></div>
                 <div class="hero-cover" aria-hidden="true"><div class="hero-cover__box">
-                    <p class="hero-dateline"><span>Vol.01 · No.2026</span><span>Portfolio Edition</span><span>Dec 2026</span></p>
+                    <p class="hero-dateline"><span>Selected Works</span><span>Portfolio Edition</span><span>Edition 2026|2027</span></p>
                     <img class="hero-wordmark" data-ripple-clear src="assets/hero-wordmark.png" alt="" fetchpriority="high" decoding="async">
                     <p class="hero-headline hero-headline--by"><span data-ripple-clear data-ripple-bridge>DESIGNED BY YVONNE XIA</span></p>
                     <p class="hero-headline hero-headline--chapters">
@@ -1865,6 +1929,11 @@
                         <span data-ripple-clear>UI / PRODUCT</span>
                         <span data-ripple-clear>VISUAL ART</span>
                     </p>
+                    <!-- 一句定位（2026-12-16 用户定 1a）：岗位名用标题字体缩小，下面一行等宽小字 -->
+                    <div class="hero-tagline">
+                        <p class="hero-tagline__big"><span data-ripple-clear>AI VISUAL DESIGNER</span></p>
+                        <p class="hero-tagline__small"><span data-ripple-clear>From concept art to production-ready AI pipelines</span></p>
+                    </div>
                 </div></div>
                 <!-- 同一组章节标题的可点击层：透明文字盖在最上面（机器人会吃掉鼠标事件） -->
                 <div class="hero-cover-links">
@@ -2044,7 +2113,7 @@
                     </div>
                     
                     <div class="text-center mt-6">
-                        <p class="text-[10px] text-purple-900/40 tracking-[0.3em] font-medium uppercase mix-blend-multiply">A Journey Through Time</p>
+                        <p class="text-[11px] text-purple-900/40 tracking-[0.3em] font-medium uppercase mix-blend-multiply">A Journey Through Time</p>
                     </div>
                 </div>
             </section>
@@ -2068,7 +2137,7 @@
 
                 <!-- Project 01 -->
                 <div id="proj-01" class="max-w-[1440px] mx-auto px-6 md:px-12 mb-40 relative">
-                    <div class="absolute -top-20 md:-top-32 -left-4 md:-left-12 text-[10rem] md:text-[18rem] font-black text-white/5 select-none pointer-events-none z-0 font-sans leading-none">01</div>
+                    <div class="proj-num proj-num--left select-none pointer-events-none">01</div>
                     <div class="mb-10 md:mb-12 relative z-10">
                         <h3 class="proj-title">Concept Design for the Music Video “If the Police Arrive”</h3>
                         <p class="proj-title-cn">《If the police arrive》MV场景概念设计</p>
@@ -2076,7 +2145,7 @@
                             <span>Volumetric Moonlight</span> <span>/</span> <span>Cyber-Noir</span> <span>/</span> <span>Human-in-the-loop</span>
                         </div>
                         <dl class="mt-8 grid grid-cols-3 gap-4 md:gap-8 max-w-[44rem] border-t border-white/10 pt-6">
-                            <div><dt class="text-[11px] md:text-xs text-gray-500 tracking-widest uppercase">前期视觉过稿</dt><dd class="mt-1 text-2xl md:text-4xl font-black text-white">2<span class="text-sm md:text-base font-bold ml-1">周</span></dd><dd class="mt-1 text-[11px] md:text-xs text-gray-400">传统周期 1.5–2 个月</dd></div>
+                            <div><dt class="text-[11px] md:text-xs text-gray-500 tracking-widest uppercase">前期视觉过稿</dt><dd class="mt-1 text-2xl md:text-4xl font-black text-white">2<span class="text-sm md:text-base font-bold ml-1">周</span></dd><dd class="mt-1 text-[11px] md:text-xs text-gray-400">传统周期 <span class="whitespace-nowrap">1.5–2 个月</span></dd></div>
                             <div><dt class="text-[11px] md:text-xs text-gray-500 tracking-widest uppercase">高保真方案</dt><dd class="mt-1 text-2xl md:text-4xl font-black text-white">10+<span class="text-sm md:text-base font-bold ml-1">版</span></dd><dd class="mt-1 text-[11px] md:text-xs text-gray-400">AIGC 管线推演</dd></div>
                             <div><dt class="text-[11px] md:text-xs text-gray-500 tracking-widest uppercase">最终落地</dt><dd class="mt-1 text-2xl md:text-4xl font-black text-white">1<span class="text-sm md:text-base font-bold ml-1">版</span></dd><dd class="mt-1 text-[11px] md:text-xs text-gray-400">两版进入终选</dd></div>
                         </dl>
@@ -2138,7 +2207,7 @@
 
                 <!-- Project 02 -->
                 <div id="proj-02" class="max-w-[1440px] mx-auto px-6 md:px-12 relative mb-40">
-                    <div class="absolute -top-20 md:-top-32 right-0 md:-right-12 text-[10rem] md:text-[18rem] font-black text-white/5 select-none pointer-events-none z-0 font-sans leading-none">02</div>
+                    <div class="proj-num proj-num--right select-none pointer-events-none">02</div>
                     <div class="relative z-10">
                         <div class="mb-12">
                             <h3 class="proj-title">Dark Angel — Cinematic Fashion Study</h3>
@@ -2238,7 +2307,7 @@
 
                 <!-- Project 03 -->
                 <div id="proj-03" class="max-w-[1440px] mx-auto px-6 md:px-12 relative mb-40">
-                    <div class="absolute -top-20 md:-top-32 -left-4 md:-left-12 text-[10rem] md:text-[18rem] font-black text-white/5 select-none pointer-events-none z-0 font-sans leading-none">03</div>
+                    <div class="proj-num proj-num--left select-none pointer-events-none">03</div>
                     <div class="relative z-10">
                         <div class="mb-12">
                             <h3 class="proj-title">The Stoic Series — Emotional Resilience in AIGC Storytelling</h3>
@@ -2333,7 +2402,7 @@
                                             <div class="bg-[#151515] p-6 flex flex-col justify-center relative overflow-hidden">
                                                 <p class="text-[10px] text-gray-500 uppercase tracking-[0.2em] mb-2 font-semibold">Click-Through Rate</p>
                                                 <div class="flex items-baseline gap-1 mb-1">
-                                                    <span class="speeding-lens" data-speeding-wrap="ctr" style="filter: url(#speeding-metric-ctr)"><span class="speeding-metric text-4xl md:text-5xl font-black tracking-tighter" data-speeding-value="215" data-speeding-prefix="+" data-speeding-filter="ctr" aria-label="+215">+215</span></span>
+                                                    <span class="speeding-lens" data-speeding-wrap="ctr" style="filter: url(#speeding-metric-ctr)"><span class="speeding-metric text-2xl md:text-4xl font-black" data-speeding-value="215" data-speeding-prefix="+" data-speeding-filter="ctr" aria-label="+215">+215</span></span>
                                                     <span class="text-xl text-gray-600 font-medium">%</span>
                                                 </div>
                                                 <p class="text-[10px] md:text-[11px] text-gray-500 mt-1">点击率高于常规偶像素材</p>
@@ -2341,7 +2410,7 @@
                                             <div class="bg-[#151515] p-6 flex flex-col justify-center relative overflow-hidden">
                                                 <p class="text-[10px] text-gray-500 uppercase tracking-[0.2em] mb-2 font-semibold">5s Skip Rate</p>
                                                 <div class="flex items-baseline gap-1 mb-1">
-                                                    <span class="speeding-lens" data-speeding-wrap="skip" style="filter: url(#speeding-metric-skip)"><span class="speeding-metric text-4xl md:text-5xl font-black tracking-tighter" data-speeding-value="35" data-speeding-prefix="-" data-speeding-filter="skip" aria-label="-35">-35</span></span>
+                                                    <span class="speeding-lens" data-speeding-wrap="skip" style="filter: url(#speeding-metric-skip)"><span class="speeding-metric text-2xl md:text-4xl font-black" data-speeding-value="35" data-speeding-prefix="-" data-speeding-filter="skip" aria-label="-35">-35</span></span>
                                                     <span class="text-xl text-gray-600 font-medium">%</span>
                                                 </div>
                                                 <p class="text-[10px] md:text-[11px] text-gray-500 mt-1">强效视觉 Hook 降低前 5 秒跳过率</p>
@@ -2365,7 +2434,7 @@
 
                 <!-- Project 04 -->
                 <div id="proj-04" class="max-w-[1440px] mx-auto px-6 md:px-12 mb-40 relative">
-                    <div class="absolute -top-20 md:-top-32 right-0 md:-right-12 text-[10rem] md:text-[18rem] font-black text-white/5 select-none pointer-events-none z-0 font-sans leading-none">04</div>
+                    <div class="proj-num proj-num--right select-none pointer-events-none">04</div>
                     <div class="relative z-10">
                         <div class="mb-12">
                             <h3 class="proj-title">Cyber-Ethereal Stage Visual & Android Concept</h3>
@@ -2439,7 +2508,7 @@
 
                 <!-- Project 05 -->
                 <div id="proj-05" class="max-w-[1440px] mx-auto px-6 md:px-12 mb-40 relative">
-                    <div class="absolute -top-20 md:-top-32 -left-4 md:-left-12 text-[10rem] md:text-[18rem] font-black text-white/5 select-none pointer-events-none z-0 font-sans leading-none">05</div>
+                    <div class="proj-num proj-num--left select-none pointer-events-none">05</div>
                     <div class="relative z-10">
                         <div class="mb-12">
                             <h3 class="proj-title">ADAM Music Festival Poster Design</h3>
@@ -2500,7 +2569,7 @@
 
                 <!-- Project 06 -->
                 <div id="proj-06" class="max-w-[1440px] mx-auto px-6 md:px-12 relative mb-40">
-                    <div class="absolute -top-20 md:-top-32 right-0 md:-right-12 text-[10rem] md:text-[18rem] font-black text-white/5 select-none pointer-events-none z-0 font-sans leading-none">06</div>
+                    <div class="proj-num proj-num--right select-none pointer-events-none">06</div>
                     <div class="relative z-10">
                         <div class="mb-12">
                             <h3 class="proj-title">K-Pop Q-version Figurines — BOSS Series</h3>
@@ -2539,7 +2608,7 @@
 
                 <!-- Project 07 (LoRA) -->
                 <div id="proj-07" class="max-w-[1440px] mx-auto px-6 md:px-12 relative mb-40">
-                    <div class="absolute -top-20 md:-top-32 -left-4 md:-left-12 text-[10rem] md:text-[18rem] font-black text-white/5 select-none pointer-events-none z-0 font-sans leading-none">07</div>
+                    <div class="proj-num proj-num--left select-none pointer-events-none">07</div>
                     <div class="relative z-10">
                         <div class="mb-12">
                             <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
@@ -2613,7 +2682,7 @@
 
                 <!-- Project 08: 互动粒子圣诞树 -->
                 <div id="proj-08" class="max-w-[1440px] mx-auto px-6 md:px-12 relative mb-40 mt-12">
-                    <div class="absolute -top-20 md:-top-32 right-0 md:-right-12 text-[10rem] md:text-[18rem] font-black text-white/5 select-none pointer-events-none z-0 font-sans leading-none">08</div>
+                    <div class="proj-num proj-num--right select-none pointer-events-none">08</div>
                     <div class="relative z-10">
                         <div class="mb-12">
                             <h3 class="proj-title">Interactive Visual Experiment — Powered by Google AI Studio</h3>
@@ -2663,7 +2732,7 @@
 
                 <!-- UI / Product 01：短剧 App 图标 A/B 测试 -->
                 <div id="proj-ui-01" class="max-w-[1440px] mx-auto px-6 md:px-12 relative mb-40">
-                    <div class="absolute -top-20 md:-top-32 -left-4 md:-left-12 text-[10rem] md:text-[18rem] font-black text-white/5 select-none pointer-events-none z-0 font-sans leading-none">09</div>
+                    <div class="proj-num proj-num--left select-none pointer-events-none">09</div>
                     <div class="relative z-10">
                         <div class="mb-12">
                             <h3 class="proj-title">App Icon Redesign &amp; Store Listing Experiment for a Short-Drama App</h3>
@@ -2772,10 +2841,10 @@
 
                 <!-- UI / Product 02：Veyra -->
                 <div id="proj-ui-02" class="max-w-[1440px] mx-auto px-6 md:px-12 relative mb-40">
-                    <div class="absolute -top-20 md:-top-32 right-0 md:-right-12 text-[10rem] md:text-[18rem] font-black text-white/5 select-none pointer-events-none z-0 font-sans leading-none">10</div>
+                    <div class="proj-num proj-num--right select-none pointer-events-none">10</div>
                     <div class="relative z-10">
                         <div class="mb-12">
-                            <h3 class="proj-title flex flex-wrap items-center gap-3">Veyra, a Local-First Stock Research Desktop App <span class="text-[10px] md:text-xs font-medium tracking-widest uppercase text-purple-300 border border-purple-500/50 px-3 py-1">In Progress</span></h3>
+                            <h3 class="proj-title flex flex-wrap items-center gap-3">Veyra, a Local-First Stock Research Desktop App <span class="text-base leading-none font-bold tracking-widest uppercase text-purple-300 border border-purple-500/50 px-3 py-1">In Progress</span></h3>
                             <p class="proj-title-cn">Veyra：本地优先的 A 股研究桌面应用</p>
                             <div class="flex flex-wrap gap-4 mt-6 text-xs tracking-widest text-purple-400 uppercase font-medium">
                                 <span>Product Design</span> <span>/</span> <span>Desktop UI</span> <span>/</span> <span>AI-Assisted Development</span>
@@ -2842,7 +2911,7 @@
 
                 <!-- UI / Product 03：Lumina AI 创作工作台 -->
                 <div id="proj-ui-03" class="max-w-[1440px] mx-auto px-6 md:px-12 relative mb-40">
-                    <div class="absolute -top-20 md:-top-32 -left-4 md:-left-12 text-[10rem] md:text-[18rem] font-black text-white/5 select-none pointer-events-none z-0 font-sans leading-none">11</div>
+                    <div class="proj-num proj-num--left select-none pointer-events-none">11</div>
                     <div class="relative z-10">
                         <div class="mb-12">
                             <h3 class="proj-title">Lumina, an All-in-One Workspace for AIGC Creators</h3>
@@ -2932,7 +3001,7 @@
 
                 <!-- Project 09 -->
                 <div id="proj-09" class="max-w-[1440px] mx-auto px-6 md:px-12 relative mb-40">
-                    <div class="absolute -top-20 md:-top-32 -left-4 md:-left-12 text-[10rem] md:text-[18rem] font-black text-white/5 select-none pointer-events-none z-0 font-sans leading-none">12</div>
+                    <div class="proj-num proj-num--left select-none pointer-events-none">12</div>
                     <div class="relative z-10">
                         <div class="mb-12">
                             <h3 class="proj-title">The Dark Fairy-Tale Mobile Game “It’s Not a Fairy Tale”</h3>
@@ -2960,7 +3029,7 @@
 
                 <!-- Project 10 -->
                 <div id="proj-10" class="max-w-[1440px] mx-auto px-6 md:px-12 relative mb-40">
-                    <div class="absolute -top-20 md:-top-32 right-0 md:-right-12 text-[10rem] md:text-[18rem] font-black text-white/5 select-none pointer-events-none z-0 font-sans leading-none">13</div>
+                    <div class="proj-num proj-num--right select-none pointer-events-none">13</div>
                     <div class="relative z-10">
                         <div class="mb-12">
                             <h3 class="proj-title">Otome Romance & Dress-up Games</h3>
@@ -2992,7 +3061,7 @@
 
                 <!-- Project 11 -->
                 <div id="proj-11" class="max-w-[1440px] mx-auto px-6 md:px-12 relative mb-40">
-                    <div class="absolute -top-20 md:-top-32 -left-4 md:-left-12 text-[10rem] md:text-[18rem] font-black text-white/5 select-none pointer-events-none z-0 font-sans leading-none">14</div>
+                    <div class="proj-num proj-num--left select-none pointer-events-none">14</div>
                     <div class="relative z-10">
                         <div class="mb-12">
                             <h3 class="proj-title">Japanese Anime Series “Bakemonogatari & Nisemonogatari”</h3>
@@ -3043,9 +3112,9 @@
     </div>
 
     <!-- 底部 Contact -->
-    <footer id="contact" class="w-full bg-black text-white py-20 text-center relative z-40">
-        <h2 class="text-2xl font-bold mb-8">LET'S CONNECT</h2>
-        <p class="text-gray-400 mb-8">Feel free to reach out for collaborations or just say hi.</p>
+    <footer id="contact" class="w-full bg-black text-white px-6 py-20 text-center relative z-40">
+        <h2 class="display-h2 display-h2--contact mb-8">LET'S CONNECT</h2>
+        <p class="text-gray-400 mb-8 text-balance">Feel free to reach out for collaborations or just say hi.</p>
         <div class="flex flex-wrap items-center justify-center gap-6 mt-8">
             <a href="mailto:1246599899@qq.com" class="inline-block border border-white/20 px-8 py-3 rounded-full hover:bg-white hover:text-black transition-all">Send Email / 发邮件</a>
             <button data-lightbox-src="https://res.cloudinary.com/duzkdvaki/image/upload/q_auto/f_auto/v1776008502/wechat_u8xdxm.png" aria-label="打开微信二维码" class="inline-block border border-white/20 px-8 py-3 rounded-full hover:bg-white hover:text-black transition-all cursor-pointer">
@@ -3215,6 +3284,23 @@
             links.forEach(link => link.classList.remove('bg-gray-200/50', 'bg-white/10'));
             let observer;
             let sampleY = 32;
+            // 点击标签后先锁定目标，页面平滑滚动经过别的区块时，当前标签不会一路跳过去；滚动停下或用户自己滚动时解锁
+            let lockedPage = null;
+            let lockTimer;
+            const visible = element => element.getClientRects().length > 0;
+            // 高亮看「正在读的区块」（视口上方 40%），明暗看导航正下方的区块（sampleY）。
+            // 点「关于我」会停在区块上方 100px，用 sampleY 判断高亮会停在上一个标签。
+            const readingSection = () => {
+                const contact = document.getElementById('contact');
+                const page = document.documentElement;
+                if (contact && visible(contact) && page && window.scrollY > 0 && window.scrollY + window.innerHeight >= page.scrollHeight - 2) return contact;
+                const readY = window.innerHeight * .4;
+                return sections.find(element => {
+                    if (!visible(element)) return false;
+                    const rect = element.getBoundingClientRect();
+                    return rect.top <= readY && rect.bottom > readY;
+                });
+            };
 
             const sync = () => {
                 const section = sections.find(element => {
@@ -3231,8 +3317,12 @@
                 dark.classList.toggle('hidden', !isDark);
                 back.dataset.theme = isDark ? 'dark' : 'light';
                 if (meta) meta.setAttribute('content', isDark ? '#000000' : '#ffffff');
+                const reading = readingSection() || section;
+                // 首屏下半段的作品目录（像素盖上来之后）算「作品集」，不算「首页」
+                const inChapters = reading.id === 'work-chapters' || (reading.id === 'home' && isDark);
+                const current = lockedPage || (inChapters ? 'portfolio' : reading.id);
                 links.forEach(link => {
-                    const active = link.dataset.page === (section.id === 'work-chapters' ? 'portfolio' : section.id);
+                    const active = link.dataset.page === current;
                     if (active) link.setAttribute('aria-current', 'location');
                     else link.removeAttribute('aria-current');
                     // 当前页的配色交给 CSS（#nav-light / #nav-dark 各自的 [aria-current] 规则）。
@@ -3247,6 +3337,28 @@
                 }
             };
             window.syncNavigationTheme = sync;
+            const unlock = () => {
+                if (!lockedPage) return;
+                clearTimeout(lockTimer);
+                lockedPage = null;
+                sync();
+            };
+            window.lockNavigationTab = page => {
+                lockedPage = page;
+                clearTimeout(lockTimer);
+                lockTimer = setTimeout(unlock, 700);
+            };
+            let scrollQueued = false;
+            window.addEventListener('scroll', () => {
+                if (lockedPage) {
+                    clearTimeout(lockTimer);
+                    lockTimer = setTimeout(unlock, 180);
+                }
+                if (scrollQueued) return;
+                scrollQueued = true;
+                requestAnimationFrame(() => { scrollQueued = false; sync(); });
+            }, { passive: true });
+            ['wheel', 'touchmove'].forEach(type => window.addEventListener(type, unlock, { passive: true }));
             const observe = () => {
                 observer?.disconnect();
                 sampleY = Math.min((light.offsetHeight || dark.offsetHeight || 64) / 2, window.innerHeight - 1);
@@ -3261,7 +3373,6 @@
             };
             window.addEventListener('resize', observe);
             window.addEventListener('site:ready', sync);
-            if (!('IntersectionObserver' in window)) window.addEventListener('scroll', () => requestAnimationFrame(sync), { passive: true });
             observe();
         })();
 
@@ -3317,6 +3428,7 @@
                     }, 50);
                 }
             }
+            window.lockNavigationTab?.(pageId);
             window.syncNavigationTheme?.();
             window.updateNavOnHero?.();
             requestAnimationFrame(() => window.updateNavOnHero?.());
@@ -3662,8 +3774,10 @@
         // ?robot=raw：机器人不加染色滤镜（排查用）
         if (/[?&]robot=raw\b/.test(location.search)) document.getElementById('home').classList.add('hero-robot-raw');
     </script>
+    <script src="nav-indicator.js" defer></script>
     <script src="text-ripple.js" defer></script>
     <script src="hero-tune.js" defer></script>
+    <script src="num-tune.js" defer></script>
     <script src="hero-robot-track.js" defer></script>
     <script>
         // 导航在新版首屏上方时加 nav-on-hero（底色跟首屏背景同步）
