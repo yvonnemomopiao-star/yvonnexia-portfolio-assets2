@@ -1344,17 +1344,24 @@
            引言和标签拉开约 4 倍，形成「标题+标签」一组、引言另一组 */
         h2.display-h2:not(.display-h2--contact) { margin-bottom: 0; }   /* LET'S CONNECT 下面不是副标题，保留自己的间距 */
         h2.display-h2:not(.display-h2--contact) + p { text-wrap: balance; margin-bottom: 0; }
-        /* 作品集章节头（2026-12-28）：报纸版式，顶线 + 左对齐，和下面的项目标题对齐同一条左边线。
-           电脑 7:5 两栏，右栏放标签和引言，底部对齐；手机单栏 */
-        .chapter-head { margin-bottom: clamp(96px, 9vw, 128px); }
-        .chapter-head__row { display: grid; gap: 20px; border-top: 1px solid rgba(255, 255, 255, .22); padding-top: clamp(18px, 2vw, 28px); }
-        .chapter-head .chapter-head__label { margin-inline: 0; text-align: left; font-size: 14px; font-weight: 700; letter-spacing: .08em; line-height: 1.5; }
-        .chapter-head__quote { margin-top: 12px; font-size: 18px; font-weight: 500; line-height: 1.55; letter-spacing: .025em; color: #fff; }
-        .chapter-head__quote > span { display: inline-block; }   /* 按逗号整句换行，不把词拆开 */
+        /* 作品集章节头（2026-12-28，用户给的海报 / 杂志参考）：英文标题按词叠排、行距压紧，成为一整块字；
+           标签贴在字块上沿；引言放大加粗，配大引号，电脑上挂在标题右上角的空位，两句错开一格。
+           电脑右栏从 7/12 处开始，和下面项目的右栏对齐；手机标题撑满版心 */
+        .chapter-head { margin-bottom: clamp(104px, 11vw, 176px); }
+        .chapter-head__row { display: grid; }
+        .chapter-head .chapter-head__label { margin: 0 0 clamp(10px, 1.1vw, 16px); text-align: left; font-size: clamp(13px, 1.25vw, 18px); font-weight: 700; letter-spacing: .02em; line-height: 1.5; }
+        .chapter-head__title { font-family: var(--font-display); font-weight: 900; font-size: clamp(56px, 20vw, 120px); line-height: .7; letter-spacing: -.01em; margin-left: -.012em; color: #fff; text-transform: uppercase; }
+        .chapter-head__title > span { display: block; white-space: nowrap; }
+        .chapter-head__quote { position: relative; margin: clamp(28px, 8vw, 40px) 0 0; padding-left: 2.2em; font-size: clamp(14px, 4.35vw, 24px); font-weight: 700; line-height: 1.4; color: #fff; }
+        .chapter-head__quote > span { display: block; }   /* 一句一行，不把词拆开 */
+        .chapter-head__quote::before { content: "\201C"; content: "\201C" / ""; position: absolute; left: -.02em; top: 0; font-family: var(--font-display); font-weight: 900; font-size: 5.4em; line-height: .72; color: var(--c-lilac); }
         @media (min-width: 1024px) {
-            .chapter-head__row { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: 48px; align-items: end; }
-            .chapter-head .chapter-head__label { margin-inline: 0; text-align: left; font-size: 16px; }
-            .chapter-head__quote { font-size: 20px; }
+            .chapter-head__row { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: 48px; align-items: start; }
+            .chapter-head .chapter-head__label { grid-column: 1 / -1; }
+            .chapter-head__title { font-size: clamp(150px, 15vw, 224px); }
+            .chapter-head__quote { margin: 0; padding-left: 0; font-size: clamp(18px, 1.85vw, 29px); }
+            .chapter-head__quote > span + span { padding-left: 1em; }
+            .chapter-head__quote::before { left: auto; right: calc(100% + .06em); font-size: 6.6em; }
         }
         .display-h2--sm { font-size: clamp(40px, 6vw, 92px); }   /* WORK EXPERIENCE：比 PROJECT EXPERIENCE 小一档 */
         .display-h2--contact { font-size: clamp(40px, 4.6vw, 64px); }   /* LET'S CONNECT：和 PERSONAL SUMMARY 同一档 */
@@ -2127,11 +2134,9 @@
                 <!-- 🌟 分类 1：AI 参与视觉项目 -->
                 <div class="chapter-head max-w-[1440px] mx-auto px-6 md:px-12 relative z-10">
                     <div class="chapter-head__row">
-                        <h2 class="display-h2 text-white">PROJECT EXPERIENCE</h2>
-                        <div>
-                            <p class="chapter-head__label portfolio-section-gradient text-purple-400 uppercase">项目经历：AI-Driven Visual Exploration</p>
-                            <p class="chapter-head__quote"><span>“利用 AIGC 探索视觉上限，</span><span>通过人工干预回归真实逻辑。”</span></p>
-                        </div>
+                        <p class="chapter-head__label portfolio-section-gradient text-purple-400 uppercase">项目经历：AI-Driven Visual Exploration</p>
+                        <h2 class="chapter-head__title"><span>PROJECT</span> <span>EXPERIENCE</span></h2>
+                        <blockquote class="chapter-head__quote"><span>利用 AIGC 探索视觉上限，</span><span>通过人工干预回归真实逻辑。</span></blockquote>
                     </div>
                 </div>
 
@@ -2597,11 +2602,9 @@
                 <!-- ================= DIMENSION 3: 底层模型炼制与生成式交互 ================= -->
                 <div class="chapter-head md:mt-48 max-w-[1440px] mx-auto px-6 md:px-12 relative z-10">
                     <div class="chapter-head__row">
-                        <h2 class="display-h2 text-white">AI MODEL EXPLORATION</h2>
-                        <div>
-                            <p class="chapter-head__label portfolio-section-gradient text-purple-400 uppercase">AI 模型探索：<span class="normal-case">LoRA</span> 模型训练与底层控制</p>
-                            <p class="chapter-head__quote"><span>“不满足于提示词的表面拼接，</span><span>深入模型底层重塑视觉范式。”</span></p>
-                        </div>
+                        <p class="chapter-head__label portfolio-section-gradient text-purple-400 uppercase">AI 模型探索：<span class="normal-case">LoRA</span> 模型训练与底层控制</p>
+                        <h2 class="chapter-head__title"><span>AI MODEL</span> <span>EXPLORATION</span></h2>
+                        <blockquote class="chapter-head__quote"><span>不满足于提示词的表面拼接，</span><span>深入模型底层重塑视觉范式。</span></blockquote>
                     </div>
                 </div>
 
@@ -2721,11 +2724,9 @@
                 <!-- 🌟 UI / Product 包装 -->
                 <div id="ui-product" class="chapter-head md:mt-48 max-w-[1440px] mx-auto px-6 md:px-12 relative z-10">
                     <div class="chapter-head__row">
-                        <h2 class="display-h2 text-white">UI / PRODUCT</h2>
-                        <div>
-                            <p class="chapter-head__label portfolio-section-gradient text-purple-400 uppercase">产品设计：从界面到数据验证</p>
-                            <p class="chapter-head__quote"><span>“让设计对结果负责，</span><span>用数据和可运行的产品说话。”</span></p>
-                        </div>
+                        <p class="chapter-head__label portfolio-section-gradient text-purple-400 uppercase">产品设计：从界面到数据验证</p>
+                        <h2 class="chapter-head__title"><span>UI /</span> <span>PRODUCT</span></h2>
+                        <blockquote class="chapter-head__quote"><span>让设计对结果负责，</span><span>用数据和可运行的产品说话。</span></blockquote>
                     </div>
                 </div>
 
@@ -2989,11 +2990,9 @@
                 <!-- 🌟 美学底座 包装 -->
                 <div class="chapter-head md:mt-48 max-w-[1440px] mx-auto px-6 md:px-12 relative z-10">
                     <div class="chapter-head__row">
-                        <h2 class="display-h2 text-white">THE FOUNDATION OF AESTHETICS</h2>
-                        <div>
-                            <p class="chapter-head__label portfolio-section-gradient text-purple-400 uppercase">美学底座：2D游戏原画与一线动画场景经验</p>
-                            <p class="chapter-head__quote"><span>“不被 AI 的随机性盲盒绑架，</span><span>依靠系统性的审美沉淀进行精准干预。”</span></p>
-                        </div>
+                        <p class="chapter-head__label portfolio-section-gradient text-purple-400 uppercase">美学底座：2D游戏原画与一线动画场景经验</p>
+                        <h2 class="chapter-head__title"><span>THE</span> <span>FOUNDATION</span> <span>OF AESTHETICS</span></h2>
+                        <blockquote class="chapter-head__quote"><span>不被 AI 的随机性盲盒绑架，</span><span>依靠系统性的审美沉淀进行精准干预。</span></blockquote>
                     </div>
                 </div>
 
