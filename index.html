@@ -1353,9 +1353,10 @@
         .chapter-head__title > span { display: block; white-space: nowrap; }
         .chapter-head__quote { position: relative; margin-top: clamp(28px, 3.4vw, 52px); padding: 0 2.3em; font-size: clamp(13.5px, 3.8vw, 26px); font-weight: 700; line-height: 1.45; color: #fff; }
         .chapter-head__quote > span { display: block; white-space: nowrap; }   /* 一句一行，不把词拆开 */
-        .chapter-head__quote::before, .chapter-head__quote::after { position: absolute; font-family: var(--font-display); font-weight: 900; font-size: 5.6em; line-height: .72; height: .3em; color: var(--c-lilac); }
-        .chapter-head__quote::before { content: "\201C"; content: "\201C" / ""; left: 0; top: 0; }
-        .chapter-head__quote::after { content: "\201D"; content: "\201D" / ""; right: 0; bottom: 0; }
+        /* 大引号自己画：方头带弯尾的 66 / 99，开引号是收引号转 180°。Alumni Sans 自带的引号是两道斜杠，没有头尾（用户 2026-12-28 指出不对） */
+        .chapter-head__quote::before, .chapter-head__quote::after { content: ""; position: absolute; width: 1.75em; aspect-ratio: 104 / 84; background: var(--c-lilac); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 104 84'%3E%3Cpath d='M0 0H44V38C44 62 31 78 4 84V67C16 63 22 56 22 44H0ZM60 0H104V38C104 62 91 78 64 84V67C76 63 82 56 82 44H60Z'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 104 84'%3E%3Cpath d='M0 0H44V38C44 62 31 78 4 84V67C16 63 22 56 22 44H0ZM60 0H104V38C104 62 91 78 64 84V67C76 63 82 56 82 44H60Z'/%3E%3C/svg%3E") center / contain no-repeat; }
+        .chapter-head__quote::before { left: 0; top: 0; transform: rotate(180deg); }
+        .chapter-head__quote::after { right: 0; bottom: 0; }
         @media (min-width: 1024px) { .chapter-head__title { font-size: clamp(140px, 14.4vw, 208px); } .chapter-head__quote { font-size: clamp(20px, 1.85vw, 28px); } }
         .display-h2--sm { font-size: clamp(40px, 6vw, 92px); }   /* WORK EXPERIENCE：比 PROJECT EXPERIENCE 小一档 */
         .display-h2--contact { font-size: clamp(40px, 4.6vw, 64px); }   /* LET'S CONNECT：和 PERSONAL SUMMARY 同一档 */
