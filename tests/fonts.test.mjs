@@ -28,7 +28,7 @@ assert.match(link, /Inter:wght@[\d;]*900/);
 
 // 生成的 tailwind.css 也要跟上配置（改了配置要跑 scripts/build-css.sh）
 const tailwind = read('tailwind.css');
-assert.match(tailwind, /\.font-display{font-family:var\(--font-display\)}/);
+assert.match(tailwind, /\.font-mono{font-family:var\(--font-mono\)}/);
 assert.doesNotMatch(tailwind, /font-family:ui-(sans-serif|monospace)/);
 // 最小字号 11px。首屏日期行和定位小字用 cqw 随版面缩放，不在检查范围内。
 const MIN = 11;
