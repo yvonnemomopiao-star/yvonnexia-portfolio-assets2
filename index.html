@@ -549,8 +549,9 @@
            滚出首屏后恢复原来的浅色玻璃。class 由下面的脚本按滚动位置切换。 */
         #nav-light.nav-on-hero {
             --nav-glass-bg: rgba(200, 200, 242, .12);
-            --nav-glass-border: rgba(255, 255, 255, .5);   /* 首屏文字都是白色，线也用白；淡紫在手机首页显得突兀（用户 2026-12-28） */
         }
+        /* 浅色导航的线只有一种：底线、下拉外框、分割线都是次要灰 #6b6a80 的 25%，和菜单编号同色（用户 2026-12-28） */
+        #nav-light { --nav-glass-border: rgba(107, 106, 128, .25); }
         /* 紫色块 = 正在操作（悬浮 / 点击 / 键盘焦点，白字对比 6.5:1）；紫色文字 = 当前在这一块。
            首屏上不标当前页，全部白字（用户 2026-12-27） */
         #nav-light { --tab-ink: #4b4a5e; --tab-current: var(--c-brand); }   /* 站内正文色 body */
@@ -596,8 +597,7 @@
             pointer-events: none;
         }
         /* 2026-12-11 用户：下拉面板保持通透底色，只提高文字识别度 */
-        #nav-light .portfolio-nav-panel { border-color: rgba(255, 255, 255, .8); }   /* 外框白色，像玻璃边缘的反光；内部分割线用灰（2026-12-28） */
-        #nav-light .portfolio-nav-panel .border-gray-100 { border-color: rgba(107, 106, 128, .25); }   /* 次要灰 #6b6a80 的 25%，和菜单编号同一个灰（2026-12-28） */
+        #nav-light .portfolio-nav-panel .border-gray-100 { border-color: var(--nav-glass-border); }
         #nav-light .portfolio-nav-panel h4,
         #nav-light .portfolio-nav-panel .text-gray-500 { color: #4b4a5e; }   /* 正文色 body */
         #nav-light .portfolio-nav-panel .text-gray-400 { color: #6b6a80; }   /* 次要色 muted */
