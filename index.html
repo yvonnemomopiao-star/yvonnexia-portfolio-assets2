@@ -1347,6 +1347,8 @@
         /* 作品集章节头（2026-12-28，用户给的海报 / 杂志参考，要求居中、引号成对、手机不占满屏）：
            英文标题最多叠两行、行距压紧，成为一整块字；标签贴在上沿；引言加粗，大引号左上开、右下收 */
         .chapter-head { margin-bottom: clamp(96px, 10vw, 160px); }
+        /* 间距分级（2026-12-28 用户：段落间距总被忽略）：组内 10–16 / 标题到引言 28–49 / 章节头到项目 96–144 / 项目之间 128–160 / 换章节 192–240 */
+        #portfolio > div ~ .chapter-head { margin-top: clamp(192px, 16.7vw, 240px); }
         .chapter-head__row { display: flex; flex-direction: column; align-items: center; text-align: center; }
         .chapter-head__label { margin-bottom: clamp(10px, 1.1vw, 16px); font-size: clamp(13px, 1.25vw, 18px); font-weight: 700; letter-spacing: .02em; line-height: 1.5; }
         .chapter-head__title { font-family: var(--font-display); font-weight: 900; font-size: clamp(56px, 17.6vw, 208px); line-height: .7; letter-spacing: -.01em; color: #fff; }
@@ -2136,7 +2138,7 @@
                 </div>
 
                 <!-- Project 01 -->
-                <div id="proj-01" class="max-w-[1440px] mx-auto px-6 md:px-12 mb-40 relative">
+                <div id="proj-01" class="max-w-[1440px] mx-auto px-6 md:px-12 mb-32 md:mb-40 relative">
                     <div class="proj-num proj-num--left select-none pointer-events-none">01</div>
                     <div class="mb-10 md:mb-12 relative z-10">
                         <h3 class="proj-title">Concept Design for the Music Video “If the Police Arrive”</h3>
@@ -2206,7 +2208,7 @@
                 </div>
 
                 <!-- Project 02 -->
-                <div id="proj-02" class="max-w-[1440px] mx-auto px-6 md:px-12 relative mb-40">
+                <div id="proj-02" class="max-w-[1440px] mx-auto px-6 md:px-12 relative mb-32 md:mb-40">
                     <div class="proj-num proj-num--right select-none pointer-events-none">02</div>
                     <div class="relative z-10">
                         <div class="mb-12">
@@ -2306,7 +2308,7 @@
                 </div>
 
                 <!-- Project 03 -->
-                <div id="proj-03" class="max-w-[1440px] mx-auto px-6 md:px-12 relative mb-40">
+                <div id="proj-03" class="max-w-[1440px] mx-auto px-6 md:px-12 relative mb-32 md:mb-40">
                     <div class="proj-num proj-num--left select-none pointer-events-none">03</div>
                     <div class="relative z-10">
                         <div class="mb-12">
@@ -2433,7 +2435,7 @@
                 </div>
 
                 <!-- Project 04 -->
-                <div id="proj-04" class="max-w-[1440px] mx-auto px-6 md:px-12 mb-40 relative">
+                <div id="proj-04" class="max-w-[1440px] mx-auto px-6 md:px-12 mb-32 md:mb-40 relative">
                     <div class="proj-num proj-num--right select-none pointer-events-none">04</div>
                     <div class="relative z-10">
                         <div class="mb-12">
@@ -2507,7 +2509,7 @@
                 </div>
 
                 <!-- Project 05 -->
-                <div id="proj-05" class="max-w-[1440px] mx-auto px-6 md:px-12 mb-40 relative">
+                <div id="proj-05" class="max-w-[1440px] mx-auto px-6 md:px-12 mb-32 md:mb-40 relative">
                     <div class="proj-num proj-num--left select-none pointer-events-none">05</div>
                     <div class="relative z-10">
                         <div class="mb-12">
@@ -2568,7 +2570,7 @@
                 </div>
 
                 <!-- Project 06 -->
-                <div id="proj-06" class="max-w-[1440px] mx-auto px-6 md:px-12 relative mb-40">
+                <div id="proj-06" class="max-w-[1440px] mx-auto px-6 md:px-12 relative mb-32 md:mb-40">
                     <div class="proj-num proj-num--right select-none pointer-events-none">06</div>
                     <div class="relative z-10">
                         <div class="mb-12">
@@ -2595,7 +2597,7 @@
                 </div>
 
                 <!-- ================= DIMENSION 3: 底层模型炼制与生成式交互 ================= -->
-                <div class="chapter-head md:mt-48 max-w-[1440px] mx-auto px-6 md:px-12 relative z-10">
+                <div class="chapter-head max-w-[1440px] mx-auto px-6 md:px-12 relative z-10">
                     <div class="chapter-head__row">
                         <p class="chapter-head__label portfolio-section-gradient text-purple-400 uppercase">AI 模型探索：<span class="normal-case">LoRA</span> 模型训练与底层控制</p>
                         <h2 class="chapter-head__title"><span>AI MODEL</span> <span>EXPLORATION</span></h2>
@@ -2604,7 +2606,7 @@
                 </div>
 
                 <!-- Project 07 (LoRA) -->
-                <div id="proj-07" class="max-w-[1440px] mx-auto px-6 md:px-12 relative mb-40">
+                <div id="proj-07" class="max-w-[1440px] mx-auto px-6 md:px-12 relative mb-32 md:mb-40">
                     <div class="proj-num proj-num--left select-none pointer-events-none">07</div>
                     <div class="relative z-10">
                         <div class="mb-12">
@@ -2678,7 +2680,7 @@
                 </div>
 
                 <!-- Project 08: 互动粒子圣诞树 -->
-                <div id="proj-08" class="max-w-[1440px] mx-auto px-6 md:px-12 relative mb-40 mt-12">
+                <div id="proj-08" class="max-w-[1440px] mx-auto px-6 md:px-12 relative mb-32 md:mb-40 mt-12">
                     <div class="proj-num proj-num--right select-none pointer-events-none">08</div>
                     <div class="relative z-10">
                         <div class="mb-12">
@@ -2717,7 +2719,7 @@
                 </div>
 
                 <!-- 🌟 UI / Product 包装 -->
-                <div id="ui-product" class="chapter-head md:mt-48 max-w-[1440px] mx-auto px-6 md:px-12 relative z-10">
+                <div id="ui-product" class="chapter-head max-w-[1440px] mx-auto px-6 md:px-12 relative z-10">
                     <div class="chapter-head__row">
                         <p class="chapter-head__label portfolio-section-gradient text-purple-400 uppercase">产品设计：从界面到数据验证</p>
                         <h2 class="chapter-head__title"><span>UI / PRODUCT</span></h2>
@@ -2726,13 +2728,13 @@
                 </div>
 
                 <!-- UI / Product 01：短剧 App 图标 A/B 测试 -->
-                <div id="proj-ui-01" class="max-w-[1440px] mx-auto px-6 md:px-12 relative mb-40">
+                <div id="proj-ui-01" class="max-w-[1440px] mx-auto px-6 md:px-12 relative mb-32 md:mb-40">
                     <div class="proj-num proj-num--left select-none pointer-events-none">09</div>
                     <div class="relative z-10">
                         <div class="mb-12">
                             <h3 class="proj-title">App Icon Redesign &amp; Store Listing Experiment for a Short-Drama App</h3>
                             <p class="proj-title-cn">短剧 App 图标优化与 Google Play A/B 测试</p>
-                            <div class="flex flex-wrap gap-4 mt-6 text-xs tracking-widest text-purple-400 uppercase font-medium">
+                            <div class="flex flex-wrap gap-4 mt-4 text-xs tracking-widest text-purple-400 uppercase font-medium">
                                 <span>App Icon</span> <span>/</span> <span>A/B Testing</span> <span>/</span> <span>Shipped</span>
                             </div>
                         </div>
@@ -2835,13 +2837,13 @@
                 </div>
 
                 <!-- UI / Product 02：Veyra -->
-                <div id="proj-ui-02" class="max-w-[1440px] mx-auto px-6 md:px-12 relative mb-40">
+                <div id="proj-ui-02" class="max-w-[1440px] mx-auto px-6 md:px-12 relative mb-32 md:mb-40">
                     <div class="proj-num proj-num--right select-none pointer-events-none">10</div>
                     <div class="relative z-10">
                         <div class="mb-12">
                             <h3 class="proj-title flex flex-wrap items-center gap-3">Veyra, a Local-First Stock Research Desktop App <span class="text-base leading-none font-bold tracking-widest uppercase text-purple-300 border border-purple-500/50 px-3 py-1">In Progress</span></h3>
                             <p class="proj-title-cn">Veyra：本地优先的 A 股研究桌面应用</p>
-                            <div class="flex flex-wrap gap-4 mt-6 text-xs tracking-widest text-purple-400 uppercase font-medium">
+                            <div class="flex flex-wrap gap-4 mt-4 text-xs tracking-widest text-purple-400 uppercase font-medium">
                                 <span>Product Design</span> <span>/</span> <span>Desktop UI</span> <span>/</span> <span>AI-Assisted Development</span>
                             </div>
                         </div>
@@ -2905,16 +2907,16 @@
                 </div>
 
                 <!-- UI / Product 03：Lumina AI 创作工作台 -->
-                <div id="proj-ui-03" class="max-w-[1440px] mx-auto px-6 md:px-12 relative mb-40">
+                <div id="proj-ui-03" class="max-w-[1440px] mx-auto px-6 md:px-12 relative mb-32 md:mb-40">
                     <div class="proj-num proj-num--left select-none pointer-events-none">11</div>
                     <div class="relative z-10">
                         <div class="mb-12">
                             <h3 class="proj-title">Lumina, an All-in-One Workspace for AIGC Creators</h3>
                             <p class="proj-title-cn">Lumina：AIGC 创作者工作台</p>
-                            <div data-role-except="aigc" class="flex flex-wrap gap-4 mt-6 text-xs tracking-widest text-purple-400 uppercase font-medium">
+                            <div data-role-except="aigc" class="flex flex-wrap gap-4 mt-4 text-xs tracking-widest text-purple-400 uppercase font-medium">
                                 <span>Web App</span> <span>/</span> <span>Dashboard UI</span> <span>/</span> <span>Google AI Studio</span>
                             </div>
-                            <div data-role-only="aigc" class="flex flex-wrap gap-4 mt-6 text-xs tracking-widest text-purple-400 uppercase font-medium">
+                            <div data-role-only="aigc" class="flex flex-wrap gap-4 mt-4 text-xs tracking-widest text-purple-400 uppercase font-medium">
                                 <span>AI Workflow</span> <span>/</span> <span>LoRA Dataset</span> <span>/</span> <span>Google AI Studio</span>
                             </div>
                         </div>
@@ -2983,7 +2985,7 @@
                 </div>
 
                 <!-- 🌟 美学底座 包装 -->
-                <div class="chapter-head md:mt-48 max-w-[1440px] mx-auto px-6 md:px-12 relative z-10">
+                <div class="chapter-head max-w-[1440px] mx-auto px-6 md:px-12 relative z-10">
                     <div class="chapter-head__row">
                         <p class="chapter-head__label portfolio-section-gradient text-purple-400 uppercase">美学底座：2D游戏原画与一线动画场景经验</p>
                         <h2 class="chapter-head__title"><span>THE FOUNDATION</span> <span>OF AESTHETICS</span></h2>
@@ -2992,13 +2994,13 @@
                 </div>
 
                 <!-- Project 09 -->
-                <div id="proj-09" class="max-w-[1440px] mx-auto px-6 md:px-12 relative mb-40">
+                <div id="proj-09" class="max-w-[1440px] mx-auto px-6 md:px-12 relative mb-32 md:mb-40">
                     <div class="proj-num proj-num--left select-none pointer-events-none">12</div>
                     <div class="relative z-10">
                         <div class="mb-12">
                             <h3 class="proj-title">The Dark Fairy-Tale Mobile Game “It’s Not a Fairy Tale”</h3>
                             <p class="proj-title-cn">欧美卡通风格游戏《才不是童话》日韩台上线</p>
-                            <div class="flex flex-wrap gap-4 mt-6 text-xs tracking-widest text-purple-400 uppercase font-medium">
+                            <div class="flex flex-wrap gap-4 mt-4 text-xs tracking-widest text-purple-400 uppercase font-medium">
                                 <span>Dark Fairy Tale</span> <span>/</span> <span>Mobile Game</span> <span>/</span> <span>Scene Design</span>
                             </div>
                         </div>
@@ -3020,13 +3022,13 @@
                 </div>
 
                 <!-- Project 10 -->
-                <div id="proj-10" class="max-w-[1440px] mx-auto px-6 md:px-12 relative mb-40">
+                <div id="proj-10" class="max-w-[1440px] mx-auto px-6 md:px-12 relative mb-32 md:mb-40">
                     <div class="proj-num proj-num--right select-none pointer-events-none">13</div>
                     <div class="relative z-10">
                         <div class="mb-12">
                             <h3 class="proj-title">Otome Romance & Dress-up Games</h3>
                             <p class="proj-title-cn">女性向恋爱&换装游戏《依依恋物语》与《七日恋人》</p>
-                            <div class="flex flex-wrap gap-4 mt-6 text-xs tracking-widest text-purple-400 uppercase font-medium">
+                            <div class="flex flex-wrap gap-4 mt-4 text-xs tracking-widest text-purple-400 uppercase font-medium">
                                 <span>Otome Game</span> <span>/</span> <span>Romantic Fantasy</span> <span>/</span> <span>2D Illustration</span>
                             </div>
                         </div>
@@ -3052,7 +3054,7 @@
                 </div>
 
                 <!-- Project 11 -->
-                <div id="proj-11" class="max-w-[1440px] mx-auto px-6 md:px-12 relative mb-40">
+                <div id="proj-11" class="max-w-[1440px] mx-auto px-6 md:px-12 relative mb-32 md:mb-40">
                     <div class="proj-num proj-num--left select-none pointer-events-none">14</div>
                     <div class="relative z-10">
                         <div class="mb-12">
