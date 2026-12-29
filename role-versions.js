@@ -38,7 +38,7 @@
             ],
             // 章节目录的描述文字（按原来指向的作品 id 改写）
             chapterText: {
-                'proj-07': 'AI 模型探索 · 专属 LoRA 模型炼制与风格克隆'
+                'ai-exploration': 'AI 模型探索 · 专属 LoRA 模型炼制与风格克隆'
             }
         },
         ui: {
