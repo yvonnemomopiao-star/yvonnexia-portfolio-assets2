@@ -1344,22 +1344,31 @@
            引言和标签拉开约 4 倍，形成「标题+标签」一组、引言另一组 */
         h2.display-h2:not(.display-h2--contact) { margin-bottom: 0; }   /* LET'S CONNECT 下面不是副标题，保留自己的间距 */
         h2.display-h2:not(.display-h2--contact) + p { text-wrap: balance; margin-bottom: 0; }
-        /* 作品集章节头（2026-12-28，用户给的海报 / 杂志参考，要求居中、引号成对、手机不占满屏）：
-           英文标题最多叠两行、行距压紧，成为一整块字；标签贴在上沿；引言加粗，大引号左上开、右下收 */
+        /* 作品集章节头（2026-12-29 按用户的排版稿 + layout-taste skill 整理）：标题 → 紫色标签 → 引言 → 灰色说明。
+           分成两组：标题 + 标签 / 引言 + 说明。以灰色说明的字高（约 15px）当 1 份：组内约 1.5 份，两组之间 4 份以上 */
         .chapter-head { margin-bottom: clamp(96px, 10vw, 160px); }
-        /* 间距分级（2026-12-28 用户：段落间距总被忽略）：组内 10–16 / 标题到引言 28–49 / 章节头到项目 96–144 / 项目之间 128–160 / 换章节 192–240 */
+        /* 间距分级（2026-12-28 用户：段落间距总被忽略）：章节头到项目 96–160 / 项目之间 128–160 / 换章节 192–240 */
         #portfolio > div ~ .chapter-head { margin-top: clamp(192px, 16.7vw, 240px); }
         .chapter-head__row { display: flex; flex-direction: column; align-items: center; text-align: center; }
-        .chapter-head__label { margin-bottom: clamp(10px, 1.1vw, 16px); font-size: clamp(13px, 1.25vw, 18px); font-weight: 700; letter-spacing: .02em; line-height: 1.5; }
-        .chapter-head__title { font-family: var(--font-display); font-weight: 900; font-size: clamp(56px, 17.6vw, 208px); line-height: .7; letter-spacing: -.01em; color: #fff; }
+        .chapter-head__title { font-family: var(--font-display); font-weight: 900; font-size: clamp(56px, 17.6vw, 160px); line-height: .7; color: #fff; }
         .chapter-head__title > span { display: block; white-space: nowrap; }
-        .chapter-head__quote { position: relative; margin-top: clamp(28px, 3.4vw, 52px); padding: 0 2.3em; font-size: clamp(13.5px, 3.8vw, 26px); font-weight: 700; line-height: 1.45; color: #fff; }
-        .chapter-head__quote > span { display: block; white-space: nowrap; }   /* 一句一行，不把词拆开 */
+        .chapter-head__label { margin-top: clamp(12px, 1.3vw, 18px); font-size: clamp(12px, 1.4vw, 20px); font-weight: 700; letter-spacing: .02em; line-height: 1.4; }
+        .chapter-head__quote { position: relative; margin-top: clamp(40px, 4.2vw, 60px); padding: 0 2.1em; font-size: clamp(14px, 4vw, 28px); font-weight: 500; line-height: 1.5; color: #fff; }
+        .chapter-head__quote > span { display: block; white-space: nowrap; }   /* 手机一句一行，电脑整句一行 */
         /* 大引号自己画：方头带弯尾的 66 / 99，开引号是收引号转 180°。Alumni Sans 自带的引号是两道斜杠，没有头尾（用户 2026-12-28 指出不对） */
-        .chapter-head__quote::before, .chapter-head__quote::after { content: ""; position: absolute; width: 1.75em; aspect-ratio: 104 / 84; background: var(--c-lilac); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 104 84'%3E%3Cpath d='M0 0H44V38C44 62 31 78 4 84V67C16 63 22 56 22 44H0ZM60 0H104V38C104 62 91 78 64 84V67C76 63 82 56 82 44H60Z'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 104 84'%3E%3Cpath d='M0 0H44V38C44 62 31 78 4 84V67C16 63 22 56 22 44H0ZM60 0H104V38C104 62 91 78 64 84V67C76 63 82 56 82 44H60Z'/%3E%3C/svg%3E") center / contain no-repeat; }
-        .chapter-head__quote::before { left: 0; top: 0; transform: rotate(180deg); }
-        .chapter-head__quote::after { right: 0; bottom: 0; }
-        @media (min-width: 1024px) { .chapter-head__title { font-size: clamp(140px, 14.4vw, 208px); } .chapter-head__quote { font-size: clamp(20px, 1.85vw, 28px); } }
+        .chapter-head__quote::before, .chapter-head__quote::after { content: ""; position: absolute; width: 1.6em; aspect-ratio: 104 / 84; background: var(--c-lilac); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 104 84'%3E%3Cpath d='M0 0H44V38C44 62 31 78 4 84V67C16 63 22 56 22 44H0ZM60 0H104V38C104 62 91 78 64 84V67C76 63 82 56 82 44H60Z'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 104 84'%3E%3Cpath d='M0 0H44V38C44 62 31 78 4 84V67C16 63 22 56 22 44H0ZM60 0H104V38C104 62 91 78 64 84V67C76 63 82 56 82 44H60Z'/%3E%3C/svg%3E") center / contain no-repeat; }
+        .chapter-head__quote::before { left: 0; top: .05em; transform: rotate(180deg); }
+        .chapter-head__quote::after { right: 0; bottom: .05em; }
+        .chapter-head__desc { margin-top: clamp(12px, 1.2vw, 16px); max-width: 25em; font-size: 13px; line-height: 1.75; color: var(--wr-body, #b9b9c6); text-wrap: balance; word-break: keep-all; overflow-wrap: anywhere; }   /* keep-all：中文只在标点和空格处换行，不拆词 */
+        @media (min-width: 1024px) {
+            .chapter-head__title { font-size: clamp(112px, 10.6vw, 160px); }
+            .chapter-head__quote { font-size: clamp(22px, 1.95vw, 28px); }
+            .chapter-head__label { letter-spacing: .06em; }
+            .chapter-head__quote > span { display: inline; }
+            .chapter-head__quote::before { top: -.1em; }
+            .chapter-head__quote::after { bottom: -.1em; }
+            .chapter-head__desc { max-width: 46em; font-size: 16px; }
+        }
         .display-h2--sm { font-size: clamp(40px, 6vw, 92px); }   /* WORK EXPERIENCE：比 PROJECT EXPERIENCE 小一档 */
         .display-h2--contact { font-size: clamp(40px, 4.6vw, 64px); }   /* LET'S CONNECT：和 PERSONAL SUMMARY 同一档 */
         .proj-title { font-family: var(--font-display); font-weight: 700; font-size: clamp(28px, 2.9vw, 42px); line-height: 1.18; letter-spacing: .01em; text-wrap: balance; }
@@ -2131,9 +2140,10 @@
                 <!-- 🌟 分类 1：AI 参与视觉项目 -->
                 <div class="chapter-head max-w-[1440px] mx-auto px-6 md:px-12 relative z-10">
                     <div class="chapter-head__row">
-                        <p class="chapter-head__label portfolio-section-gradient text-purple-400 uppercase">项目经历：AI-Driven Visual Exploration</p>
                         <h2 class="chapter-head__title"><span>PROJECT</span> <span>EXPERIENCE</span></h2>
+                        <p class="chapter-head__label portfolio-section-gradient text-purple-400 uppercase">项目经历：AI-Driven Visual Exploration</p>
                         <blockquote class="chapter-head__quote"><span>利用 AIGC 探索视觉上限，</span><span>通过人工干预回归真实逻辑。</span></blockquote>
+                        <p class="chapter-head__desc">以下项目展示如何将 Midjourney、ComfyUI 等 AI 生成能力与 3D 辅助、后期精修及美学标准相结合，完成从概念推演到高保真商业交付的完整流程。</p>
                     </div>
                 </div>
 
@@ -2599,9 +2609,10 @@
                 <!-- ================= DIMENSION 3: 底层模型炼制与生成式交互 ================= -->
                 <div class="chapter-head max-w-[1440px] mx-auto px-6 md:px-12 relative z-10">
                     <div class="chapter-head__row">
-                        <p class="chapter-head__label portfolio-section-gradient text-purple-400 uppercase">AI 模型探索：<span class="normal-case">LoRA</span> 模型训练与底层控制</p>
                         <h2 class="chapter-head__title"><span>AI MODEL</span> <span>EXPLORATION</span></h2>
+                        <p class="chapter-head__label portfolio-section-gradient text-purple-400 uppercase">AI 模型探索：<span class="normal-case">LoRA</span> 模型训练与底层控制</p>
                         <blockquote class="chapter-head__quote"><span>不满足于提示词的表面拼接，</span><span>深入模型底层重塑视觉范式。</span></blockquote>
+                        <p class="chapter-head__desc">研究 Stable Diffusion 与 ComfyUI 的底层机制，通过训练专属 LoRA 模型实现特定画风、角色与材质的稳定复现，使 AI 由“抽卡工具”转变为可控的生产工具。</p>
                     </div>
                 </div>
 
@@ -2721,9 +2732,10 @@
                 <!-- 🌟 UI / Product 包装 -->
                 <div id="ui-product" class="chapter-head max-w-[1440px] mx-auto px-6 md:px-12 relative z-10">
                     <div class="chapter-head__row">
-                        <p class="chapter-head__label portfolio-section-gradient text-purple-400 uppercase">产品设计：从界面到数据验证</p>
                         <h2 class="chapter-head__title"><span>UI / PRODUCT</span></h2>
+                        <p class="chapter-head__label portfolio-section-gradient text-purple-400 uppercase">产品设计：从界面到数据验证</p>
                         <blockquote class="chapter-head__quote"><span>让设计对结果负责，</span><span>用数据和可运行的产品说话。</span></blockquote>
+                        <p class="chapter-head__desc">以下项目从上线产品的图标 A/B 测试，到借助 AI 编程工具独立完成的桌面应用与 AI 创作工作台，展示我在界面设计、产品定义与数据验证上的实践。</p>
                     </div>
                 </div>
 
@@ -2987,9 +2999,10 @@
                 <!-- 🌟 美学底座 包装 -->
                 <div class="chapter-head max-w-[1440px] mx-auto px-6 md:px-12 relative z-10">
                     <div class="chapter-head__row">
-                        <p class="chapter-head__label portfolio-section-gradient text-purple-400 uppercase">美学底座：2D游戏原画与一线动画场景经验</p>
                         <h2 class="chapter-head__title"><span>THE FOUNDATION</span> <span>OF AESTHETICS</span></h2>
+                        <p class="chapter-head__label portfolio-section-gradient text-purple-400 uppercase">美学底座：2D游戏原画与一线动画场景经验</p>
                         <blockquote class="chapter-head__quote"><span>不被 AI 的随机性盲盒绑架，</span><span>依靠系统性的审美沉淀进行精准干预。</span></blockquote>
+                        <p class="chapter-head__desc">游戏与动画项目中积累的系统性审美，以及对透视、光影与结构的理解，是我运用 AIGC 视觉流程的基础。面对 AI 画面常见的同质化与“塑料感”，我能够以人工美学干预<span class="whitespace-nowrap">（Human-in-the-loop）</span>将画面拉回商业交付标准。以下为早年的部分传统美术案例。</p>
                     </div>
                 </div>
 
