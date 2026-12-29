@@ -869,11 +869,17 @@
         .no-scrollbar::-webkit-scrollbar { display: none; }
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-        .custom-scrollbar::-webkit-scrollbar { height: 6px; }
-        .custom-scrollbar::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.1); border-radius: 8px; }
-        .custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(229, 231, 235, 0.5); border-radius: 8px; }
-        .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: rgba(229, 231, 235, 0.85); }
+        /* 区块里的横向滚动条（2026-12-29 用户：和整页滚动条一致）：overlay-scrollbar.js 用同一套组件画一条横的，放在图下方，不占图的高度。
+           手机和没跑脚本时用浏览器自带的细滚动条。 */
         .custom-scrollbar { scrollbar-width: thin; scrollbar-color: rgba(229, 231, 235, 0.5) rgba(255, 255, 255, 0.1); }
+        .has-overlay-scrollbar .custom-scrollbar { scrollbar-width: none; }
+        .has-overlay-scrollbar .custom-scrollbar::-webkit-scrollbar { display: none; }
+        .overlay-scrollbar-host { position: relative; min-width: 0; }
+        .overlay-scrollbar[data-axis="x"] { --sb-thumb: linear-gradient(180deg, #b9b9c6, #ededf2 45%, #b9b9c6); position: absolute; top: calc(100% + 8px); right: 0; bottom: auto; left: 0; z-index: 1; width: auto; height: 12px; }
+        .overlay-scrollbar[data-axis="x"]::before { top: 50%; right: 0; bottom: auto; left: 0; width: auto; height: 1px; }
+        .overlay-scrollbar[data-axis="x"] .overlay-scrollbar__thumb { top: 50%; left: 0; height: 3px; margin: -1.5px 0 0; transition: height .2s ease, margin-top .2s ease; }
+        .overlay-scrollbar[data-axis="x"]:hover .overlay-scrollbar__thumb,
+        .overlay-scrollbar[data-axis="x"].is-dragging .overlay-scrollbar__thumb { height: 5px; margin: -2.5px 0 0; }
 
         /* 项目经历页：紫色只用于项目标签与关键结论 */
         #portfolio h5 > span.w-1\.5.h-1\.5.bg-purple-500.rounded-full {
@@ -1398,7 +1404,7 @@
         .veyra-process__lead { color: var(--wr-body, #b9b9c6); font-size: 14px; line-height: 1.7; margin: 0 0 20px; }
         .veyra-process__steps { list-style: none; padding: 0; margin: 0 0 28px; display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 12px; }
         .veyra-process__steps li { border: 1px solid rgba(255,255,255,.1); border-radius: 8px; padding: 12px 14px; color: #d1d5db; font-size: 13px; line-height: 1.5; }
-        .veyra-process__steps b { display: block; color: var(--c-brand-soft); font-size: 12px; letter-spacing: .1em; margin-bottom: 4px; }
+        .veyra-process__steps b { display: block; color: var(--c-brand-soft); font-family: var(--font-display); font-size: 16px; line-height: 18px; letter-spacing: .1em; margin-bottom: 4px; }
         .veyra-process__pair { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
         .veyra-process__pair figure { margin: 0; }
         .veyra-process__pair img { display: block; width: 100%; aspect-ratio: 1440 / 921; object-fit: cover; object-position: top left; border-radius: 8px; border: 1px solid rgba(255,255,255,.1); }
@@ -1418,7 +1424,7 @@
         @media (max-width: 767px) {
             .veyra-process__swatches { grid-template-columns: 1fr 1fr; }
             .veyra-process__steps { grid-template-columns: 1fr; gap: 0; border: 1px solid rgba(255,255,255,.1); border-radius: 8px; }
-            .veyra-process__steps li { border: 0; border-radius: 0; padding: 10px 14px; display: flex; gap: 12px; }
+            .veyra-process__steps li { border: 0; border-radius: 0; padding: 10px 14px; display: flex; align-items: baseline; gap: 12px; }
             .veyra-process__steps li + li { border-top: 1px solid rgba(255,255,255,.06); }
             .veyra-process__steps b { display: inline; margin: 0; }
             .veyra-process__pair { grid-template-columns: 1fr; gap: 20px; }
