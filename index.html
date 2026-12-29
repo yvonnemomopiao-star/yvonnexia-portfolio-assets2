@@ -1376,16 +1376,17 @@
         .display-h2--sm { font-size: clamp(40px, 6vw, 92px); }   /* WORK EXPERIENCE：比 PROJECT EXPERIENCE 小一档 */
         .display-h2--contact { font-size: clamp(40px, 4.6vw, 64px); }   /* LET'S CONNECT：和 PERSONAL SUMMARY 同一档 */
         .proj-title { font-family: var(--font-display); font-weight: 700; font-size: clamp(28px, 2.9vw, 42px); line-height: 1.18; letter-spacing: .01em; text-wrap: balance; }
-        /* 项目标题组：看得见的空白以标签字高为 1 份：标题→中文 1.5 份，中文→标签 2 份，标签两行之间 1 份 */
-        .proj-title-cn { margin-top: 7px; font-size: clamp(15px, 1.25vw, 18px); font-weight: 500; line-height: 1.5; letter-spacing: .02em; color: var(--wr-body, #b9b9c6); text-wrap: balance; word-break: keep-all; overflow-wrap: anywhere; }
+        /* 项目标题组：看得见的空白以标签字高为 1 份：标题→中文约 1 份，中文→标签约 2.5 份（中英标题先成一对，标签退后），标签两行之间 1 份。
+           中文用 600：微软雅黑只有常规和粗体，500 会显示成常规 */
+        .proj-title-cn { margin-top: 5px; font-size: clamp(15px, 1.25vw, 18px); font-weight: 600; line-height: 1.5; letter-spacing: .02em; color: var(--wr-body, #b9b9c6); text-wrap: balance; word-break: keep-all; overflow-wrap: anywhere; }
         .proj-title-cn--hang { text-indent: -.5em; }   /* 行首书名号左半边是空的，往外挂半个字，和标题左边对齐 */
         /* 分隔斜线属于后一个标签，换行时落在行首的斜线被裁掉，不会孤零零挂在行尾 */
-        .proj-tags { overflow: hidden; margin-top: 9px; font-size: 12px; font-weight: 600; line-height: 1.6; letter-spacing: .05em; text-transform: uppercase; }
+        .proj-tags { overflow: hidden; margin-top: 14px; font-size: 12px; font-weight: 500; line-height: 1.6; letter-spacing: .05em; text-transform: uppercase; }
         .proj-tags__row { display: flex; flex-wrap: wrap; margin-left: -1.9em; }
         .proj-tags__row > span { position: relative; padding-left: 1.9em; white-space: nowrap; }
         .proj-tags__row > span::before { content: "/"; position: absolute; left: .75em; opacity: .5; }
         @media (max-width: 767px) { .proj-title.flex + .proj-title-cn { margin-top: 14px; } }   /* Veyra 的 IN PROGRESS 框在手机上单独一行，下面多空一点 */
-        @media (min-width: 1024px) { .proj-title-cn { margin-top: 3px; } .proj-tags { margin-top: 12px; font-size: 13px; } }
+        @media (min-width: 1024px) { .proj-title-cn { margin-top: 0; } .proj-tags { margin-top: 18px; font-size: 13px; } }
         /* Veyra 设计流程 */
         .veyra-process { margin: 0 0 56px; padding-top: 32px; border-top: 1px solid rgba(255,255,255,.1); }
         .veyra-process__title { color: #fff; font-weight: 700; font-size: 18px; margin: 0 0 8px; }
