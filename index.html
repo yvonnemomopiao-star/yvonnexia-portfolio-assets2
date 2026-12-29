@@ -1350,10 +1350,10 @@
         /* 间距分级（2026-12-28 用户：段落间距总被忽略）：章节头到项目 96–160 / 项目之间 128–160 / 换章节 192–240 */
         #portfolio > div ~ .chapter-head { margin-top: clamp(192px, 16.7vw, 240px); }
         .chapter-head__row { display: flex; flex-direction: column; align-items: center; text-align: center; }
-        .chapter-head__title { font-family: var(--font-display); font-weight: 700; font-size: clamp(56px, 17.6vw, 160px); line-height: .71; letter-spacing: .01em; color: #fff; }
+        .chapter-head__title { font-family: var(--font-display); font-weight: 800; font-size: clamp(50px, 15.8vw, 144px); line-height: .7; letter-spacing: .005em; color: #fff; }
         .chapter-head__title > span { display: block; white-space: nowrap; }
-        .chapter-head__label { margin-top: clamp(12px, 1.2vw, 17px); font-size: clamp(12px, 3vw, 16px); font-weight: 700; letter-spacing: .02em; line-height: 1.4; }
-        .chapter-head__quote { position: relative; margin-top: clamp(23px, 2.15vw, 31px); padding: 0 2.1em; font-size: clamp(14px, 4vw, 28px); font-weight: 500; line-height: 1.5; color: #fff; }
+        .chapter-head__label { margin-top: clamp(11px, 1.08vw, 15px); font-size: clamp(11px, 2.7vw, 14px); font-weight: 700; letter-spacing: .02em; line-height: 1.4; }
+        .chapter-head__quote { position: relative; margin-top: clamp(21px, 1.94vw, 28px); padding: 0 2.1em; font-size: clamp(13px, 3.6vw, 25px); font-weight: 500; line-height: 1.5; color: #fff; }
         .chapter-head__quote > span { display: block; white-space: nowrap; }   /* 手机一句一行，电脑整句一行 */
         /* 大引号自己画：方头带弯尾的 66 / 99，开引号是收引号转 180°。Alumni Sans 自带的引号是两道斜杠，没有头尾（用户 2026-12-28 指出不对） */
         .chapter-head__quote::before, .chapter-head__quote::after { content: ""; position: absolute; width: 1.6em; aspect-ratio: 104 / 84; background: var(--c-lilac); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 104 84'%3E%3Cpath d='M0 0H44V38C44 62 31 78 4 84V67C16 63 22 56 22 44H0ZM60 0H104V38C104 62 91 78 64 84V67C76 63 82 56 82 44H60Z'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 104 84'%3E%3Cpath d='M0 0H44V38C44 62 31 78 4 84V67C16 63 22 56 22 44H0ZM60 0H104V38C104 62 91 78 64 84V67C76 63 82 56 82 44H60Z'/%3E%3C/svg%3E") center / contain no-repeat; }
@@ -1362,12 +1362,12 @@
         .chapter-head__desc { display: none; }   /* 手机不显示说明，省出空间给项目 */
         @media (min-width: 768px) {
             /* 首行宽度接近引言；keep-all：中文只在标点和空格处换行，不拆词 */
-            .chapter-head__desc { display: block; margin-top: 14px; max-width: 46em; font-size: clamp(14px, 1.12vw, 16px); line-height: 1.75; color: var(--wr-body, #b9b9c6); text-wrap: wrap; word-break: keep-all; overflow-wrap: anywhere; }
+            .chapter-head__desc { display: block; margin-top: 13px; max-width: 46em; font-size: clamp(13px, 1.01vw, 14.4px); line-height: 1.75; color: var(--wr-body, #b9b9c6); text-wrap: wrap; word-break: keep-all; overflow-wrap: anywhere; }
         }
         @media (min-width: 1024px) {
-            .chapter-head__title { font-size: clamp(112px, 10.6vw, 160px); }
-            .chapter-head__quote { font-size: clamp(22px, 1.95vw, 28px); }
-            .chapter-head__label { font-size: clamp(14px, 1.4vw, 21px); letter-spacing: .06em; }
+            .chapter-head__title { font-size: clamp(101px, 9.5vw, 144px); }
+            .chapter-head__quote { font-size: clamp(20px, 1.76vw, 25px); }
+            .chapter-head__label { font-size: clamp(13px, 1.26vw, 19px); letter-spacing: .06em; }
             .chapter-head__quote > span { display: inline; }
             .chapter-head__quote::before { top: -.1em; }
             .chapter-head__quote::after { bottom: -.1em; }
