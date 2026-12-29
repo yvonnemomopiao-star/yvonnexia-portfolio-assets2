@@ -1347,13 +1347,13 @@
         /* 作品集章节头（2026-12-29 按用户的排版稿 + layout-taste skill 整理）：标题 → 紫色标签 → 引言 → 灰色说明。
            分成两组：标题 + 标签 / 引言 + 说明。以灰色说明的字高（约 15px）当 1 份：组内约 1.5 份，两组之间 4 份以上 */
         .chapter-head { margin-bottom: clamp(96px, 10vw, 160px); }
-        /* 间距分级（2026-12-28 用户：段落间距总被忽略）：章节头到项目 96–160 / 项目之间 128–160 / 换章节 192–240 */
-        #portfolio > div ~ .chapter-head { margin-top: clamp(192px, 16.7vw, 240px); }
+        /* 间距分级（2026-12-28 用户：段落间距总被忽略）：章节头到项目 96–160 / 项目之间 128–160 / 换章节 240（手机上大字多，标题上方要比下方空得多） */
+        #portfolio > div ~ .chapter-head { margin-top: 240px; }
         .chapter-head__row { display: flex; flex-direction: column; align-items: center; text-align: center; }
-        .chapter-head__title { font-family: var(--font-display); font-weight: 850; font-size: clamp(50px, 15.8vw, 144px); line-height: .7; letter-spacing: .005em; color: #fff; }   /* 850：和项目大数字 01 同一字重 */
+        .chapter-head__title { font-family: var(--font-display); font-weight: 850; font-size: clamp(56px, 17.6vw, 144px); line-height: .7; letter-spacing: .005em; color: #fff; }   /* 850：和项目大数字 01 同一字重 */
         .chapter-head__title > span { display: block; white-space: nowrap; }
-        .chapter-head__label { margin-top: clamp(11px, 1.08vw, 15px); font-size: clamp(11px, 2.7vw, 14px); font-weight: 700; letter-spacing: .02em; line-height: 1.4; }
-        .chapter-head__quote { position: relative; margin-top: clamp(21px, 1.94vw, 28px); padding: 0 2.1em; font-size: clamp(13px, 3.6vw, 25px); font-weight: 500; line-height: 1.5; color: #fff; }
+        .chapter-head__label { margin-top: clamp(12px, 1.08vw, 15px); font-size: clamp(12px, 3vw, 15px); font-weight: 700; letter-spacing: .02em; line-height: 1.4; }
+        .chapter-head__quote { position: relative; margin-top: clamp(23px, 1.94vw, 28px); padding: 0 2.1em; font-size: clamp(14px, 4vw, 25px); font-weight: 500; line-height: 1.5; color: #fff; }
         .chapter-head__quote > span { display: block; white-space: nowrap; }   /* 手机一句一行，电脑整句一行 */
         /* 大引号自己画：方头带弯尾的 66 / 99，开引号是收引号转 180°。Alumni Sans 自带的引号是两道斜杠，没有头尾（用户 2026-12-28 指出不对） */
         .chapter-head__quote::before, .chapter-head__quote::after { content: ""; position: absolute; width: 1.6em; aspect-ratio: 104 / 84; background: var(--c-lilac); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 104 84'%3E%3Cpath d='M0 0H44V38C44 62 31 78 4 84V67C16 63 22 56 22 44H0ZM60 0H104V38C104 62 91 78 64 84V67C76 63 82 56 82 44H60Z'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 104 84'%3E%3Cpath d='M0 0H44V38C44 62 31 78 4 84V67C16 63 22 56 22 44H0ZM60 0H104V38C104 62 91 78 64 84V67C76 63 82 56 82 44H60Z'/%3E%3C/svg%3E") center / contain no-repeat; }
@@ -2138,7 +2138,7 @@
 
         <!-- ================= 视图 B：独立作品集视图 (SPA跳转目标) ================= -->
         <div id="view-portfolio" class="view-hidden bg-black min-h-screen">
-            <section id="portfolio" class="w-full bg-black text-white relative z-40 pt-40 md:pt-48 pb-48">
+            <section id="portfolio" class="w-full bg-black text-white relative z-40 pt-[200px] pb-48">
                 
                 <!-- 🌟 分类 1：AI 参与视觉项目 -->
                 <div class="chapter-head max-w-[1440px] mx-auto px-6 md:px-12 relative z-10">
@@ -3405,7 +3405,7 @@
                     setTimeout(() => {
                         const target = document.getElementById(targetId);
                         if (target) {
-                            const offset = 80; 
+                            const offset = target.classList.contains('chapter-head') ? 136 : 80;   // 章节头上方多留白，不贴着导航
                             const elementPosition = target.getBoundingClientRect().top - document.body.getBoundingClientRect().top;
                             window.scrollTo({ top: elementPosition - offset, behavior: 'smooth' });
                         }
