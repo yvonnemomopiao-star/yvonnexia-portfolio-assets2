@@ -1352,22 +1352,25 @@
         .chapter-head__row { display: flex; flex-direction: column; align-items: center; text-align: center; }
         .chapter-head__title { font-family: var(--font-display); font-weight: 900; font-size: clamp(56px, 17.6vw, 160px); line-height: .7; color: #fff; }
         .chapter-head__title > span { display: block; white-space: nowrap; }
-        .chapter-head__label { margin-top: clamp(12px, 1.3vw, 18px); font-size: clamp(12px, 1.4vw, 20px); font-weight: 700; letter-spacing: .02em; line-height: 1.4; }
-        .chapter-head__quote { position: relative; margin-top: clamp(40px, 4.2vw, 60px); padding: 0 2.1em; font-size: clamp(14px, 4vw, 28px); font-weight: 500; line-height: 1.5; color: #fff; }
+        .chapter-head__label { margin-top: clamp(12px, 1.2vw, 17px); font-size: clamp(12px, 3vw, 16px); font-weight: 700; letter-spacing: .02em; line-height: 1.4; }
+        .chapter-head__quote { position: relative; margin-top: clamp(23px, 2.15vw, 31px); padding: 0 2.1em; font-size: clamp(14px, 4vw, 28px); font-weight: 500; line-height: 1.5; color: #fff; }
         .chapter-head__quote > span { display: block; white-space: nowrap; }   /* 手机一句一行，电脑整句一行 */
         /* 大引号自己画：方头带弯尾的 66 / 99，开引号是收引号转 180°。Alumni Sans 自带的引号是两道斜杠，没有头尾（用户 2026-12-28 指出不对） */
         .chapter-head__quote::before, .chapter-head__quote::after { content: ""; position: absolute; width: 1.6em; aspect-ratio: 104 / 84; background: var(--c-lilac); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 104 84'%3E%3Cpath d='M0 0H44V38C44 62 31 78 4 84V67C16 63 22 56 22 44H0ZM60 0H104V38C104 62 91 78 64 84V67C76 63 82 56 82 44H60Z'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 104 84'%3E%3Cpath d='M0 0H44V38C44 62 31 78 4 84V67C16 63 22 56 22 44H0ZM60 0H104V38C104 62 91 78 64 84V67C76 63 82 56 82 44H60Z'/%3E%3C/svg%3E") center / contain no-repeat; }
         .chapter-head__quote::before { left: 0; top: .05em; transform: rotate(180deg); }
         .chapter-head__quote::after { right: 0; bottom: .05em; }
-        .chapter-head__desc { margin-top: clamp(12px, 1.2vw, 16px); max-width: 25em; font-size: 13px; line-height: 1.75; color: var(--wr-body, #b9b9c6); text-wrap: balance; word-break: keep-all; overflow-wrap: anywhere; }   /* keep-all：中文只在标点和空格处换行，不拆词 */
+        .chapter-head__desc { display: none; }   /* 手机不显示说明，省出空间给项目 */
+        @media (min-width: 768px) {
+            /* 首行宽度接近引言；keep-all：中文只在标点和空格处换行，不拆词 */
+            .chapter-head__desc { display: block; margin-top: 14px; max-width: 46em; font-size: clamp(14px, 1.12vw, 16px); line-height: 1.75; color: var(--wr-body, #b9b9c6); text-wrap: wrap; word-break: keep-all; overflow-wrap: anywhere; }
+        }
         @media (min-width: 1024px) {
             .chapter-head__title { font-size: clamp(112px, 10.6vw, 160px); }
             .chapter-head__quote { font-size: clamp(22px, 1.95vw, 28px); }
-            .chapter-head__label { letter-spacing: .06em; }
+            .chapter-head__label { font-size: clamp(14px, 1.4vw, 21px); letter-spacing: .06em; }
             .chapter-head__quote > span { display: inline; }
             .chapter-head__quote::before { top: -.1em; }
             .chapter-head__quote::after { bottom: -.1em; }
-            .chapter-head__desc { max-width: 46em; font-size: 16px; }
         }
         .display-h2--sm { font-size: clamp(40px, 6vw, 92px); }   /* WORK EXPERIENCE：比 PROJECT EXPERIENCE 小一档 */
         .display-h2--contact { font-size: clamp(40px, 4.6vw, 64px); }   /* LET'S CONNECT：和 PERSONAL SUMMARY 同一档 */
