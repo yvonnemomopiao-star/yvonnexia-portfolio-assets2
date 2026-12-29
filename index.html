@@ -1955,10 +1955,10 @@
                 <div class="hero-cover-links">
                     <h1 class="sr-only">Portfolio, designed by Yvonne Xia（夏怡静）</h1>
                     <nav class="hero-headline hero-headline--chapters" aria-label="作品章节">
-                        <a href="#proj-01" data-page="portfolio" data-target="proj-01">AI PRODUCTION</a>
-                        <a href="#proj-07" data-page="portfolio" data-target="proj-07">AI EXPLORATION</a>
+                        <a href="#ai-production" data-page="portfolio" data-target="ai-production">AI PRODUCTION</a>
+                        <a href="#ai-exploration" data-page="portfolio" data-target="ai-exploration">AI EXPLORATION</a>
                         <a href="#ui-product" data-page="portfolio" data-target="ui-product">UI / PRODUCT</a>
-                        <a href="#proj-09" data-page="portfolio" data-target="proj-09">VISUAL ART</a>
+                        <a href="#visual-art" data-page="portfolio" data-target="visual-art">VISUAL ART</a>
                     </nav>
                 </div>
 
@@ -1982,14 +1982,14 @@
                 <div class="chapter-directory__inner">
                     <h2 id="work-chapters-heading" class="chapter-directory__heading">作品章节目录</h2>
                     <nav aria-label="作品章节目录">
-                        <a class="chapter-directory__link" href="#proj-01" data-page="portfolio" data-target="proj-01">
+                        <a class="chapter-directory__link" href="#ai-production" data-page="portfolio" data-target="ai-production">
                             <h3 class="chapter-directory__title" lang="en">AI PRODUCTION</h3>
                             <div class="chapter-directory__detail">
                                 <p class="chapter-directory__description">AIGC 工业化管线与商业交付 · MV 场景、音乐视觉与手办概念</p>
                                 <span class="chapter-directory__cta" aria-hidden="true">VIEW MORE <span>→</span></span>
                             </div>
                         </a>
-                        <a class="chapter-directory__link" href="#proj-07" data-page="portfolio" data-target="proj-07">
+                        <a class="chapter-directory__link" href="#ai-exploration" data-page="portfolio" data-target="ai-exploration">
                             <h3 class="chapter-directory__title" lang="en">AI EXPLORATION</h3>
                             <div class="chapter-directory__detail">
                                 <p class="chapter-directory__description">AI 模型探索 · 专属 LoRA 模型炼制与互动粒子视觉实验</p>
@@ -2003,7 +2003,7 @@
                                 <span class="chapter-directory__cta" aria-hidden="true">VIEW MORE <span>→</span></span>
                             </div>
                         </a>
-                        <a class="chapter-directory__link" href="#proj-09" data-page="portfolio" data-target="proj-09">
+                        <a class="chapter-directory__link" href="#visual-art" data-page="portfolio" data-target="visual-art">
                             <h3 class="chapter-directory__title" lang="en">VISUAL ART</h3>
                             <div class="chapter-directory__detail">
                                 <p class="chapter-directory__description">传统美学落地 · 游戏地图、场景设计与日本动画场景美术</p>
@@ -2141,7 +2141,7 @@
             <section id="portfolio" class="w-full bg-black text-white relative z-40 pt-[200px] pb-48">
                 
                 <!-- 🌟 分类 1：AI 参与视觉项目 -->
-                <div class="chapter-head max-w-[1440px] mx-auto px-6 md:px-12 relative z-10">
+                <div id="ai-production" class="chapter-head max-w-[1440px] mx-auto px-6 md:px-12 relative z-10">
                     <div class="chapter-head__row">
                         <h2 class="chapter-head__title"><span>PROJECT</span> <span>EXPERIENCE</span></h2>
                         <p class="chapter-head__label portfolio-section-gradient text-purple-400 uppercase">项目经历：AI-Driven Visual Exploration</p>
@@ -2610,7 +2610,7 @@
                 </div>
 
                 <!-- ================= DIMENSION 3: 底层模型炼制与生成式交互 ================= -->
-                <div class="chapter-head max-w-[1440px] mx-auto px-6 md:px-12 relative z-10">
+                <div id="ai-exploration" class="chapter-head max-w-[1440px] mx-auto px-6 md:px-12 relative z-10">
                     <div class="chapter-head__row">
                         <h2 class="chapter-head__title"><span>AI MODEL</span> <span>EXPLORATION</span></h2>
                         <p class="chapter-head__label portfolio-section-gradient text-purple-400 uppercase">AI 模型探索：<span class="normal-case">LoRA</span> 模型训练与底层控制</p>
@@ -3000,7 +3000,7 @@
                 </div>
 
                 <!-- 🌟 美学底座 包装 -->
-                <div class="chapter-head max-w-[1440px] mx-auto px-6 md:px-12 relative z-10">
+                <div id="visual-art" class="chapter-head max-w-[1440px] mx-auto px-6 md:px-12 relative z-10">
                     <div class="chapter-head__row">
                         <h2 class="chapter-head__title"><span>THE FOUNDATION</span> <span>OF AESTHETICS</span></h2>
                         <p class="chapter-head__label portfolio-section-gradient text-purple-400 uppercase">美学底座：2D游戏原画与一线动画场景经验</p>
@@ -3387,6 +3387,7 @@
         })();
 
         function switchPage(pageId, targetId = null) {
+            window.stopKeepingTarget?.();
             const viewMain = document.getElementById('view-main');
             const viewPortfolio = document.getElementById('view-portfolio');
             const navLight = document.getElementById('nav-light');
@@ -3406,8 +3407,9 @@
                         const target = document.getElementById(targetId);
                         if (target) {
                             const offset = target.classList.contains('chapter-head') ? 136 : 80;   // 章节头上方多留白，不贴着导航
-                            const elementPosition = target.getBoundingClientRect().top - document.body.getBoundingClientRect().top;
-                            window.scrollTo({ top: elementPosition - offset, behavior: 'smooth' });
+                            const scrollToTarget = () => window.scrollTo({ top: target.getBoundingClientRect().top - document.body.getBoundingClientRect().top - offset, behavior: 'smooth' });
+                            scrollToTarget();
+                            keepScrollTarget(viewPortfolio, scrollToTarget);
                         }
                     }, 50);
                 } else {
@@ -3442,6 +3444,24 @@
             window.syncNavigationTheme?.();
             window.updateNavOnHero?.();
             requestAnimationFrame(() => window.updateNavOnHero?.());
+        }
+
+        // 途中的图片加载完会把页面撑高，停下的位置就不准了：高度一变就重新对准，用户自己动了或 6 秒后停止
+        function keepScrollTarget(container, scrollToTarget) {
+            window.stopKeepingTarget?.();
+            if (!window.ResizeObserver) return;
+            const events = ['wheel', 'touchstart', 'pointerdown', 'keydown'];
+            const observer = new ResizeObserver(scrollToTarget);
+            const stop = () => {
+                observer.disconnect();
+                clearTimeout(timer);
+                events.forEach(name => window.removeEventListener(name, stop));
+                window.stopKeepingTarget = null;
+            };
+            const timer = setTimeout(stop, 6000);
+            events.forEach(name => window.addEventListener(name, stop, { passive: true }));
+            observer.observe(container);
+            window.stopKeepingTarget = stop;
         }
 
         function throttle(func, limit) {
