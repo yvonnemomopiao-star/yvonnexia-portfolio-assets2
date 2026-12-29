@@ -1363,6 +1363,7 @@
         @media (min-width: 768px) {
             /* 首行宽度接近引言；keep-all：中文只在标点和空格处换行，不拆词 */
             .chapter-head__desc { display: block; margin-top: 13px; max-width: 46em; font-size: clamp(13px, 1.01vw, 14.4px); line-height: 1.75; color: var(--wr-body, #b9b9c6); text-wrap: wrap; word-break: keep-all; overflow-wrap: anywhere; }
+            .chapter-head__desc--wide { max-width: 52em; }   /* 引言更长，说明也放宽，正好一句一行 */
         }
         @media (min-width: 1024px) {
             .chapter-head__title { font-size: clamp(101px, 9.5vw, 144px); }
@@ -3014,7 +3015,7 @@
                         <h2 class="chapter-head__title"><span>THE FOUNDATION</span> <span>OF AESTHETICS</span></h2>
                         <p class="chapter-head__label portfolio-section-gradient text-purple-400 uppercase">美学底座：2D游戏原画与一线动画场景经验</p>
                         <blockquote class="chapter-head__quote"><span>不被 AI 的随机性盲盒绑架，</span><span>依靠系统性的审美沉淀进行精准干预。</span></blockquote>
-                        <p class="chapter-head__desc">游戏与动画项目中积累的系统性审美，以及对透视、光影与结构的理解，是我运用 AIGC 视觉流程的基础。面对 AI 画面常见的同质化与“塑料感”，我能够以人工美学干预<span class="whitespace-nowrap">（Human-in-the-loop）</span>将画面拉回商业交付标准。以下为早年的部分传统美术案例。</p>
+                        <p class="chapter-head__desc chapter-head__desc--wide">游戏与动画项目中积累的系统性审美，以及对透视、光影与结构的理解，是我运用 AIGC 视觉流程的基础。<br>面对 AI 画面常见的同质化与“塑料感”，我能够以人工美学干预<span class="whitespace-nowrap">（Human-in-the-loop）</span>将画面拉回商业交付标准。</p>
                     </div>
                 </div>
 
