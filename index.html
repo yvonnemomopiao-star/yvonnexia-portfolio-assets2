@@ -1378,6 +1378,10 @@
         .proj-title { font-family: var(--font-display); font-weight: 700; font-size: clamp(28px, 2.9vw, 42px); line-height: 1.18; letter-spacing: .01em; text-wrap: balance; }
         /* 项目标题组：看得见的空白以标签字高为 1 份：标题→中文 1.5 份，中文→标签 2 份，标签两行之间 1 份。
            中文用 600：微软雅黑只有常规和粗体，500 会显示成常规 */
+        /* 数据大数字（2 周 / 10+ 版 / +215%）：和项目大数字 01、章节标题同一字体同一字重，单位仍用正文字体 */
+        .data-num { font-family: var(--font-display); font-weight: 850; font-size: 36px; line-height: .95; }
+        .data-num > span { font-family: var(--font-body); }
+        @media (min-width: 768px) { .data-num { font-size: 52px; } }
         .proj-title-cn { margin-top: 7px; font-size: clamp(15px, 1.25vw, 18px); font-weight: 600; line-height: 1.5; letter-spacing: .02em; color: var(--wr-body, #b9b9c6); text-wrap: balance; word-break: keep-all; overflow-wrap: anywhere; }
         .proj-title-cn--hang { text-indent: -.5em; }   /* 行首书名号左半边是空的，往外挂半个字，和标题左边对齐 */
         /* 分隔斜线属于后一个标签，换行时落在行首的斜线被裁掉，不会孤零零挂在行尾 */
@@ -2171,9 +2175,9 @@
                             <span>Volumetric Moonlight</span> <span>Cyber-Noir</span> <span>Human-in-the-loop</span>
                         </div></div>
                         <dl class="mt-8 grid grid-cols-3 gap-4 md:gap-8 max-w-[44rem] border-t border-white/10 pt-6">
-                            <div><dt class="text-[11px] md:text-xs text-gray-500 tracking-widest uppercase">前期视觉过稿</dt><dd class="mt-1 text-2xl md:text-4xl font-black text-white">2<span class="text-sm md:text-base font-bold ml-1">周</span></dd><dd class="mt-1 text-[11px] md:text-xs text-gray-400">传统周期 <span class="whitespace-nowrap">1.5–2 个月</span></dd></div>
-                            <div><dt class="text-[11px] md:text-xs text-gray-500 tracking-widest uppercase">高保真方案</dt><dd class="mt-1 text-2xl md:text-4xl font-black text-white">10+<span class="text-sm md:text-base font-bold ml-1">版</span></dd><dd class="mt-1 text-[11px] md:text-xs text-gray-400">AIGC 管线推演</dd></div>
-                            <div><dt class="text-[11px] md:text-xs text-gray-500 tracking-widest uppercase">最终落地</dt><dd class="mt-1 text-2xl md:text-4xl font-black text-white">1<span class="text-sm md:text-base font-bold ml-1">版</span></dd><dd class="mt-1 text-[11px] md:text-xs text-gray-400">两版进入终选</dd></div>
+                            <div><dt class="text-[11px] md:text-xs text-gray-500 tracking-widest uppercase">前期视觉过稿</dt><dd class="mt-1 data-num text-white">2<span class="text-sm md:text-base font-bold ml-1">周</span></dd><dd class="mt-1 text-[11px] md:text-xs text-gray-400">传统周期 <span class="whitespace-nowrap">1.5–2 个月</span></dd></div>
+                            <div><dt class="text-[11px] md:text-xs text-gray-500 tracking-widest uppercase">高保真方案</dt><dd class="mt-1 data-num text-white">10+<span class="text-sm md:text-base font-bold ml-1">版</span></dd><dd class="mt-1 text-[11px] md:text-xs text-gray-400">AIGC 管线推演</dd></div>
+                            <div><dt class="text-[11px] md:text-xs text-gray-500 tracking-widest uppercase">最终落地</dt><dd class="mt-1 data-num text-white">1<span class="text-sm md:text-base font-bold ml-1">版</span></dd><dd class="mt-1 text-[11px] md:text-xs text-gray-400">两版进入终选</dd></div>
                         </dl>
                     </div>
                     <div class="grid grid-cols-1 lg:grid-cols-12 lg:grid-rows-[auto_1fr] gap-6 lg:gap-x-10 lg:gap-y-8 relative z-10">
@@ -2428,7 +2432,7 @@
                                             <div class="bg-[#151515] p-6 flex flex-col justify-center relative overflow-hidden">
                                                 <p class="text-[10px] text-gray-500 uppercase tracking-[0.2em] mb-2 font-semibold">Click-Through Rate</p>
                                                 <div class="flex items-baseline gap-1 mb-1">
-                                                    <span class="speeding-lens" data-speeding-wrap="ctr" style="filter: url(#speeding-metric-ctr)"><span class="speeding-metric text-2xl md:text-4xl font-black" data-speeding-value="215" data-speeding-prefix="+" data-speeding-filter="ctr" aria-label="+215">+215</span></span>
+                                                    <span class="speeding-lens" data-speeding-wrap="ctr" style="filter: url(#speeding-metric-ctr)"><span class="speeding-metric data-num" data-speeding-value="215" data-speeding-prefix="+" data-speeding-filter="ctr" aria-label="+215">+215</span></span>
                                                     <span class="text-xl text-gray-600 font-medium">%</span>
                                                 </div>
                                                 <p class="text-[10px] md:text-[11px] text-gray-500 mt-1">点击率高于常规偶像素材</p>
@@ -2436,7 +2440,7 @@
                                             <div class="bg-[#151515] p-6 flex flex-col justify-center relative overflow-hidden">
                                                 <p class="text-[10px] text-gray-500 uppercase tracking-[0.2em] mb-2 font-semibold">5s Skip Rate</p>
                                                 <div class="flex items-baseline gap-1 mb-1">
-                                                    <span class="speeding-lens" data-speeding-wrap="skip" style="filter: url(#speeding-metric-skip)"><span class="speeding-metric text-2xl md:text-4xl font-black" data-speeding-value="35" data-speeding-prefix="-" data-speeding-filter="skip" aria-label="-35">-35</span></span>
+                                                    <span class="speeding-lens" data-speeding-wrap="skip" style="filter: url(#speeding-metric-skip)"><span class="speeding-metric data-num" data-speeding-value="35" data-speeding-prefix="-" data-speeding-filter="skip" aria-label="-35">-35</span></span>
                                                     <span class="text-xl text-gray-600 font-medium">%</span>
                                                 </div>
                                                 <p class="text-[10px] md:text-[11px] text-gray-500 mt-1">强效视觉 Hook 降低前 5 秒跳过率</p>
