@@ -869,11 +869,17 @@
         .no-scrollbar::-webkit-scrollbar { display: none; }
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-        .custom-scrollbar::-webkit-scrollbar { height: 6px; }
-        .custom-scrollbar::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.1); border-radius: 8px; }
-        .custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(229, 231, 235, 0.5); border-radius: 8px; }
-        .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: rgba(229, 231, 235, 0.85); }
+        /* 区块里的横向滚动条（2026-12-29 用户：和整页滚动条一致）：overlay-scrollbar.js 用同一套组件画一条横的，放在图下方，不占图的高度。
+           手机和没跑脚本时用浏览器自带的细滚动条。 */
         .custom-scrollbar { scrollbar-width: thin; scrollbar-color: rgba(229, 231, 235, 0.5) rgba(255, 255, 255, 0.1); }
+        .has-overlay-scrollbar .custom-scrollbar { scrollbar-width: none; }
+        .has-overlay-scrollbar .custom-scrollbar::-webkit-scrollbar { display: none; }
+        .overlay-scrollbar-host { position: relative; min-width: 0; }
+        .overlay-scrollbar[data-axis="x"] { --sb-thumb: linear-gradient(180deg, #b9b9c6, #ededf2 45%, #b9b9c6); position: absolute; top: calc(100% + 8px); right: 0; bottom: auto; left: 0; z-index: 1; width: auto; height: 12px; }
+        .overlay-scrollbar[data-axis="x"]::before { top: 50%; right: 0; bottom: auto; left: 0; width: auto; height: 1px; }
+        .overlay-scrollbar[data-axis="x"] .overlay-scrollbar__thumb { top: 50%; left: 0; height: 3px; margin: -1.5px 0 0; transition: height .2s ease, margin-top .2s ease; }
+        .overlay-scrollbar[data-axis="x"]:hover .overlay-scrollbar__thumb,
+        .overlay-scrollbar[data-axis="x"].is-dragging .overlay-scrollbar__thumb { height: 5px; margin: -2.5px 0 0; }
 
         /* 项目经历页：紫色只用于项目标签与关键结论 */
         #portfolio h5 > span.w-1\.5.h-1\.5.bg-purple-500.rounded-full {
@@ -1396,9 +1402,12 @@
         .veyra-process__title { color: #fff; font-weight: 700; font-size: 18px; margin: 0 0 8px; }
         .veyra-process__title span { font-size: 12px; color: var(--wr-muted, #9a9aa8); font-weight: 400; text-transform: uppercase; letter-spacing: .1em; margin-left: 8px; }
         .veyra-process__lead { color: var(--wr-body, #b9b9c6); font-size: 14px; line-height: 1.7; margin: 0 0 20px; }
-        .veyra-process__steps { list-style: none; padding: 0; margin: 0 0 28px; display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 12px; }
-        .veyra-process__steps li { border: 1px solid rgba(255,255,255,.1); border-radius: 8px; padding: 12px 14px; color: #d1d5db; font-size: 13px; line-height: 1.5; }
-        .veyra-process__steps b { display: block; color: var(--c-brand-soft); font-size: 12px; letter-spacing: .1em; margin-bottom: 4px; }
+        /* 五步是一条流程（用户 2026-12-29）：编号在线上，圆点是节点，连线从第一步走到最后一步；电脑横向，手机竖向 */
+        .veyra-process__steps { --step-gap: 24px; list-style: none; padding: 0; margin: 28px 0 48px; display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: var(--step-gap); }
+        .veyra-process__steps li { position: relative; color: #d1d5db; font-size: 13px; line-height: 1.5; text-wrap: balance; }
+        .veyra-process__steps b { display: block; color: var(--c-brand-soft); font-family: var(--font-display); font-size: 32px; line-height: 24px; letter-spacing: .02em; margin-bottom: 40px; }
+        .veyra-process__steps li::before { content: ""; position: absolute; top: 40px; left: 0; width: 7px; height: 7px; border-radius: 50%; background: var(--c-brand-soft); }
+        .veyra-process__steps li:not(:last-child)::after { content: ""; position: absolute; top: 43px; left: 15px; width: calc(100% + var(--step-gap) - 23px); height: 1px; background: var(--c-brand-soft); opacity: .6; }
         .veyra-process__pair { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
         .veyra-process__pair figure { margin: 0; }
         .veyra-process__pair img { display: block; width: 100%; aspect-ratio: 1440 / 921; object-fit: cover; object-position: top left; border-radius: 8px; border: 1px solid rgba(255,255,255,.1); }
@@ -1417,11 +1426,30 @@
         .veyra-process__swatches .is-chosen figcaption { color: var(--c-brand-soft); }
         @media (max-width: 767px) {
             .veyra-process__swatches { grid-template-columns: 1fr 1fr; }
-            .veyra-process__steps { grid-template-columns: 1fr; gap: 0; border: 1px solid rgba(255,255,255,.1); border-radius: 8px; }
-            .veyra-process__steps li { border: 0; border-radius: 0; padding: 10px 14px; display: flex; gap: 12px; }
-            .veyra-process__steps li + li { border-top: 1px solid rgba(255,255,255,.06); }
-            .veyra-process__steps b { display: inline; margin: 0; }
+            .veyra-process__steps { grid-template-columns: 1fr; gap: 0; margin: 20px 0 40px; }
+            .veyra-process__steps li { padding: 12px 0 12px 23px; display: flex; align-items: center; gap: 12px; }
+            .veyra-process__steps b { flex: none; min-width: 26px; margin: 0; font-size: 24px; line-height: 20px; }
+            .veyra-process__steps li::before { top: calc(50% - 3.5px); }
+            .veyra-process__steps li:not(:last-child)::after { top: calc(50% + 11.5px); left: 3px; width: 1px; height: calc(100% - 23px); }
             .veyra-process__pair { grid-template-columns: 1fr; gap: 20px; }
+        }
+        /* Lumina 8 个功能模块：不用方框，细线分栏；英文名 Alumni Sans 打头、中文名、说明三级。手机改成一行一个的列表，说明都从同一条竖线开始 */
+        .lumina-modules { margin: 48px 0 56px; }
+        .lumina-modules__title { color: #fff; font-weight: 700; font-size: 18px; margin: 0 0 20px; }
+        .lumina-modules__title span { font-size: 12px; color: var(--wr-muted); font-weight: 400; text-transform: uppercase; letter-spacing: .1em; margin-left: 8px; }
+        .lumina-modules__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 32px 24px; }
+        .lumina-modules__list li { border-top: 1px solid rgba(255,255,255,.16); padding-top: 16px; }
+        .lumina-modules__en { color: #fff; font-family: var(--font-display); font-weight: 700; font-size: 26px; line-height: 1; letter-spacing: .02em; margin: 0; }
+        .lumina-modules__cn { color: #d1d5db; font-weight: 600; font-size: 14px; line-height: 1.5; margin: 6px 0 0; }
+        .lumina-modules__desc { color: var(--wr-muted); font-size: 13px; line-height: 1.5; margin: 12px 0 0; }
+        @media (max-width: 767px) {
+            .lumina-modules { margin: 40px 0; }
+            .lumina-modules__title { margin-bottom: 16px; }
+            .lumina-modules__list { grid-template-columns: 1fr; gap: 0; border-bottom: 1px solid rgba(255,255,255,.16); }
+            .lumina-modules__list li { display: grid; grid-template-columns: 1fr 1fr; column-gap: 16px; padding: 14px 0 12px; }
+            .lumina-modules__en { font-size: 22px; }
+            .lumina-modules__cn { grid-column: 1; font-size: 13px; margin-top: 4px; }
+            .lumina-modules__desc { grid-column: 2; grid-row: 1 / span 2; align-self: center; margin: 0; }
         }
         /* 按岗位版本（role-versions.js）隐藏的作品、分类和菜单项 */
         [data-role-hidden] { display: none !important; }
@@ -2950,23 +2978,25 @@
                                 <span>AI Workflow</span> <span>LoRA Dataset</span> <span>Google AI Studio</span>
                             </div></div>
                         </div>
-                        <div class="lumina-hero relative isolate mb-6 md:mb-8">
+                        <div class="lumina-hero relative isolate">
                             <div class="lumina-frame">
                                     <div class="lumina-frame__bar" aria-hidden="true"><i></i><i></i><i></i></div>
                                     <img src="projectui/lumina-hub.jpg" loading="lazy" decoding="async" alt="Lumina 仪表盘：侧边栏汇总全部模块，主区为提示词技巧卡片与技术雷达" class="block w-full" data-lightbox-current>
                                 </div>
                         </div>
-                        <p class="text-[10px] md:text-xs text-gray-500 tracking-widest uppercase mb-3">8 个功能模块 · Modules</p>
-                        <ul class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4 mb-8">
-                            <li class="rounded-lg border border-white/10 bg-white/[0.02] px-4 py-3"><p class="text-sm text-gray-200">仪表盘</p><p class="text-[10px] text-gray-500 tracking-widest uppercase mt-0.5">Dashboard</p><p class="text-[11px] text-gray-500 mt-2">模型技巧与行业动态</p></li>
-                            <li class="rounded-lg border border-white/10 bg-white/[0.02] px-4 py-3"><p class="text-sm text-gray-200">打标引擎</p><p class="text-[10px] text-gray-500 tracking-widest uppercase mt-0.5">Tagging Engine</p><p class="text-[11px] text-gray-500 mt-2">LoRA 训练集批量打标</p></li>
-                            <li class="rounded-lg border border-white/10 bg-white/[0.02] px-4 py-3"><p class="text-sm text-gray-200">信息提取器</p><p class="text-[10px] text-gray-500 tracking-widest uppercase mt-0.5">The Juicer</p><p class="text-[11px] text-gray-500 mt-2">长内容提炼要点</p></li>
-                            <li class="rounded-lg border border-white/10 bg-white/[0.02] px-4 py-3"><p class="text-sm text-gray-200">提示词助手</p><p class="text-[10px] text-gray-500 tracking-widest uppercase mt-0.5">Prompt Assistant</p><p class="text-[11px] text-gray-500 mt-2">提示词润色与改写</p></li>
-                            <li class="rounded-lg border border-white/10 bg-white/[0.02] px-4 py-3"><p class="text-sm text-gray-200">提示词实验室</p><p class="text-[10px] text-gray-500 tracking-widest uppercase mt-0.5">Prompt Lab</p><p class="text-[11px] text-gray-500 mt-2">节点式提示词工作流</p></li>
-                            <li class="rounded-lg border border-white/10 bg-white/[0.02] px-4 py-3"><p class="text-sm text-gray-200">图像工作室</p><p class="text-[10px] text-gray-500 tracking-widest uppercase mt-0.5">Image Studio</p><p class="text-[11px] text-gray-500 mt-2">生图与编辑</p></li>
-                            <li class="rounded-lg border border-white/10 bg-white/[0.02] px-4 py-3"><p class="text-sm text-gray-200">视频实验室</p><p class="text-[10px] text-gray-500 tracking-widest uppercase mt-0.5">Video Lab</p><p class="text-[11px] text-gray-500 mt-2">镜头运动与机位导演</p></li>
-                            <li class="rounded-lg border border-white/10 bg-white/[0.02] px-4 py-3"><p class="text-sm text-gray-200">视觉分析仪</p><p class="text-[10px] text-gray-500 tracking-widest uppercase mt-0.5">Vision Analyzer</p><p class="text-[11px] text-gray-500 mt-2">图像反推与分析</p></li>
-                        </ul>
+                        <div class="lumina-modules">
+                            <h5 class="lumina-modules__title">8 个功能模块 <span>Modules</span></h5>
+                            <ul class="lumina-modules__list">
+                                <li><p class="lumina-modules__en">Dashboard</p><p class="lumina-modules__cn">仪表盘</p><p class="lumina-modules__desc">模型技巧与行业动态</p></li>
+                                <li><p class="lumina-modules__en">Tagging Engine</p><p class="lumina-modules__cn">打标引擎</p><p class="lumina-modules__desc">LoRA 训练集批量打标</p></li>
+                                <li><p class="lumina-modules__en">The Juicer</p><p class="lumina-modules__cn">信息提取器</p><p class="lumina-modules__desc">长内容提炼要点</p></li>
+                                <li><p class="lumina-modules__en">Prompt Assistant</p><p class="lumina-modules__cn">提示词助手</p><p class="lumina-modules__desc">提示词润色与改写</p></li>
+                                <li><p class="lumina-modules__en">Prompt Lab</p><p class="lumina-modules__cn">提示词实验室</p><p class="lumina-modules__desc">节点式提示词工作流</p></li>
+                                <li><p class="lumina-modules__en">Image Studio</p><p class="lumina-modules__cn">图像工作室</p><p class="lumina-modules__desc">生图与编辑</p></li>
+                                <li><p class="lumina-modules__en">Video Lab</p><p class="lumina-modules__cn">视频实验室</p><p class="lumina-modules__desc">镜头运动与机位导演</p></li>
+                                <li><p class="lumina-modules__en">Vision Analyzer</p><p class="lumina-modules__cn">视觉分析仪</p><p class="lumina-modules__desc">图像反推与分析</p></li>
+                            </ul>
+                        </div>
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 mb-12">
                             <figure class="m-0">
                                 <div class="lumina-frame">
