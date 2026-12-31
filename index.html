@@ -1397,8 +1397,8 @@
         /* 职业经历的标题组。手机：标题叠两行，排法同 PROJECT EXPERIENCE，字号间距按用户 2026-12-31 的改稿；英文、中文各一行，斜杠由换行代替 */
         .exp-head__label { color: #6b6a80; }
         @media (max-width: 767px) {
-            #experience { min-height: calc(100vh + 1px); padding-top: 132px; padding-bottom: 72px; }   /* 点进来正好占满一屏，不露出黑色页尾 */
-            #experience .exp-head { margin-bottom: 50px; }
+            #experience { min-height: calc(100vh + 1px); padding-top: clamp(72px, 10.8vh, 104px); padding-bottom: 72px; }   /* 点进来正好占满一屏，不露出黑色页尾 */
+            #experience .exp-head { margin-bottom: clamp(48px, 7.8vh, 76px); }
             #experience .exp-head__title { font-size: clamp(52px, 16.3vw, 128px); font-weight: 850; line-height: .7; letter-spacing: .005em; }
             #experience .exp-head__title > span, #experience .exp-head__label > span { display: block; }
             #experience .exp-head__title > span + span { margin-top: .13em; }
