@@ -1113,7 +1113,8 @@
             --c-lilac-200: #d8dcfe;   /* 浅薰衣草 */
             --font-display: 'Alumni Sans', 'Arial Narrow', 'PingFang SC', 'Microsoft YaHei', sans-serif;   /* 展示字体（2026-12-10 由 Cormorant 换成 Alumni Sans，和首页一致）：章节、区块、项目标题的英文；中文自动回落到无衬线 */
             --font-body: 'CJK Punctuation', Inter, 'Microsoft YaHei', '微软雅黑', 'PingFang SC', 'Heiti SC', system-ui, sans-serif;   /* 正文：英文和数字用 Inter，中文用微软雅黑 / 苹方（2026-12-27）。Tailwind 的 font-sans、font-inter 也指向这里 */
-            --font-mono: 'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace;   /* 唯一的等宽字体：标签、目录说明、加载页、ASCII 涟漪 */
+            --font-mono: 'IBM Plex Mono', ui-monospace, Menlo, Consolas, 'Microsoft YaHei', '微软雅黑', 'PingFang SC', monospace;   /* 唯一的等宽字体：标签、目录说明、加载页、ASCII 涟漪。
+               中文必须排在 monospace 前面：中文 Windows 的 Chrome 把等宽字体的中文交给新宋体，目录说明里的中文就变成了宋体（用户 2026-12-31 发现） */
         }
         .about-card { max-width: 1060px; margin: 0 auto; }
         .about-hello { position: relative; width: min(900px, 100%); margin: 0 auto 48px; display: flex; justify-content: center; align-items: center; }
@@ -1294,7 +1295,7 @@
         .chapter-directory__description {
             margin: 0;
             color: var(--c-lilac-200);
-            font-family: var(--font-mono), 'Microsoft YaHei', sans-serif;
+            font-family: var(--font-mono);
             font-size: clamp(12px, 1.05vw, 17px);
             line-height: 1.6;
             letter-spacing: .03em;
