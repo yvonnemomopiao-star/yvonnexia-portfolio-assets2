@@ -1148,8 +1148,11 @@
         .skill-chip:hover .skill-chip__icon { transform: translateY(-2px); border-color: #b9b9c4; box-shadow: 0 4px 12px rgba(0,0,0,.06); }
         .skill-chip__name { font-size: 11px; color: #6b6a80; text-align: center; line-height: 1.25; }
         @media (max-width: 767px) {
-            .about-card__panel { padding-bottom: 56px; }   /* 手机上内容到面板底边多留一点（用户 2026-12-31） */
-            .about-card__title--center { font-size: 32px; gap: 12px; white-space: nowrap; }
+            .about-card__panel { padding-top: 37px; padding-bottom: 56px; }   /* 手机上内容到面板底边多留一点（用户 2026-12-31） */
+            /* PERSONAL SUMMARY 按用户 2026-12-31 的改稿：字放大、两颗星推到正文左右边线。
+               标题属于下面的正文，所以离面板顶边（看得见的约 56px，和底边一样）比离正文（约 36px）远 */
+            .about-card__title--center { font-size: min(40px, 10.3vw); letter-spacing: -.015em; justify-content: space-between; gap: 10px; margin-bottom: 2px; white-space: nowrap; }
+            .about-card__title--center .about-card__mark { font-size: .45em; }
             .about-card__grid { display: flex; flex-direction: column; gap: 36px; margin-top: 40px; }
             .about-card__col { display: contents; }
             .about-card #skills { order: -1; }   /* 手机上 AI 技能紧跟在个人总结后面 */
