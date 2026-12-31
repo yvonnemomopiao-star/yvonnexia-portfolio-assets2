@@ -530,7 +530,8 @@
 
         /* Keep the header glass on a sibling layer so dropdowns can blur the page. */
         #nav-light,
-        #backToTop {
+        #backToTop,
+        html[data-footer="lilac"] #backToTop {
             --nav-glass-bg: rgba(236, 234, 253, .42);   /* 2026-12-11 用户：已有模糊，底色再通透些（原 .6） */
             --nav-glass-border: rgba(178, 184, 248, .3);   /* 2026-12-11 分割线减弱（原 .5） */
             --nav-glass-shadow: none;
@@ -538,7 +539,8 @@
             --nav-icon-hover: var(--c-brand-ink);
         }
         #nav-dark,
-        #backToTop[data-theme="dark"] {
+        #backToTop[data-theme="dark"],
+        html[data-footer="black"] #backToTop {   /* 压在页尾上时跟页尾走，见 footer-theme.js */
             --nav-glass-bg: rgba(10, 10, 10, .5);   /* 原 .7，同上 */
             --nav-glass-border: rgba(255, 255, 255, .1);
             --nav-glass-shadow: 0 4px 30px rgba(0, 0, 0, .5);
@@ -827,10 +829,15 @@
             transition: opacity .3s ease;
             cursor: pointer;
         }
-        .overlay-scrollbar[data-theme="dark"] {
+        .overlay-scrollbar[data-theme="dark"],
+        html[data-footer="black"] .overlay-scrollbar {
             --nav-glass-bg: rgba(10, 10, 10, .5);
             --nav-glass-border: rgba(255, 255, 255, .1);
             --sb-thumb: linear-gradient(90deg, #b9b9c6, #ededf2 45%, #b9b9c6);
+        }
+        html[data-footer="lilac"] .overlay-scrollbar {   /* 作品集的浅色页尾上用深色滑块 */
+            --nav-glass-border: rgba(107, 106, 128, .25);
+            --sb-thumb: linear-gradient(90deg, #6b6a80, #4b4a5e 50%, #6b6a80);
         }
         /* 直角版（用户 2026-12-14：胶囊不搭报纸风） */
         /* B 版：细线轨道 + 方块滑块（像报纸的分栏线） */
@@ -1382,6 +1389,13 @@
             .chapter-head__quote::after { bottom: -.1em; }
         }
         .display-h2--sm { font-size: clamp(40px, 6vw, 92px); }   /* WORK EXPERIENCE：比 PROJECT EXPERIENCE 小一档 */
+        /* 作品集页尾用浅薰衣草色：前面整页是黑的，黑接黑看不出页尾从哪里开始。首页前面是浅色，页尾保持黑色 */
+        #contact .text-gray-600 { color: #8a8a98; }
+        #contact[data-tone="lilac"] { background: var(--c-lilac-200); color: #1f1d2e; }
+        #contact[data-tone="lilac"] .text-gray-400 { color: #4b4a5e; }
+        #contact[data-tone="lilac"] .text-gray-600 { color: #6b6a80; }
+        #contact[data-tone="lilac"] .border { border-color: rgba(31, 29, 46, .4); }
+        #contact[data-tone="lilac"] .border:hover { background: #1f1d2e; border-color: #1f1d2e; color: #fff; }
         .display-h2--contact { font-size: clamp(40px, 4.6vw, 64px); }   /* LET'S CONNECT：和 PERSONAL SUMMARY 同一档 */
         .proj-title { font-family: var(--font-display); font-weight: 700; font-size: clamp(28px, 2.9vw, 42px); line-height: 1.18; letter-spacing: .01em; text-wrap: balance; }
         /* 项目标题组：看得见的空白以标签字高为 1 份：标题→中文 1.5 份，中文→标签 2 份，标签两行之间 1 份。
@@ -2164,7 +2178,7 @@
 
         <!-- ================= 视图 B：独立作品集视图 (SPA跳转目标) ================= -->
         <div id="view-portfolio" class="view-hidden bg-black min-h-screen">
-            <section id="portfolio" class="w-full bg-black text-white relative z-40 pt-[200px] pb-48">
+            <section id="portfolio" class="w-full bg-black text-white relative z-40 pt-[200px] flow-root">
                 
                 <!-- 🌟 分类 1：AI 参与视觉项目 -->
                 <div id="ai-production" class="chapter-head max-w-[1440px] mx-auto px-6 md:px-12 relative z-10">
@@ -3148,7 +3162,7 @@
     </div>
 
     <!-- 底部 Contact -->
-    <footer id="contact" class="w-full bg-black text-white px-6 py-20 text-center relative z-40">
+    <footer id="contact" class="w-full bg-black text-white px-6 pt-20 pb-28 md:pb-20 text-center relative z-40">
         <h2 class="display-h2 display-h2--contact mb-8">LET'S CONNECT</h2>
         <p class="text-gray-400 mb-8 text-balance">Feel free to reach out for collaborations or just say hi.</p>
         <div class="flex flex-wrap items-center justify-center gap-6 mt-8">
@@ -3859,6 +3873,7 @@
     <!-- 首屏 → 作品章节目录 的像素入侵滚动衔接 -->
     <script src="pixel-rise.js" defer></script>
     <script src="overlay-scrollbar.js" defer></script>
+    <script src="footer-theme.js" defer></script>
     <!-- 首页 ⇄ 作品集 跳转时的像素转场：已停用，想启用时取消下一行的注释 -->
     <!-- <script src="pixel-transition.js" defer></script> -->
     <script>
