@@ -1398,7 +1398,7 @@
         @media (min-width: 768px) { #portfolio::after { width: min(100% - 96px, 1344px); } }
         #contact .text-gray-600 { color: #8a8a98; }
         /* 职业经历的标题组。手机：标题叠两行，排法同 PROJECT EXPERIENCE，字号间距按用户 2026-12-31 的改稿；英文、中文各一行，斜杠由换行代替 */
-        .exp-head__label { color: #8a8a98; }   /* 用户 2026-12-31：比 #6b6a80 浅一档 */
+        .exp-head__label, .exp-foot__text { color: #8a8a98; }   /* A JOURNEY 和小字同一个灰（用户 2026-12-31 要求统一，原来是紫色 40%） */   /* 用户 2026-12-31：比 #6b6a80 浅一档 */
         @media (max-width: 767px) {
             #experience { min-height: calc(100vh + 1px); padding-block: 56px; display: flex; flex-direction: column; justify-content: center; }   /* 点进来正好占满一屏，不露出黑色页尾；内容上下居中 */
             #experience .exp-head { margin-bottom: clamp(48px, 7.8vh, 76px); }
@@ -1415,7 +1415,7 @@
             #experience .exp-head__title { order: 1; position: relative; margin-bottom: calc(-1 * clamp(40px, 11vw, 56px)); }
             #experience .exp-books { order: 2; }
             #experience .exp-head__label { order: 3; margin: 28px 0 0; }
-            #experience .exp-foot { order: 4; margin-top: 22px; }
+            #experience .exp-foot { order: 0; margin: 0 0 18px; }   /* 用户 2026-12-31：A JOURNEY 放在书下面奇怪，挪到大字上方当引子 */
             #experience .exp-head__label > span:first-child::before, #experience .exp-head__label > span:first-child::after { display: none; }
             #experience .exp-head__title { order: 2; font-size: clamp(70px, 24.6vw, 140px); color: transparent; -webkit-text-stroke: 1.5px #fff; opacity: 1; filter: none; }
             #experience .exp-books { position: relative; z-index: 1; }
@@ -2231,7 +2231,7 @@
                     </div>
                     
                     <div class="exp-foot text-center mt-6">
-                        <p class="text-[11px] text-purple-900/40 tracking-[0.3em] font-medium uppercase mix-blend-multiply">A Journey Through Time</p>
+                        <p class="exp-foot__text text-[11px] tracking-[0.3em] font-medium uppercase">A Journey Through Time</p>
                     </div>
                 </div>
             </section>
