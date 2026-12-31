@@ -1400,7 +1400,7 @@
         /* 职业经历的标题组。手机：标题叠两行，排法同 PROJECT EXPERIENCE，字号间距按用户 2026-12-31 的改稿；英文、中文各一行，斜杠由换行代替 */
         .exp-head__label { color: #8a8a98; }   /* 用户 2026-12-31：比 #6b6a80 浅一档 */
         @media (max-width: 767px) {
-            #experience { min-height: calc(100vh + 1px); padding-top: clamp(72px, 10.8vh, 104px); padding-bottom: 72px; }   /* 点进来正好占满一屏，不露出黑色页尾 */
+            #experience { min-height: calc(100vh + 1px); padding-block: 56px; display: flex; flex-direction: column; justify-content: center; }   /* 点进来正好占满一屏，不露出黑色页尾；内容上下居中 */
             #experience .exp-head { margin-bottom: clamp(48px, 7.8vh, 76px); }
             #experience .exp-head__title { font-size: clamp(52px, 16.3vw, 128px); font-weight: 850; line-height: .7; letter-spacing: .005em; }
             #experience .exp-head__title > span, #experience .exp-head__label > span { display: block; }
@@ -1409,8 +1409,13 @@
             #experience .exp-head__label > span:first-child { display: flex; justify-content: center; align-items: center; gap: 18px; white-space: nowrap; }
             #experience .exp-head__label > span:first-child::before, #experience .exp-head__label > span:first-child::after { content: ""; flex: 0 1 45px; height: 2px; background: currentColor; }   /* 两侧短线：用户改稿 */
             /* 用户 2026-12-31 选定：大字压在书后面，小字移到大字上面，去掉两侧短线。白色实心会和白书脊连成一片，所以用描边 */
-            #experience .exp-head { position: relative; display: flex; flex-direction: column; margin-bottom: calc(-1 * clamp(40px, 11vw, 56px)); }
-            #experience .exp-head__label { order: 1; margin: 0 0 22px; }
+            /* 用户 2026-12-31：两行小字移到书下面。标题组拆开（display: contents），按 大字 → 书 → 小字 → A JOURNEY 排 */
+            #experience > div { display: flex; flex-direction: column; }
+            #experience .exp-head { display: contents; }
+            #experience .exp-head__title { order: 1; position: relative; margin-bottom: calc(-1 * clamp(40px, 11vw, 56px)); }
+            #experience .exp-books { order: 2; }
+            #experience .exp-head__label { order: 3; margin: 28px 0 0; }
+            #experience .exp-foot { order: 4; margin-top: 22px; }
             #experience .exp-head__label > span:first-child::before, #experience .exp-head__label > span:first-child::after { display: none; }
             #experience .exp-head__title { order: 2; font-size: clamp(70px, 24.6vw, 140px); color: transparent; -webkit-text-stroke: 1.5px #fff; opacity: 1; filter: none; }
             #experience .exp-books { position: relative; z-index: 1; }
