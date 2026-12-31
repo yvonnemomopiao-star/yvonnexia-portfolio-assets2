@@ -45,3 +45,7 @@ const classSizes = (text) => [...text.matchAll(/text-\[(\d*\.?\d+)px\]/g)].map((
 for (const size of classSizes(html.slice(0, start) + html.slice(end))) assert.ok(size >= MIN, `text-[${size}px] 低于 ${MIN}px`);
 for (const size of classSizes(html.slice(start, end))) assert.ok(size >= MIN || size === 8 || size === 10, `作品区 text-[${size}px] 没有被抬到 ${MIN}px`);
 console.log('fonts: ok');
+
+// 等宽字体里的中文要先落到微软雅黑 / 苹方，不能先碰到 monospace（中文 Windows 会给新宋体）
+const monoStack = html.match(/--font-mono:\s*([^;]+);/)[1];
+assert.ok(monoStack.indexOf('Microsoft YaHei') > -1 && monoStack.indexOf('Microsoft YaHei') < monoStack.lastIndexOf('monospace'), '--font-mono 里微软雅黑要排在 monospace 前面');
