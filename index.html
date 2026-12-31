@@ -1388,15 +1388,15 @@
         #portfolio::after { content: ""; display: block; width: min(100% - 48px, 1344px); margin: 0 auto; border-top: 1px solid rgba(255, 255, 255, .2); }
         @media (min-width: 768px) { #portfolio::after { width: min(100% - 96px, 1344px); } }
         #contact .text-gray-600 { color: #8a8a98; }
-        /* 职业经历的标题组。手机：标题叠两行，和 PROJECT EXPERIENCE 同一套；英文、中文各一行，斜杠由换行代替 */
+        /* 职业经历的标题组。手机：标题叠两行，排法同 PROJECT EXPERIENCE，字号约八成（用户 2026-12-31）；英文、中文各一行，斜杠由换行代替 */
         .exp-head__label { color: #6b6a80; }
         @media (max-width: 767px) {
             #experience { padding-top: 72px; padding-bottom: 72px; }
             #experience .exp-head { margin-bottom: 56px; }
-            #experience .exp-head__title { font-size: clamp(56px, 17.6vw, 144px); font-weight: 850; line-height: .7; letter-spacing: .005em; }
+            #experience .exp-head__title { font-size: clamp(46px, 14.4vw, 112px); font-weight: 850; line-height: .7; letter-spacing: .005em; }
             #experience .exp-head__title > span, #experience .exp-head__label > span { display: block; }
             #experience .exp-head__title > span + span { margin-top: .13em; }
-            #experience .exp-head__label { margin-top: 24px; font-size: 13px; line-height: 1.4; letter-spacing: .06em; }
+            #experience .exp-head__label { margin-top: 20px; font-size: 13px; line-height: 1.4; letter-spacing: .06em; }
             #experience .exp-head__label > .exp-head__slash { display: none; }
             #experience .exp-head__label > span:last-child { margin-top: 6px; font-size: 15px; font-weight: 400; letter-spacing: .02em; }
             #experience .min-h-\[350px\] { min-height: 0; }
@@ -3480,7 +3480,9 @@
                         if (target) {
                             // 板块上边正好停在导航栏底边，不露出上一个板块；多滚 1px 盖住小数像素。
                             // 滚动途中深浅两条导航会轮流显示，隐藏的那条高度是 0，所以取大的
-                            const scrollToTarget = () => window.scrollTo({ top: Math.ceil(target.getBoundingClientRect().top - document.body.getBoundingClientRect().top) - Math.max(navLight.offsetHeight, navDark.offsetHeight) + 1, behavior: 'smooth' });
+                            // 用 offsetTop 累加而不是 getBoundingClientRect：从作品集切回来时有上移的入场动画，后者会量偏十几像素
+                            const pageTop = () => { let y = 0; for (let node = target; node; node = node.offsetParent) y += node.offsetTop; return y; };
+                            const scrollToTarget = () => window.scrollTo({ top: pageTop() - Math.max(navLight.offsetHeight, navDark.offsetHeight) + 1, behavior: 'smooth' });
                             scrollToTarget();
                             keepScrollTarget(viewMain, scrollToTarget);
                         }
