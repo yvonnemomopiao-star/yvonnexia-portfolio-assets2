@@ -1120,7 +1120,9 @@
         .about-card__title { align-items: baseline; }
         .about-card__mark { color: var(--c-brand-soft); font-size: .63em; line-height: 1; position: relative; top: -.06em; }
         .about-card__title--icon { align-items: center; }
-        .about-card__icon { flex: none; width: 24px; height: 24px; fill: var(--c-brand-soft); }
+        /* 粗描边图标：线宽 2.8（24 格），直角转折，和奖章的圆环一样粗 */
+        .about-card__icon { flex: none; width: clamp(24px, 2.2vw, 28px); height: clamp(24px, 2.2vw, 28px); fill: none; stroke: var(--c-brand-soft); stroke-width: 2.8; }
+        .about-card__icon .fill { fill: var(--c-brand-soft); stroke: none; }
         .about-card__summary { color: #4b4a5e; font-size: 15px; line-height: 1.75; display: grid; gap: 14px; }
         .about-card__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 clamp(32px, 7vw, 96px); margin-top: 56px; }
         .about-card__col { display: grid; align-content: start; gap: 48px; min-width: 0; }
@@ -2058,7 +2060,7 @@
                         <div class="about-card__grid">
                             <div class="about-card__col">
                                 <section class="about-block" aria-labelledby="about-contact">
-                                    <h3 id="about-contact" class="about-card__title about-card__title--icon"><svg class="about-card__icon" aria-hidden="true" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M2 5h20l-10 7.6zM2 7.6V19h20V7.6l-10 7.6z"/></svg>CONTACT</h3>
+                                    <h3 id="about-contact" class="about-card__title about-card__title--icon"><svg class="about-card__icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M2.5 5h19v14h-19z"/><path d="m3 6.5 9 7 9-7"/></svg>CONTACT</h3>
                                     <ul class="about-list">
                                         <li><span aria-hidden="true">✦</span><span>姓名：夏怡静</span></li>
                                         <li><span aria-hidden="true">✦</span><span>电话：15821344318</span></li>
@@ -2069,11 +2071,11 @@
                                     </ul>
                                 </section>
                                 <section class="about-block" aria-labelledby="about-tech">
-                                    <h3 id="about-tech" class="about-card__title about-card__title--icon"><svg class="about-card__icon" aria-hidden="true" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 1.5 18 11l-3.6 7.5H9.6L6 11zM11.2 5.8v4.4a2 2 0 1 0 1.6 0V5.8zM8.5 20h7v2.8h-7z"/></svg>TECHNICAL SKILLS</h3>
+                                    <h3 id="about-tech" class="about-card__title about-card__title--icon"><svg class="about-card__icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3 18.5 11.5 15.5 18h-7L5.5 11.5z"/><path d="M12 3v9"/><path d="M7 22h10"/></svg>TECHNICAL SKILLS</h3>
                                     <ul class="skill-grid"><li class="skill-chip"><span class="skill-chip__icon"><img src="https://res.cloudinary.com/duzkdvaki/image/upload/q_auto/f_auto/v1792680826/01ps_qs0jii.png" alt="" loading="lazy" decoding="async"></span><span class="skill-chip__name">Photoshop</span></li><li class="skill-chip"><span class="skill-chip__icon"><img src="https://res.cloudinary.com/duzkdvaki/image/upload/q_auto/f_auto/v1792680825/02ai_alrynp.png" alt="" loading="lazy" decoding="async"></span><span class="skill-chip__name">Illustrator</span></li><li class="skill-chip"><span class="skill-chip__icon"><img src="https://res.cloudinary.com/duzkdvaki/image/upload/q_auto/f_auto/v1792680825/03ae_avrpab.png" alt="" loading="lazy" decoding="async"></span><span class="skill-chip__name">After Effects</span></li><li class="skill-chip"><span class="skill-chip__icon"><img src="https://res.cloudinary.com/duzkdvaki/image/upload/q_auto/f_auto/v1792680826/04blender_kygmed.png" alt="" loading="lazy" decoding="async"></span><span class="skill-chip__name">Blender</span></li><li class="skill-chip"><span class="skill-chip__icon"><img src="https://res.cloudinary.com/duzkdvaki/image/upload/q_auto/f_auto/v1792680826/05capcut_dgrt4f.png" alt="" loading="lazy" decoding="async"></span><span class="skill-chip__name">CapCut</span></li><li class="skill-chip"><span class="skill-chip__icon"><img src="https://res.cloudinary.com/duzkdvaki/image/upload/q_auto/f_auto/v1792680826/06figma_dkcise.png" alt="" loading="lazy" decoding="async"></span><span class="skill-chip__name">Figma</span></li><li class="skill-chip"><span class="skill-chip__icon"><img src="https://res.cloudinary.com/duzkdvaki/image/upload/q_auto/f_auto/v1792680826/07procreate_l0u50z.png" alt="" loading="lazy" decoding="async"></span><span class="skill-chip__name">Procreate</span></li></ul>
                                 </section>
                                 <section class="about-block" aria-labelledby="about-honors">
-                                    <h3 id="about-honors" class="about-card__title about-card__title--icon"><svg class="about-card__icon" aria-hidden="true" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M6 2.5h12V10a6 6 0 0 1-12 0zM5 4.5H1.5V7A5.5 5.5 0 0 0 6 12.4l-.8-2.2A3.4 3.4 0 0 1 3.5 7V6.5H5zM19 4.5h3.5V7a5.5 5.5 0 0 1-4.5 5.4l.8-2.2A3.4 3.4 0 0 0 20.5 7V6.5H19zM11 16.5h2v3h4v2.3H7v-2.3h4z"/></svg>HONORS &amp; AWARDS</h3>
+                                    <h3 id="about-honors" class="about-card__title about-card__title--icon"><svg class="about-card__icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 3.5h8V10a4 4 0 0 1-8 0z"/><path d="M8 5H2.9v1.5A4.5 4.5 0 0 0 7.4 11M16 5h5.1v1.5a4.5 4.5 0 0 1-4.5 4.5"/><path d="M12 14v7M6.5 21.5h11"/></svg>HONORS &amp; AWARDS</h3>
                                     <ul class="about-list">
                                         <li><span aria-hidden="true">✦</span><span>东方之星“香港永发杯”包装设计大赛（铜奖）</span></li>
                                         <li><span aria-hidden="true">✦</span><span>毕业作品留校，并被加入学校宣传短片</span></li>
@@ -2082,11 +2084,11 @@
                             </div>
                             <div class="about-card__col">
                                 <section id="skills" class="about-block" aria-labelledby="about-ai">
-                                    <h3 id="about-ai" class="about-card__title about-card__title--icon"><svg class="about-card__icon" aria-hidden="true" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M11 2h2v4h8v14H3V6h8zM7 10.5v4h3v-4zM14 10.5v4h3v-4z"/></svg>AI SKILLS</h3>
+                                    <h3 id="about-ai" class="about-card__title about-card__title--icon"><svg class="about-card__icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 8h18v12H3z"/><path d="M12 8V2.5M9 11.8v4.4M15 11.8v4.4"/></svg>AI SKILLS</h3>
                                     <ul class="skill-grid skill-grid--ai"><li class="skill-chip"><span class="skill-chip__icon"><img src="https://res.cloudinary.com/duzkdvaki/image/upload/q_auto/f_auto/v1792681105/01claude_logo_i37mvc.png" alt="" loading="lazy" decoding="async"></span><span class="skill-chip__name">Claude</span></li><li class="skill-chip"><span class="skill-chip__icon"><img src="https://res.cloudinary.com/duzkdvaki/image/upload/q_auto/f_auto/v1792681105/02codex_odsazp.png" alt="" loading="lazy" decoding="async"></span><span class="skill-chip__name">Codex</span></li><li class="skill-chip"><span class="skill-chip__icon"><img src="https://res.cloudinary.com/duzkdvaki/image/upload/q_auto/f_auto/v1792681105/03comfyui_unbmau.png" alt="" loading="lazy" decoding="async"></span><span class="skill-chip__name">ComfyUI</span></li><li class="skill-chip"><span class="skill-chip__icon"><img src="https://res.cloudinary.com/duzkdvaki/image/upload/q_auto/f_auto/v1792681105/04gemini_rnwg6h.png" alt="" loading="lazy" decoding="async"></span><span class="skill-chip__name">Gemini</span></li><li class="skill-chip"><span class="skill-chip__icon"><img src="https://res.cloudinary.com/duzkdvaki/image/upload/q_auto/f_auto/v1792681105/05seedance_lat97k.png" alt="" loading="lazy" decoding="async"></span><span class="skill-chip__name">Seedance</span></li><li class="skill-chip"><span class="skill-chip__icon"><img src="https://res.cloudinary.com/duzkdvaki/image/upload/q_auto/f_auto/v1792681106/06MJ_cmcoln.png" alt="" loading="lazy" decoding="async"></span><span class="skill-chip__name">Midjourney</span></li><li class="skill-chip"><span class="skill-chip__icon"><img src="https://res.cloudinary.com/duzkdvaki/image/upload/q_auto/f_auto/v1792681106/07higgisfield_ctwkcg.png" alt="" loading="lazy" decoding="async"></span><span class="skill-chip__name">Higgsfield</span></li><li class="skill-chip"><span class="skill-chip__icon"><img src="https://res.cloudinary.com/duzkdvaki/image/upload/q_auto/f_auto/v1792681104/08veo_l6cx2f.png" alt="" loading="lazy" decoding="async"></span><span class="skill-chip__name">Veo</span></li></ul>
                                 </section>
                                 <section class="about-block" aria-labelledby="about-edu">
-                                    <h3 id="about-edu" class="about-card__title about-card__title--icon"><svg class="about-card__icon" aria-hidden="true" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 3.5 1 9l11 5.5L23 9zM5 12.8V18c2 1.5 4.4 2.2 7 2.2s5-.7 7-2.2v-5.2l-7 3.5zM21.3 11.2h1.7V18h-1.7z"/></svg>EDUCATION</h3>
+                                    <h3 id="about-edu" class="about-card__title about-card__title--icon"><svg class="about-card__icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5 20 9.5 12 14 4 9.5z"/><path d="M6.5 12.5v4.8c3.2 2.6 7.8 2.6 11 0v-4.8"/></svg>EDUCATION</h3>
                                     <ul class="about-list">
                                         <li><span aria-hidden="true">✦</span><span>学校：上海理工大学</span></li>
                                         <li><span aria-hidden="true">✦</span><span>专业：动画</span></li>
@@ -2094,7 +2096,7 @@
                                     </ul>
                                 </section>
                                 <section class="about-block" aria-labelledby="about-cert">
-                                    <h3 id="about-cert" class="about-card__title about-card__title--icon"><svg class="about-card__icon" aria-hidden="true" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 1.5a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM12 5.3a3.2 3.2 0 1 1 0 6.4 3.2 3.2 0 0 1 0-6.4zM7.6 16.1 6.3 23 12 20.3 17.7 23l-1.3-6.9a8.7 8.7 0 0 1-8.8 0z"/></svg>CERTIFICATIONS</h3>
+                                    <h3 id="about-cert" class="about-card__title about-card__title--icon"><svg class="about-card__icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="5.6"/><path class="fill" d="M7.6 16.1 6.3 23 12 20.3 17.7 23l-1.3-6.9a8.7 8.7 0 0 1-8.8 0z"/></svg>CERTIFICATIONS</h3>
                                     <ul class="about-list">
                                         <li><span aria-hidden="true">✦</span><span>高级漫画师</span></li>
                                         <li><span aria-hidden="true">✦</span><span>大学英语四级</span></li>
