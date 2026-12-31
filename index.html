@@ -1399,7 +1399,8 @@
         @media (min-width: 768px) { #portfolio::after { width: min(100% - 96px, 1344px); } }
         #contact .text-gray-600 { color: #8a8a98; }
         /* 职业经历的标题组。手机：标题叠两行，排法同 PROJECT EXPERIENCE，字号间距按用户 2026-12-31 的改稿；英文、中文各一行，斜杠由换行代替 */
-        .exp-head__label, .exp-foot__text { color: #8a8a98; }   /* A JOURNEY 和小字同一个灰（用户 2026-12-31 要求统一，原来是紫色 40%） */   /* 用户 2026-12-31：比 #6b6a80 浅一档 */
+        .exp-head__label { color: #8a8a98; }
+        .exp-foot__text { color: var(--c-brand-soft); }   /* A JOURNEY 是氛围标语，和灰色操作说明分开，用站里的浅紫 #8f77e9（2026-12-31；原来是紫色 40% + 混合模式） */   /* 用户 2026-12-31：比 #6b6a80 浅一档 */
         @media (max-width: 767px) {
             #experience { min-height: calc(100vh + 1px); padding-block: 40px; display: grid; grid-template-rows: 1fr auto 2fr; }   /* 点进来正好占满一屏，不露出黑色页尾。
                剩下的空白上 1 份、下 2 份：数学上的正中看起来偏下，上方会显得空（用户 2026-12-31） */
