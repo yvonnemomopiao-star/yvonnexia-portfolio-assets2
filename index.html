@@ -1432,6 +1432,21 @@
             #experience .experience-card:nth-child(6) img { height: calc(421 * var(--s)); }
             #experience .exp-foot { margin-top: calc(28 * var(--s)); }
         }
+        /* 宽屏（≥1100px）：方案 B（用户 2026-12-31 选定）。标题叠两行放左边，和手机版同一套；
+           标题顶边对齐最高那本书，小字底边对齐书底。更窄的屏幕放不下左右两栏，保持上面的居中排法 */
+        @media (min-width: 1100px) {
+            #experience { --s: clamp(.7px, min((100vh - 65px) / 780, 100vw / 1560), 1.2px); }
+            #experience > div { max-width: none; display: grid; grid-template-columns: auto auto; justify-content: center; align-items: end; column-gap: calc(96 * var(--s)); }
+            #experience .exp-head { grid-column: 1; grid-row: 1; align-self: stretch; margin: 0; padding-bottom: 4px; display: flex; flex-direction: column; justify-content: space-between; text-align: left; }
+            #experience .exp-books { grid-column: 2; grid-row: 1; }
+            #experience .exp-foot { grid-column: 2; grid-row: 2; }
+            #experience .exp-head__title { font-size: calc(140 * var(--s)); line-height: .7; }   /* 字重、字距沿用上面（用户选回的 800 / .02em） */
+            #experience .exp-head__title > span, #experience .exp-head__label > span { display: block; }
+            #experience .exp-head__title > span + span { margin-top: .13em; }
+            #experience .exp-head__label > .exp-head__slash { display: none; }
+            #experience .exp-head__label { margin-top: 0; font-size: max(12px, 15 * var(--s)); letter-spacing: .06em; }
+            #experience .exp-head__label > span:last-child { margin-top: 8px; font-size: max(13px, 17 * var(--s)); font-weight: 400; letter-spacing: .02em; }
+        }
         .display-h2--contact { font-size: clamp(40px, 4.6vw, 64px); }   /* LET'S CONNECT：和 PERSONAL SUMMARY 同一档 */
         .proj-title { font-family: var(--font-display); font-weight: 700; font-size: clamp(28px, 2.9vw, 42px); line-height: 1.18; letter-spacing: .01em; text-wrap: balance; }
         /* 项目标题组：看得见的空白以标签字高为 1 份：标题→中文 1.5 份，中文→标签 2 份，标签两行之间 1 份。
