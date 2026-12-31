@@ -1412,10 +1412,10 @@
         /* 电脑：整个板块按用户 2026-12-31 的参考图等比缩放，点进来一屏看全。
            --s 是缩放比例：书脊图原始大小 = 1；屏幕矮就整体缩小。上限 1.2，因为书脊图只有 1 倍尺寸，再放大会糊 */
         @media (min-width: 768px) {
-            #experience { --s: clamp(.7px, min((100vh - 65px) / 928, 100vw / 700), 1.2px); min-height: calc(100vh - 64px); padding-block: 0; display: grid; align-content: center; }
+            #experience { --s: clamp(.7px, min((100vh - 65px) / 938, 100vw / 700), 1.2px); min-height: calc(100vh - 64px); padding-block: 0; display: grid; align-content: center; }
             #experience .exp-head { margin-bottom: calc(96 * var(--s)); }
-            #experience .exp-head__title { font-size: calc(82 * var(--s)); font-weight: 850; line-height: .72; letter-spacing: .07em; margin-right: -.07em; white-space: nowrap; }
-            #experience .exp-head__label { margin-top: calc(23 * var(--s)); font-size: max(12px, 14.3 * var(--s)); line-height: 1.2; letter-spacing: .1em; }
+            #experience .exp-head__title { font-size: calc(88 * var(--s)); font-weight: 800; line-height: .72; letter-spacing: .02em; white-space: nowrap; }   /* 字重、字距用户 2026-12-31 选回原来的 */
+            #experience .exp-head__label { margin-top: calc(28 * var(--s)); font-size: max(12px, 14.3 * var(--s)); line-height: 1.2; letter-spacing: .1em; }
             #experience .exp-books { min-height: 0; gap: calc(12 * var(--s)); padding: 0; }
             #experience .experience-card { flex: none; margin-inline: 0; }
             #experience .experience-card:first-child { margin-right: calc(36 * var(--s)); }
