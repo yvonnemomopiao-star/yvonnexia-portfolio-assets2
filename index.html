@@ -1128,6 +1128,12 @@
         /* ✦ 和大写字母同高（Alumni Sans 大写高 ≈ .6em，✦ 字形 ≈ .95em → .63em），两者都坐在基线上，所以上下居中 */
         .about-card__title { align-items: baseline; }
         .about-card__mark { color: var(--c-brand-soft); font-size: .63em; line-height: 1; position: relative; top: -.06em; }
+        /* PERSONAL SUMMARY 两侧的星星画成图形，不用 ✦ 字符：各系统给 ✦ 的字体不同（Windows 是 Segoe UI Symbol），高低会跑。
+           图形永远对准标题的中线（2026-12-31 用户发现手机上星星往下沉） */
+        .about-card__title--center { align-items: center; }
+        .about-card__title--center .about-card__mark { flex: none; width: 1em; height: 1em; top: var(--mark-y, -.04em); color: transparent; overflow: hidden; background: var(--c-brand-soft);
+            -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0C12.8 7.2 16.8 11.2 24 12C16.8 12.8 12.8 16.8 12 24C11.2 16.8 7.2 12.8 0 12C7.2 11.2 11.2 7.2 12 0Z'/%3E%3C/svg%3E") center / contain no-repeat;
+            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0C12.8 7.2 16.8 11.2 24 12C16.8 12.8 12.8 16.8 12 24C11.2 16.8 7.2 12.8 0 12C7.2 11.2 11.2 7.2 12 0Z'/%3E%3C/svg%3E") center / contain no-repeat; }
         .about-card__title--icon { align-items: center; }
         /* 粗描边图标：线宽 2.8（24 格），直角转折，和奖章的圆环一样粗 */
         .about-card__icon { flex: none; width: clamp(24px, 2.2vw, 28px); height: clamp(24px, 2.2vw, 28px); fill: none; stroke: var(--c-brand-soft); stroke-width: 2.8; }
@@ -1153,7 +1159,8 @@
             /* PERSONAL SUMMARY 按用户 2026-12-31 的改稿：字放大、两颗星推到正文左右边线。
                标题属于下面的正文，所以离面板顶边（看得见的约 56px，和底边一样）比离正文（约 36px）远 */
             .about-card__title--center { font-size: min(40px, 10.3vw); letter-spacing: -.015em; justify-content: space-between; gap: 10px; margin-bottom: 2px; white-space: nowrap; }
-            .about-card__title--center .about-card__mark { font-size: .45em; }
+            .about-card__title--center { align-items: center; }   /* 星星对准大写字母的中线，不跟基线（2026-12-31 用户发现星星往下沉） */
+            .about-card__title--center .about-card__mark { font-size: .62em; }
             .about-card__grid { display: flex; flex-direction: column; gap: 36px; margin-top: 40px; }
             .about-card__col { display: contents; }
             .about-card #skills { order: -1; }   /* 手机上 AI 技能紧跟在个人总结后面 */
