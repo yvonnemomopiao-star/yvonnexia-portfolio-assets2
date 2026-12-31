@@ -1409,6 +1409,26 @@
             #experience .exp-head__label > span:last-child { margin-top: 3px; font-size: 13.5px; font-weight: 400; letter-spacing: .02em; }
             #experience .min-h-\[350px\] { min-height: 0; }
         }
+        /* 电脑：整个板块按用户 2026-12-31 的参考图等比缩放，点进来一屏看全。
+           --s 是缩放比例：书脊图原始大小 = 1；屏幕矮就整体缩小。上限 1.2，因为书脊图只有 1 倍尺寸，再放大会糊 */
+        @media (min-width: 768px) {
+            #experience { --s: clamp(.7px, min((100vh - 65px) / 928, 100vw / 700), 1.2px); min-height: calc(100vh - 64px); padding-block: 0; display: grid; align-content: center; }
+            #experience .exp-head { margin-bottom: calc(96 * var(--s)); }
+            #experience .exp-head__title { font-size: calc(82 * var(--s)); font-weight: 850; line-height: .72; letter-spacing: .07em; margin-right: -.07em; white-space: nowrap; }
+            #experience .exp-head__label { margin-top: calc(23 * var(--s)); font-size: max(12px, 14.3 * var(--s)); line-height: 1.2; letter-spacing: .1em; }
+            #experience .exp-books { min-height: 0; gap: calc(12 * var(--s)); padding: 0; }
+            #experience .experience-card { flex: none; margin-inline: 0; }
+            #experience .experience-card:first-child { margin-right: calc(36 * var(--s)); }
+            #experience .experience-card:last-child { margin-left: calc(64 * var(--s)); }
+            #experience .experience-card img { width: auto; max-width: none; }
+            #experience .experience-card:nth-child(1) img { height: calc(400 * var(--s)); }
+            #experience .experience-card:nth-child(2) img { height: calc(499 * var(--s)); }
+            #experience .experience-card:nth-child(3) img { height: calc(477 * var(--s)); }
+            #experience .experience-card:nth-child(4) img { height: calc(552 * var(--s)); }
+            #experience .experience-card:nth-child(5) img { height: calc(290 * var(--s)); }
+            #experience .experience-card:nth-child(6) img { height: calc(421 * var(--s)); }
+            #experience .exp-foot { margin-top: calc(28 * var(--s)); }
+        }
         .display-h2--contact { font-size: clamp(40px, 4.6vw, 64px); }   /* LET'S CONNECT：和 PERSONAL SUMMARY 同一档 */
         .proj-title { font-family: var(--font-display); font-weight: 700; font-size: clamp(28px, 2.9vw, 42px); line-height: 1.18; letter-spacing: .01em; text-wrap: balance; }
         /* 项目标题组：看得见的空白以标签字高为 1 份：标题→中文 1.5 份，中文→标签 2 份，标签两行之间 1 份。
@@ -2147,7 +2167,7 @@
                     </div>
 
                     <!-- 🌟 书脊间距在这里修改：gap-2(手机端) md:gap-4(平板端) lg:gap-6(桌面端) -->
-                    <div class="flex items-end justify-center min-h-[350px] md:min-h-[500px] pb-1 w-full max-w-5xl mx-auto overflow-visible px-2 md:px-4 gap-1 md:gap-2 lg:gap-3">
+                    <div class="exp-books flex items-end justify-center min-h-[350px] md:min-h-[500px] pb-1 w-full max-w-5xl mx-auto overflow-visible px-2 md:px-4 gap-1 md:gap-2 lg:gap-3">
                         
                         <!-- 书本 01: 乂特欧 -->
                         <div data-experience-index="0" class="experience-card mr-7 md:mr-9 shrink min-w-0 origin-bottom-right rotate-[10deg] md:rotate-[8deg] cursor-pointer relative transition-all duration-500 ease-[cubic-bezier(0.25,1,0.5,1)] hover:-translate-y-8 hover:z-50 hover:rotate-0 hover:drop-shadow-[2px_4px_10px_rgba(0,0,0,0.12)]">
@@ -2181,7 +2201,7 @@
 
                     </div>
                     
-                    <div class="text-center mt-6">
+                    <div class="exp-foot text-center mt-6">
                         <p class="text-[11px] text-purple-900/40 tracking-[0.3em] font-medium uppercase mix-blend-multiply">A Journey Through Time</p>
                     </div>
                 </div>
