@@ -169,8 +169,8 @@ pre{background:#14131c;color:#d9dcff;border-radius:14px;padding:18px;font:12px/1
 
 <section id="icons">
 <h2><i>✦</i>Iconography</h2>
-<p>技能用各软件的官方 logo，放在统一的白色圆角方块里，名字写在下方，靠真实 logo 让 HR 一眼认出工具。界面里的符号只用三种：✦ 星形标记、细线箭头、小圆点。</p>
-<div class="panel"><h3>技能 logo · TECHNICAL SKILLS</h3><p class="note"><code>.skill-chip__icon</code>：56 × 56px，圆角 12px，白底，1px #e4e4ea 描边；悬停上浮 2px，描边变 #b9b9c4，阴影 0 4px 12px rgba(0,0,0,.06)。桌面 4 列，列宽 72px，间距 16px 14px。</p><div class="icons" id="ic1"></div></div>
+<p>技能用各软件的官方 logo，放在统一的白色圆角方块里，名字写在下方，靠真实 logo 让 HR 一眼认出工具。关于区的小标题用一套 24px 实心图标（信封、钢笔尖、奖杯、机器人、学位帽、奖章），颜色 --c-brand-soft。其他符号只用三种：✦ 星形标记、细线箭头、小圆点。</p>
+<div class="panel"><h3>技能 logo · TECHNICAL SKILLS</h3><p class="note"><code>.skill-chip__icon</code>：56 × 56px，圆角 12px（--radius-app），白底，1px #e4e4ea 描边；悬停上浮 2px，描边变 #b9b9c4，阴影 0 4px 12px rgba(0,0,0,.06)。桌面 4 列，列宽 72px，间距 16px 14px。</p><div class="icons" id="ic1"></div></div>
 <div class="panel"><h3>AI 工具 · AI SKILLS</h3><div class="icons" id="ic2"></div></div>
 <div class="panel"><h3>界面符号</h3><div class="glyphs">
 <div class="glyph"><b>✦</b><span>标题标记 · <code>.about-card__mark</code> #8f77e9，0.63em（和大写字母同高，按基线对齐）</span></div>
@@ -181,7 +181,7 @@ pre{background:#14131c;color:#d9dcff;border-radius:14px;padding:18px;font:12px/1
 
 <section id="radius">
 <h2><i>✦</i>Corner radius</h2>
-<p>小元素用小圆角，越大的容器圆角越大；标签和按钮用全圆。作品图片刻意只用 6px，让画面显得利落。</p>
+<p>图片和面板 4px，导航、菜单、弹窗 8px，能点的按钮用胶囊形。不能点的文字不加框，直接排成 ✦ 列表，这样看到胶囊就知道可以点。滚动条仍是直角。</p>
 <div class="panel"><div class="radii" id="radii"></div></div>
 </section>
 
@@ -241,7 +241,7 @@ const heroT=[["日期行","IBM Plex Mono 600 · 白","0.67cqw · 字距 .2em","3
 const herokv=[["背景","站点原有薰衣草层 × .hero-bg-ps 正片叠底（PS：复制一层正片叠底 + 26% 线性加深 #cbcbef；2026-12-26 加深一档，叠加强度 --hero-bg-mix 80%）"],["机器人缩放 --robot-s","hero-robot-track.js 按版面宽度算，并同步给 Spline 相机 setZoom(0.949 × s)：横屏 s = min(1, 版面宽 / 1920)；iPad 竖屏版面宽 × 1.95 后同样计算；手机 s = 0.54 × min(屏宽, 0.6 × 屏高) / 390（390 宽手机 = 0.54）"],["叠色避开机器人","按机器人真实半径 --robot-r × 1.0225 留空，机器人只保留旧版染色"],["纸纹留空","跟随机器人的正圆：半径 1.85 × 球，圆心比球低 0.24 × 球，80% → 100% 渐隐（原来按屏幕百分比画椭圆，手机上会变窄）"],["标题外发光","0 0 (1.5×.5×2)cqw + 0 0 1.5cqw，#FFF4CC（--hero-glow-rgb），不透明度 .23"],["机器人","Spline 白底画布，球半径 --robot-r = 178px × s（桌面 178px，390 宽手机约 96px）；舞台挪 (-19px, 5.5px) × s 后绝对居中"],["标题挖空","圆，半径 = 球半径 + 1px（桌面 179px，手机约 97px），柔边 1px，圆心每帧跟随 Spline 相机（hero-robot-track.js）"],["机器人外发光","#ABA3C3，不透明度 .2，从挖空边开始（随 s 缩放），往外 12.8vh 渐隐（这段宽度不随 s 变）"],["水波小字","IBM Plex Mono 白，静止不透明度 .35；字形外扩 .155 × 字号后逐行填满让位（硬边）"],["水波补缝","PORTFOLIO 和 DESIGNED BY 之间用 data-ripple-bridge 填满"],["投影","在标题前面（z 33）；正片叠底设在容器 .hero-shadow 上（设在 img 上会失效）；下移 250px × s、宽 320px × s，手机再跟整组上移"],["Spline 标志","手机上 Built with Spline 离屏幕右边和底边各 20px（用加长画布代替平移，标志不跟着机器人跑）"],["导航","压在首屏上时为近透明玻璃 rgba(200,200,242,.12) + 1px 半透明白线（.5），文字仍是 #5a5478；滚出首屏恢复"],["对比用参数","?hero=old 旧首页 · ?hero-tune 调参面板 · ?tune 旧水波面板"]];
 const heroJson=JSON.stringify({glowA:.23,glowColor:"#fff4cc",glowSize:1.5,glowSpread:.5,bgMix:80,byWeight:750,robotGlowA:.2,robotGlowColor:"#aba3c3",robotY:50,robotX:50,robotHole:179,robotFeather:1,rippleOpacity:.35,clearPad:.155},null,2);
 const icons1=["Photoshop","Illustrator","After Effects","Blender","CapCut","Figma","Procreate"],icons2=["Claude","Codex","ComfyUI","Gemini","Seedance","Midjourney","Higgsfield","Veo"];
-const radii=[["6px","rounded-md","作品图片、二维码按钮"],["8px","rounded-lg","导航胶囊、快捷目录项、Veyra 步骤卡"],["10px","","图表提示卡"],["12px","rounded-xl","技能 logo、导航下拉项、Lumina 外框"],["16px","rounded-2xl","导航下拉面板、悬浮目录"],["22px","","关于卡片大面板"],["999px","rounded-full","技能标签、CTA、圆点、滑块把手"]];
+const radii=[["4px","--radius-box · rounded","内容：作品图片、面板、图片上的小角标"],["8px","--radius-ui · rounded-lg","界面：导航标签、下拉菜单、弹窗、提示框"],["999px","--radius-pill · rounded-full","能点的按钮；圆点和滑块把手是正圆"],["12px","--radius-app","软件图标、Lumina 窗口样机"]];
 const kv=[["页面最大宽度（导航、项目）","1440px"],["区块引言 / 经历区","1024px"],["关于卡片","1060px"],["引言正文","800px"],["章节目录","1800px"],["左右边距","24px → md 48px"],["导航高度","56px → md 64px"],["关于 / 经历区上下留白","96px → md 128px"],["作品区顶部留白","160px → md 192px"],["项目之间","128 → 160px"],["换章节","240px"],["章节头到第一个项目","96 → 160px"],["作品区页面顶部","200px"],["关于卡片内边距","clamp(28,5vw,64) × clamp(20,6vw,76)"],["技能 logo 间距","16px 行 / 14px 列"],["标签胶囊","6px × 16px，1.5px #8b88a8 描边"],["断点","md 768 · lg 1024 · 手机 ≤767 / ≤480；首页按宽高比：≤ 1:1 iPad 竖屏、≤ 3:5 手机"],["项目 01 白模对比图","≥768px 按原图比例 1687 : 2123，最宽为 85vh 对应宽度，居中，一屏看完"]];
 const fxkv=[["浅色玻璃","rgba(236,234,253,.6) + blur(24px) saturate(1.08)"],["深色玻璃","rgba(10,10,10,.7) + 阴影 0 4px 30px rgba(0,0,0,.5)"],["关于卡片阴影","0 10px 40px rgba(103,51,234,.05)"],["纸纹透明度","首屏 .12 · 默认 .14 · 关于 .045"],["页面切换","fadeIn .5s cubic-bezier(.2,.8,.2,1)，上移 15px"],["悬停过渡","颜色 .2s / .25s，目录虚化 .32s"],["渐变流动","16s linear infinite"],["焦点描边","浅色 2px #6733ea · 深色 2px rgba(255,255,255,.82)"]];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));

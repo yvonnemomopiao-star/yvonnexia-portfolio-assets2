@@ -3,6 +3,13 @@
 module.exports = {
   content: ['./index.html', './*.js'],
   theme: {
+    // 圆角只留这几档，数值在 index.html 的 :root 里。rounded-md / xl / 2xl 不再存在
+    borderRadius: {
+      none: '0',
+      DEFAULT: 'var(--radius-box)',
+      lg: 'var(--radius-ui)',
+      full: '9999px',
+    },
     extend: {
       fontFamily: {
         mono: ['var(--font-mono)'],
