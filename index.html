@@ -551,6 +551,12 @@
         #nav-light.nav-on-hero {
             --nav-glass-bg: rgba(200, 200, 242, .12);
         }
+        /* 手机：往下滑收起、往上滑出现，见 nav-autohide.js；键盘走到导航里时照常显示 */
+        @media (max-width: 767px) {
+            .site-nav { transition: transform .28s cubic-bezier(.2, .8, .2, 1); }
+            html[data-nav-hidden] .site-nav:not(:has(:focus-visible)) { transform: translateY(calc(-100% - 34px)); }   /* 34px：连投影一起移出屏幕 */
+        }
+        @media (max-width: 767px) and (prefers-reduced-motion: reduce) { .site-nav { transition: none; } }
         /* 线跟着文字走（用户 2026-12-28）：深色字旁边的线（底线、下拉外框、分割线）用次要灰 #6b6a80 的 25%，和菜单编号同色；
            首屏上导航是白字，底线也用白 */
         #nav-light { --nav-glass-border: rgba(107, 106, 128, .25); }
@@ -1391,7 +1397,7 @@
         /* 职业经历的标题组。手机：标题叠两行，排法同 PROJECT EXPERIENCE，字号间距按用户 2026-12-31 的改稿；英文、中文各一行，斜杠由换行代替 */
         .exp-head__label { color: #6b6a80; }
         @media (max-width: 767px) {
-            #experience { min-height: calc(100vh - 56px); padding-top: 76px; padding-bottom: 72px; }   /* 点进来正好占满导航栏以下的一屏，不露出黑色页尾 */
+            #experience { min-height: calc(100vh + 1px); padding-top: 132px; padding-bottom: 72px; }   /* 点进来正好占满一屏，不露出黑色页尾 */
             #experience .exp-head { margin-bottom: 50px; }
             #experience .exp-head__title { font-size: clamp(52px, 16.3vw, 128px); font-weight: 850; line-height: .7; letter-spacing: .005em; }
             #experience .exp-head__title > span, #experience .exp-head__label > span { display: block; }
@@ -3435,6 +3441,8 @@
 
         function switchPage(pageId, targetId = null) {
             window.stopKeepingTarget?.();
+            window.hideNavForJump?.();
+            const navFollows = !window.matchMedia?.('(max-width: 767px)').matches;   // 手机上跳转后导航是收起的，不用给它留位置
             const viewMain = document.getElementById('view-main');
             const viewPortfolio = document.getElementById('view-portfolio');
             const navLight = document.getElementById('nav-light');
@@ -3453,7 +3461,7 @@
                     setTimeout(() => {
                         const target = document.getElementById(targetId);
                         if (target) {
-                            const offset = target.classList.contains('chapter-head') ? 136 : 80;   // 章节头上方多留白，不贴着导航
+                            const offset = (target.classList.contains('chapter-head') ? 136 : 80) - (navFollows ? 0 : 56);   // 章节头上方多留白，不贴着导航
                             const scrollToTarget = () => window.scrollTo({ top: target.getBoundingClientRect().top - document.body.getBoundingClientRect().top - offset, behavior: 'smooth' });
                             scrollToTarget();
                             keepScrollTarget(viewPortfolio, scrollToTarget);
@@ -3480,11 +3488,11 @@
                     setTimeout(() => {
                         const target = document.getElementById(pageId);
                         if (target) {
-                            // 板块上边正好停在导航栏底边，不露出上一个板块；多滚 1px 盖住小数像素。
+                            // 板块上边正好停在导航栏底边（手机停在屏幕顶边），不露出上一个板块；多滚 1px 盖住小数像素。
                             // 滚动途中深浅两条导航会轮流显示，隐藏的那条高度是 0，所以取大的
                             // 用 offsetTop 累加而不是 getBoundingClientRect：从作品集切回来时有上移的入场动画，后者会量偏十几像素
                             const pageTop = () => { let y = 0; for (let node = target; node; node = node.offsetParent) y += node.offsetTop; return y; };
-                            const scrollToTarget = () => window.scrollTo({ top: pageTop() - Math.max(navLight.offsetHeight, navDark.offsetHeight) + 1, behavior: 'smooth' });
+                            const scrollToTarget = () => window.scrollTo({ top: pageTop() - (navFollows ? Math.max(navLight.offsetHeight, navDark.offsetHeight) : 0) + 1, behavior: 'smooth' });
                             scrollToTarget();
                             keepScrollTarget(viewMain, scrollToTarget);
                         }
@@ -3885,6 +3893,7 @@
     <script src="pixel-rise.js" defer></script>
     <script src="overlay-scrollbar.js" defer></script>
     <script src="footer-theme.js" defer></script>
+    <script src="nav-autohide.js" defer></script>
     <!-- 首页 ⇄ 作品集 跳转时的像素转场：已停用，想启用时取消下一行的注释 -->
     <!-- <script src="pixel-transition.js" defer></script> -->
     <script>
